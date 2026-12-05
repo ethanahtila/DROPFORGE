@@ -1,56 +1,35 @@
-DROPFORGE 1.4.0 — Smooth terrain, full buildings and performance
+DROPFORGE 1.5.0 — Spectating, falls, flight and separate ranked queues
 
-108 automated tests passed, zero failures.
-npm ci --omit=dev: passed. Offline PLAY.html regenerated from release sources.
-HTTP smoke: /health reports 1.4.0; index, CSS, all six JS modules and PLAY.html
-return 200. Offline scripts are self-contained.
-Actual graphics shaders compiled, linked and rendered with Mesa software GLES2
-without GL errors; the rendered terrain/material/window output was inspected.
+121 automated tests passed, zero failures (85.7 seconds).
+npm ci --omit=dev and npm run build passed.
+Offline PLAY.html regenerated from the release sources.
 
-Verified new behavior:
-- Hold-to-crouch and release-to-stand/stop-slide, with safe headroom handling.
-- Space/C airborne wall jumps at 1.8m, 0.18s early-input buffer, one-second
-  cooldown (0.65s for Rift), readiness prompt, contact puff and screen feedback.
-- Existing slide/jump/rebound mastery sequence still qualifies correctly.
-- Gentler terrain with bounded grades, finer cells and smooth shared normals;
-  walking down hills remains grounded. Camera eye height eases over stair steps
-  and the same eye position is used by shots.
-- Forty travel-route layouts per map, physical cover/scenery and twenty existing
-  ammunition caches moved into inter-zone travel routes.
-- Loot territories partition the whole map; crate rarity matches its territory
-  on every floor, roof, road and hillside.
-- All 100 buildings have actual stair routes to their roofs. The movement tests
-  physically traverse those routes and open roof crates.
-- Ironveil has 50 buildings, 248 furnished floors and 646 crates. Every floor
-  has three themed rooms and two crates; every building has a roof crate.
-- The original maps each have 175 large crates and 50 ammunition caches, including
-  25 roof crates, differing room divisions and furnishing layouts.
-- Floor-aware crate interaction, stairs and ceiling collision, bot roof descent,
-  local height-indexed collision and correct roof/upper-floor loot placement.
-- Spatial/floor rendering culling, lazy interior preparation, cached/interpolated
-  poses, cached crate/sphere geometry and cached minimap backgrounds.
-- Existing weapons, 100 damage cap, four ammunition types, consumables, utilities,
-  match upgrades, Venn-only starter roster, reward boxes and operator purchases.
-- Online authoritative combat, operator selection, 100 local socket seats,
-  mode/squad isolation, transport, respawn cards and retained ranked techniques.
+New verification includes:
+- Height-scaled HP-only fall damage, safe short jumps and lethal long falls.
+- Manual initial parachute deployment, dive input, no midgame chute entitlement.
+- Protected wingsuit landings, blocked travel-item use and collision-safe relay.
+- Third-person deployment/item flight; normal jumps and falls stay first person.
+- Separate ranked capacities: Solo75, Duo74, Trio75, Quad72; isolated saved ratings.
+- Death clears/drops inventory and ammo, and cancels held actions and buffs.
+- Living teammate-only private HUD snapshots, selected-target interest regions,
+  camera/ADS/map/equipment mirroring, switching, automatic fallback and respawn.
+- Real WebSocket spectating authorization, dead-input rejection and ally switching.
+- Retained terrain, floors/stairs/roof access, weapons, economy and qualification.
 
-Local comparison with 1.3.0 (not real-device FPS or Internet load certification):
-100 actors / 30 game seconds:
-  largest measured tick about 263ms -> 20ms; p95 about 9.38ms -> 3.73ms.
-Crowded mesh/DOM fixture:
-  measured render about 561ms -> 136ms; submitted vertices 744408 -> 384804.
-The larger city costs more total simulation work; improvements target spikes
-and rendering. Initial map preparation is separate from those measurements.
+Validation uses the actual simulation/server and the real client scripts with a
+DOM/WebGL command fixture. It checks finite geometry/cameras and HUD behavior;
+it does not establish hardware FPS, actual pointer-lock behavior or production
+internet capacity. Previous-release shaders are retained; new flight and item
+geometry are exercised by the rendering fixtures. Device playtesting is still
+needed. Online spectating follows normal state snapshots and interpolation,
+not a video stream or a zero-latency connection.
 
-The UI harness runs real scripts with DOM/WebGL command fixtures. A working
-browser binary was unavailable; hardware browser performance, actual pointer
-lock and a live 100-player Render deployment still need device/server checks.
-Profiles, economy and qualification remain browser-saved; online ownership
-claims are advisory, not authenticated server account progression.
+HTTP smoke: health version1.5.0, index, CSS, all six JS modules and offline PLAY
+return200. Four rank tabs switch tracks. Profiles/economy/qualification remain
+browser-saved, not authenticated server-account progression.
 
-Not deployed from this session. Update your existing DROPFORGE repository and
-Render service. Keep CU-Escape and ZONEBREAK services separate.
-Build: npm ci --omit=dev && npm run build
+Not deployed. Upload all DROPFORGE/ contents to the existing repository root.
+Node24. Build: npm ci --omit=dev && npm run build
 Start: npm start
 Health: /health
 Docker context: .

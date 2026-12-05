@@ -1,4 +1,4 @@
-# DROPFORGE 1.4.0
+# DROPFORGE 1.5.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
@@ -20,7 +20,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.4.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.5.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -96,7 +96,10 @@ it is not photorealistic character art.
 | Duo Showdown | 2 | 100 |
 | Trio Showdown | 3 | 99 |
 | Quad Showdown | 4 | 100 |
-| Ranked Showdown | 1 | 100 |
+| Ranked Solo | 1 | 75 |
+| Ranked Duo | 2 | 74 |
+| Ranked Trio | 3 | 75 |
+| Ranked Quad | 4 | 72 |
 
 All modes share the rotating maps, loot, shooting and closing-zone rules.
 Trios use 99 to avoid an incomplete three-person team. Practice offers smaller
@@ -106,9 +109,13 @@ become bots. Squads form in queue order. There is no friend invitation/party
 system in this first DROPFORGE build.
 
 Matches begin on a transport crossing the map for 50 seconds. Press Space to
-jump when ready; remaining passengers are auto-deployed at the end. WASD steers
-the glide. Bot squadmates follow their human teammate's drop. Passengers are
-protected aboard the transport. Players cannot fire while aboard or gliding.
+jump when ready; remaining passengers are auto-deployed at the end. You begin
+in third-person freefall: WASD steers, Shift dives and a fresh Space press opens
+your parachute. There is no automatic parachute for human players. Deploy before
+landing to avoid fall damage. The parachute is available only on this initial drop;
+respawn-station reinsertions already have an open chute. Bot squadmates follow
+their human teammate's drop and deploy safely. Passengers are protected aboard the
+transport. Weapons and utility abilities cannot be used during intentional flight.
 
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
@@ -188,13 +195,42 @@ internet load benchmark**. Initial map construction/preparation is separate.
 
 Sprint now moves at **12.5 m/s**, compared with 7 m/s walking. A running slide starts at **20 m/s** and slows to 8 m/s over 0.8 seconds. Sprint and slide smoothly widen the field of view, lower/sway the held weapon, and have movement sounds. ADS retains its normal zoom and centered aim. Other players see a faster run cycle and an extended-leg slide pose. The existing Slide Focus, Slip Reload and Vector Break timing windows are unchanged.
 
+## Team spectating, falls and travel
+
+Eliminated squad members drop all carried items and ammunition. They can only
+watch living teammates until a station respawn or the end of the match. The view
+follows the teammate's camera, aim, health, shield, inventory, reload/action and
+full-map state. Previous/Next buttons, A/D, arrow keys, wheel or left/right clicks
+switch teammates. Watching cannot move or control that teammate. When the watched
+teammate dies, another living ally is selected automatically. A station respawn
+returns you to your own empty inventory. Online views use the normal network
+updates and interpolation; they are not a video stream or a zero-latency feed.
+
+Ordinary falls over 4 metres inflict 8 health damage per extra metre, rounded and
+capped at 100. Fall damage bypasses shield; short jumps are safe. A deployed chute
+or active wingsuit protects its landing. Normal jumps, wall jumps and rooftop
+falls remain first person. Only transport deployment, parachute flight and the
+wingsuit use a third-person camera.
+
+Three new large-crate travel consumables have distinct models:
+
+| Item | Effect |
+| --- | --- |
+| Overdrive injector | Use for 0.5s, then gain 40% movement speed for 12s |
+| Phase relay | Use for 0.4s to travel up to 18m forward; stops at walls and unsafe terrain |
+| Wingsuit launcher | Use for 1s to launch into third-person flight; steer with WASD, dive with Shift |
+
+Travel relay/launcher use requires being on the ground. A blocked activation does
+not consume the item. The launcher refuses low ceilings. These items do not grant
+a reusable midgame parachute. Small ammunition caches still contain no guns.
+
 ## Controls
 
 | Input | Action |
 | --- | --- |
 | WASD | Move; steer while gliding |
-| Shift | Run |
-| Space | Jump; leave the transport; press again near a wall for an airborne wall jump |
+| Shift | Run on foot; dive in freefall or wingsuit flight |
+| Space | Jump; leave transport; open initial-drop parachute; airborne wall jump near walls |
 | Hold C | Crouch; slide while running. Release to stand when headroom permits. |
 | E | Open a crate, equip nearby loot, recover a teammate card |
 | Hold E at a station | Three-second respawn-card swipe |
@@ -211,7 +247,7 @@ Click the arena to capture the mouse. Settings include sensitivity, volume and
 view distance. Bot matches pause in the menu; online matches continue.
 The first release is desktop-only.
 
-## 1.4.0 arsenal, operators and upgrades
+## 1.5.0 arsenal, operators and upgrades
 
 The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
 
@@ -224,7 +260,7 @@ New consumables: Trauma kit (100 health / 6s), Shield battery (75 shield / 5s), 
 ## Loot and combat
 
 Each large crate opens once and scatters **4–6** pickups, including at least one gun. Smaller blue ammunition caches drop 2–3 ammo / bandage / elixir pickups and never guns.
-Five shared slots can contain any combination of guns and the six consumables. Ammunition lives in four shared reserve pools, outside those slots.
+Five shared slots can contain any combination of guns and the nine consumables. Ammunition lives in four shared reserve pools, outside those slots.
 Consumables stack up to ten per slot (15 for Patch). When no slot is free, E replaces and drops
 the selected slot, preserving the replaced gun's ammunition.
 
@@ -273,7 +309,9 @@ each require execution in three different matches. The seventh requires five
 Vector Break hits in **one** match. Partial mastery counts do not carry between
 matches; a completed qualification quest stays saved. See TECHNIQUES.md.
 
-Ranked is online Solo Showdown. A win gives 100 rank points, a top-ten placement
+Ranked has separate online Solo, Duo, Trio and Quad queues and saved rating tracks.
+Your previous rating remains the Solo rating; the other tracks begin at zero.
+The rank tab lets you inspect each track. A win gives 100 rank points, a top-ten placement
 25, and another placement loses 10. Each rank has five 100-point levels; an earned
 rank is protected from demotion. Ranks are Wood, Bronze, Silver, Gold, Diamond,
 Mythic, Platinum, Legendary, Masters and Pro. There is no Ranked Road.
