@@ -1,9 +1,9 @@
-DROPFORGE 1.2.0 — IRONVEIL CITY AND MOVEMENT UPDATE
+DROPFORGE 1.3.0 — REWARDS, OPERATOR UNLOCKS AND SURFACES UPDATE
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
    package.json, index.html, core.js, app.js and server.cjs should be at root.
-   Include NEW arsenal.js and operators.js, plus vendor/ws and test/. There is NO public folder or sprite upload.
+   Include arsenal.js, operators.js and NEW rewards.js, plus vendor/ws and test/. There is NO public folder or sprite upload.
 3. Open the existing DROPFORGE Render Web Service linked to that repository.
    Keep CU-Escape and ZONEBREAK repositories/services separate.
 4. For a Node service:
@@ -18,7 +18,7 @@ DROPFORGE 1.2.0 — IRONVEIL CITY AND MOVEMENT UPDATE
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 1.2.0.
+   It must report game DROPFORGE and version 1.3.0.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 
 No API keys, external images, npm runtime dependencies or database are needed.

@@ -1,4 +1,4 @@
-# DROPFORGE 1.2.0
+# DROPFORGE 1.3.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
@@ -20,7 +20,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.2.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.3.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -31,10 +31,62 @@ local computer run `npm start` and open `http://localhost:3000`.
 
 The centered 3D operator, side navigation and bottom event/play dock provide
 mode selection, profile/name, six free cosmetic suit finishes, rank information,
-and controls/settings. Ten operators are selectable through five class tabs; each starts with a ready ability and an active passive. There is no Trophy Road, Battle Pass or Ranked Road.
+and controls/settings. Ten operators are listed through five class tabs. **Venn is the only starting operator**; buy the other nine with earned coins. Once owned, an operator starts each match with a ready ability and an active passive. There is no Trophy Road, Battle Pass or Ranked Road.
 Skin and character choice, victories, rank points and qualification progress save in the
 current browser. Clearing browser storage or changing website origin loses
 that local profile. There are no paid cosmetics or accounts in this build.
+
+## Elimination rewards and operator unlocks
+
+Reward XP is separate from match upgrades. Each elimination earns **100 permanent
+reward XP**, in both bot and online matches. Every **300 XP** earns a coin box;
+leftover XP carries forward. Open earned boxes in the new **Rewards** tab.
+Box type and coin amount are rolled when the box is earned and saved together,
+so returning to the menu or reloading does not reroll the contents. Repeated
+match snapshots do not award the same eliminations again. Boxes never cost money.
+
+| Box | Chance | Coins |
+| --- | --- | --- |
+| Field | 65% | 60–110 |
+| Supply | 25% | 120–200 |
+| Elite | 9% | 240–360 |
+| Vault | 1% | 500–750 |
+
+| Operator | Coins |
+| --- | --- |
+| Venn | Starter |
+| Bastion / Tally | 350 each |
+| Patch | 400 |
+| Rift | 450 |
+| Veil / Porter | 500 each |
+| Kite | 550 |
+| Lattice | 600 |
+| Parallax | 650 |
+
+Locked operators can be previewed. Buying one spends coins once and permanently
+unlocks it for that browser profile. Existing profiles keep their match/ranked
+records and suit choice; this update starts the new economy with Venn, zero
+reward XP and zero coins. Previous lifetime kills are not retrospectively paid.
+
+These saves are browser-local, including coins, boxes and purchased operators.
+Keep the same website URL and browser; clearing its storage loses that profile.
+There is no account sync or secure server-backed economy yet. Online combat and
+kill counts come from the server; the server accepts the browser's ownership
+claim when selecting an operator, so this is not anti-cheat-secure progression.
+
+## Surface and character update
+
+Characters have a shaped ribcage/pelvis, tapered arms and legs, articulated joints,
+faces, hands, curved boots and rounded equipment. Smooth analytic normals soften
+lighting on curved surfaces. Distant actors use fewer segments to limit drawing
+cost. Props, caches, car bodies, roof trim and upper tower corners have curved or
+bevelled edges. Architectural wall collision stays conservative.
+
+The built-in procedural material pack adds masonry courses/mortar, concrete
+panel seams and grain, corrugated metal, granular ground/asphalt and reflective
+glass shading. Patterns are evaluated in world coordinates in the shader, with
+no external textures, CDN or image download. This remains compact stylized 3D;
+it is not photorealistic character art.
 
 ## Modes
 
@@ -102,7 +154,7 @@ Click the arena to capture the mouse. Settings include sensitivity, volume and
 view distance. Bot matches pause in the menu; online matches continue.
 The first release is desktop-only.
 
-## 1.2.0 arsenal, operators and upgrades
+## 1.3.0 arsenal, operators and upgrades
 
 The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
 
@@ -184,9 +236,11 @@ shooter. One hundred local WebSocket clients were matched and received state;
 real internet latency, a deployed Render instance under that load, and hardware
 WebGL frame rates have not been certified. The test environment lacked a working
 browser binary: UI tests validate the actual scripts with a DOM/WebGL command
-fixture and camera/geometry checks, rather than a hardware browser visual run.
+fixture and camera/geometry checks. The new graphics shaders were also compiled,
+linked and rendered with software GLES2 for visual inspection. This is not a
+hardware browser visual or frame-rate certification.
 
-Profile and Ranked qualification are browser-saved, and their queue claims are
+Profile, reward economy and Ranked qualification are browser-saved, and their queue claims are
 not account-authenticated. Production competitive integrity needs server-backed
 profiles/qualification and anti-cheat work. No global ranked leaderboard,
 account sync, voice chat, paid shop or friend-party invitations are included.

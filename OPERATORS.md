@@ -1,6 +1,6 @@
 # DROPFORGE 1.1.0 — Operators
 
-All ten operators are available immediately. Select a class and operator before deployment. Q uses the active utility ability; passives require no unlock. All operators start at 100 health, zero shield and upgrade level zero. No character or upgrade increases gun damage.
+Venn is the only starting operator. Unlock the other nine with coins earned from elimination reward boxes. Select an owned operator before deployment; locked operators can be previewed. Q uses the active utility ability; passives require no unlock. All operators start at 100 health, zero shield and upgrade level zero. No character or upgrade increases gun damage.
 
 | Operator | Class | Q ability | Passive | Base cooldown |
 | --- | --- | --- | --- | --- |

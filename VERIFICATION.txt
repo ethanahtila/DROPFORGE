@@ -1,13 +1,23 @@
-DROPFORGE 1.2.0 — Ironveil City and movement
+DROPFORGE 1.3.0 — Elimination rewards, operator unlocks and surface update
 
-84 automated tests passed, zero failures.
+94 automated tests passed, zero failures.
 npm ci --omit=dev: passed.
 Build and JavaScript syntax checks: passed.
 Offline PLAY.html regenerated from release sources.
-HTTP smoke: /health reports 1.2.0; index, CSS, five JS modules and offline
+HTTP smoke: /health reports 1.3.0; index, CSS, six JS modules and offline
 PLAY.html return 200. Offline scripts are self-contained.
 
 Coverage includes:
+- Fresh/migrated profiles start with Venn; owned operators persist through saves.
+- 100 elimination XP per kill, 300 XP per box, saved remainder and queued boxes.
+- Correct box tier boundaries/coin ranges, opening once, no duplicate snapshot
+  payments, no reroll on reload, exact-price operator purchases and UI locking.
+- Actual result screen reward flow and separate permanent versus match XP.
+- Online default/locked selection uses Venn; owned operator selection works.
+- Finite human geometry, tapered limbs, smooth unit normals and rounded props.
+- Actual updated shaders compiled, linked and rendered with Mesa software GLES2
+  without GL errors; the output was visually inspected. Distant actor mesh
+  detail decreases to limit render cost.
 - Three-map midnight rotation, including spring/fall DST; existing matches
   retain their selected map.
 - Ironveil City: fifty enterable ground floors, both entrances checked, interior
@@ -36,10 +46,12 @@ Coverage includes:
 - UI class selection, HUD, actual renderer geometry and offline packaging.
 
 The UI harness runs real scripts against DOM/WebGL command fixtures.
-A working browser binary was unavailable: hardware graphics, actual pointer
+A working browser binary was unavailable: actual browser graphics, pointer
 lock and device frame rates still need an in-browser check. Local socket
 coverage does not certify 100-player internet or Render performance.
-Profiles and ranked qualification remain browser-saved, not authenticated.
+Profiles, coins, owned operators, boxes and ranked qualification remain
+browser-saved, not account-authenticated. Online ownership claims are advisory;
+production anti-cheat-secure progression needs server-backed accounts.
 
 Not deployed from this session. Update your existing DROPFORGE repository
 and Render service; keep CU-Escape and ZONEBREAK separate.
