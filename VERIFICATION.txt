@@ -1,0 +1,40 @@
+DROPFORGE 1.0.0 — first playable prototype
+
+58 automated tests passed, zero failures.
+After the last landing-ring rendering optimization, all 21 affected
+interface/deployment/geometry tests passed again.
+npm ci --omit=dev: passed.
+JavaScript syntax checks: passed.
+Offline PLAY.html regenerated from release sources.
+HTTP health and all six public game assets: passed; /health reports 1.0.0.
+
+Verified coverage includes:
+- 100 local WebSocket seats in one match, authoritative loot and inventory,
+  proximity/wall checks, coalesced key presses, finite ammo and damage.
+- Solo / Duo / Trio / Quad / Ranked mode isolation, complete squads, shared
+  victory, friendly-fire protection, teammate following and 99-seat Trios.
+- Transport departure timing, automatic drop, glide steering and drop-zone
+  color/rarity probabilities.
+- Enterable buildings with interior loot, blocking walls and roofs.
+- Respawn card pickup, carried-card drops, held-E swipe, interruption, empty-kit
+  reinsertion above stations, and actual multiplayer respawn synchronization.
+- 100 health, zero starting shield, 100 maximum shield, healing caps, five
+  inventory slots, mouse-wheel / numbers, scope / ADS and captured mouse input.
+- Four to six crate items, five gun rarities, 90-damage total shotgun cap.
+- Rebound Step, Slip Reload, actual achievable Vector Break sequences and
+  rejection of ordinary / missed / late / too-close / unaimed attempts.
+- Retained six qualification quests and five-in-one-match mastery progress,
+  including no accumulation of partial mastery between matches.
+- Eastern midnight map rotation, including daylight saving transitions.
+
+The UI harness runs real game scripts against DOM and WebGL command fixtures.
+A working browser binary was unavailable, so this is not a certification of
+hardware graphics, pointer-lock behavior or frame rates on actual devices.
+100 local sockets do not certify 100-player internet or Render performance.
+Profiles and ranked qualification are browser-saved, not account-authenticated.
+
+Not deployed from this session. Deploy the contents of DROPFORGE/ to a NEW
+repository / Render service; leave CU-Escape and ZONEBREAK services intact.
+Build: npm ci --omit=dev && npm run build
+Start: npm start
+Health: /health
