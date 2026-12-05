@@ -1,34 +1,31 @@
-DROPFORGE 1.5.0 — Spectating, falls, flight and separate ranked queues
+DROPFORGE1.7.0 — Dense Ironveil, distinct wilderness maps and per-match rarities
 
-121 automated tests passed, zero failures (85.7 seconds).
+140 automated tests passed, zero failures (89.8 seconds).
 npm ci --omit=dev and npm run build passed.
-Offline PLAY.html regenerated from the release sources.
+HTTP smoke: /health reports1.7.0; index, CSS, six JS modules and PLAY.html return200.
+The real shaders rendered all three actual maps in Mesa GLES2 with no GL errors.
 
-New verification includes:
-- Height-scaled HP-only fall damage, safe short jumps and lethal long falls.
-- Manual initial parachute deployment, dive input, no midgame chute entitlement.
-- Protected wingsuit landings, blocked travel-item use and collision-safe relay.
-- Third-person deployment/item flight; normal jumps and falls stay first person.
-- Separate ranked capacities: Solo75, Duo74, Trio75, Quad72; isolated saved ratings.
-- Death clears/drops inventory and ammo, and cancels held actions and buffs.
-- Living teammate-only private HUD snapshots, selected-target interest regions,
-  camera/ADS/map/equipment mirroring, switching, automatic fallback and respawn.
-- Real WebSocket spectating authorization, dead-input rejection and ally switching.
-- Retained terrain, floors/stairs/roof access, weapons, economy and qualification.
+Validation covers:
+- Ironveil's density/footprint, 232 buildings, over1,100 floors, tall skyline,
+  narrow roads, alley gaps, continuous park and varied building heights.
+- Different settlement coordinates and road networks for all three maps;
+  harbor warehouses/containers/quay and the basin's quarry/rim/outposts.
+- Every building entrance, every physical stair flight and every rooftop crate;
+  furnished rooms and safe crate positions on every city floor.
+- Height-aware bot routing around roof vents and through stairs to street level.
+- Seeded balanced rarity shuffle, isolation between concurrent matches,
+  matching crate tiers on every floor, and authoritative crate rolls.
+- Actual client minimap cache refreshes for a new assignment on the same map.
+- Real WebSocket clients receive the same tiers and cannot override them.
+- Existing combat, economy, ranked tracks, Reloaded timers, reinsertion kits,
+  spectator HUD, card markers, movement, fall damage and flight controls.
 
-Validation uses the actual simulation/server and the real client scripts with a
-DOM/WebGL command fixture. It checks finite geometry/cameras and HUD behavior;
-it does not establish hardware FPS, actual pointer-lock behavior or production
-internet capacity. Previous-release shaders are retained; new flight and item
-geometry are exercised by the rendering fixtures. Device playtesting is still
-needed. Online spectating follows normal state snapshots and interpolation,
-not a video stream or a zero-latency connection.
+The UI checks run actual scripts with DOM/WebGL command fixtures. Software
+GLES2 rendering compiles/links the real shaders and renders actual map geometry.
+These checks do not establish real-device FPS, pointer lock or production
+internet capacity. Map pictures are separate from the game ZIP.
 
-HTTP smoke: health version1.5.0, index, CSS, all six JS modules and offline PLAY
-return200. Four rank tabs switch tracks. Profiles/economy/qualification remain
-browser-saved, not authenticated server-account progression.
-
-Not deployed. Upload all DROPFORGE/ contents to the existing repository root.
+No deployment performed. Profiles and ranks remain browser-local.
 Node24. Build: npm ci --omit=dev && npm run build
 Start: npm start
 Health: /health

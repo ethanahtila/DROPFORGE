@@ -1,4 +1,4 @@
-# DROPFORGE 1.5.0
+# DROPFORGE 1.7.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
@@ -20,7 +20,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.5.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.7.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -100,6 +100,12 @@ it is not photorealistic character art.
 | Ranked Duo | 2 | 74 |
 | Ranked Trio | 3 | 75 |
 | Ranked Quad | 4 | 72 |
+| Reloaded Duos | 2 | 100 |
+| Reloaded Trios | 3 | 99 |
+| Reloaded Quads | 4 | 100 |
+| Ranked Reloaded Duos | 2 | 74 |
+| Ranked Reloaded Trios | 3 | 75 |
+| Ranked Reloaded Quads | 4 | 72 |
 
 All modes share the rotating maps, loot, shooting and closing-zone rules.
 Trios use 99 to avoid an incomplete three-person team. Practice offers smaller
@@ -120,55 +126,90 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Maps and landing zones
+## Reloaded Showdown (1.7.0)
 
-Greywater Docks, Redstone Basin and **Ironveil City** are each 768 × 768 world
-metres, with 25 named loot territories and seven respawn stations. The territories
-form a complete partition of the map: roads, hills and spaces between points of
-interest all belong to a region. Both map views show the full colored regions;
-drop views show their boundaries. Every crate, including upper-floor and roof
-crates, uses the rarity weighting of the territory containing its position.
+Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
+each. Ranked qualification is shared with regular ranked; ratings are not.
+The seven rank tabs show the four original tracks and three Reloaded tracks.
+Existing ratings are preserved; new Reloaded ratings begin at zero.
 
-Each map has **40 travel-route layouts** with physical cover, trees, shrubs,
-planters or wayside props. Twenty of the fifty ammunition caches are placed along
-these routes. Buildings remain on flat foundations; hills use a finer 4m grid,
-blended hill shapes, bounded grades and shared smooth lighting normals. Walking
-up/down the terrain follows the surface without repeatedly falling and landing.
+Each elimination starts that player's own **20-second countdown**. Keep at least
+one teammate alive until it expires and the eliminated player returns beside a
+living teammate at their current location. No card pickup is required for this
+return. A full squad wipe eliminates the team. Different players may have
+different countdowns; every new elimination starts a new 20 seconds. Spectating
+and the squad HUD show the countdown while you wait.
 
-The original maps each contain 25 buildings, with differing warehouse/outpost
-footprints, room divisions and themed furniture arrangements. Each has an
-external stair route to its roof and a roof crate. Each original map now has
-**175 large crates and 50 ammunition caches**.
+Once **10 teams remain**, automatic returns shut off permanently for that match,
+including timers already running. Smaller practice fields that begin with ten
+teams or fewer start with automatic returns disabled. Cards and station swipes
+continue to work before and after that cutoff. A successful earlier swipe skips
+the remaining automatic wait. Automatic returns remove the obsolete card from
+the world and any carrier, preventing a second return from the same elimination.
 
-Ironveil has **50 buildings and 248 furnished floors**, with towers up to 16
-storeys and shorter buildings. Every floor has a central passage, doorways and
-three furnished rooms matching an office, apartment, clinic, laboratory, hotel
-or workshop theme. Furniture is placed to leave usable passages. Switchback
-stairs connect each floor and the roof; roof railings and ventilation plant
-provide cover. Every floor has two crates, and every building has a roof crate.
-Ironveil has **596 large crates and 50 ammunition caches** in total. Building
-heights, footprints, furnishing themes and surrounding layouts vary by zone.
+An automatic return uses a nearby safe position on the teammate's floor. If the
+teammate is airborne or the surrounding position is obstructed, reinsertion matches their position and uses an already-deployed parachute when
+they are airborne. Station returns still drop
+in over the station. Ordinary Showdown never gets automatic respawns.
 
-Stairs use actual step collision, floor slabs include stair openings, and ceilings
-block upward movement. The camera eases over steps; shots use the same eye
-position as the camera. Crates require the player's actual floor to be within
-reach. Bots landing on roofs can descend using stair routes. Portable cover,
-sensors, smoke, dropped items and crate contents respect the occupied floor.
+**Every respawn in all modes**, whether automatic or by card, now grants:
 
-The three maps rotate in order at midnight in **America/New_York**, including
-daylight saving time. Ongoing matches retain their original map. Gray / green /
-blue / purple / gold territory colors identify increasing odds of higher-rarity
-**guns**; they improve odds without guaranteeing a particular rarity. Consumables
-and ammunition have no rarity tiers.
+- One random Common gun, with its full magazine and three magazines in reserve.
+- A stack of three of one randomly selected consumable: bandages, shield elixir,
+  trauma kit, shield battery, repair foam or stride injector.
+- One random travel item: Overdrive injector, Phase relay or Wingsuit launcher.
+- Two empty slots, 100 health and zero shield. Your old equipment stays dropped.
 
-Wall jumps accept **Space or C** while airborne within **1.8m** of a wall.
-Inputs are buffered for 0.18 seconds so slightly early presses still work.
-The cooldown is one second (0.65s for Rift), with one kick per landing. A nearby
-wall prompt shows readiness, and a kick produces a contact puff, sound, brief
-screen-edge cue and a small FOV/weapon impulse. These effects do not turn aim.
-Crouching is now held input: release C to stand or end a slide. A low ceiling
-keeps the player crouched until standing is safe. The normal jump/slide/rebound
-sequence still qualifies for the existing mastery quest.
+These rolls are made by the server online. Initial deployment remains unarmed.
+Match upgrades and earned match statistics survive reinsertion.
+
+## Rebuilt maps and per-match landing zones (1.7.0)
+
+All three playable areas remain 768 × 768 metres, but their settlement shapes,
+streets, terrain and cover are now different. Geometry is fixed for a map so
+players and bots agree on walls, stairs and paths. The maps rotate in order at
+midnight in America/New_York; active matches keep their map.
+
+**Ironveil City** is now a continuous, dense urban map with 232 enterable
+buildings, 1,167 furnished floors, narrow 10–12m streets, sidewalks,
+6–8m alleys, packed blocks and a six-block central park. Financial towers rise
+up to 24 storeys alongside lower shops, apartment blocks and industrial blocks.
+Every building retains doors, themed rooms, physical stairs and roof access.
+The park has footpaths and trees; through-streets stop at its boundaries.
+Rooftop equipment, window bands, roof tanks, parked cars and lamps add detail.
+There are 2,572 supply crates plus 50 small ammunition caches.
+
+**Greywater Docks** uses a working-harbor layout with 25 larger freight buildings
+clustered around irregular yards, over 100 shipping containers, rail sidings,
+a quay and cranes. Its wooded western belt has low rolling hills; the warehouse
+and dock areas are level. The water is scenery beyond the eastern boundary.
+Main service roads and yard lanes replace the old identical road grid.
+
+**Redstone Basin** has 25 scattered outposts around a rocky central quarry bowl,
+a raised rim, winding tracks, switchbacks, sparse trees and sandstone cover.
+Its circular quarry road and branching routes give it a different shape from
+the harbor and the city's street blocks. Each original map retains 175 large
+crates and 50 small caches; twenty caches are distributed along travel routes.
+
+All maps have 25 named loot territories that partition the whole map and seven
+respawn stations. **Each match independently shuffles the zone rarity tiers**:
+six Common, seven Uncommon, six Rare, four Epic and two Legendary regions.
+The assignments stay fixed for that match and are sent by the server to every
+player. The plane/drop boundaries, minimap, full map and crate rolls use that
+same assignment. A new match refreshes the colors even on the same map.
+A high-tier territory improves gun-rarity odds; it does not guarantee the drop.
+Only guns have rarity tiers. Roof and upper-floor crates use their territory's
+current match tier as well.
+
+Terrain transitions use continuous normals and bounded slopes. City ground is
+level between building foundations; the wilderness maps keep their hills.
+Interiors are prepared by location and floor, so a dense city's unrelated
+floors do not need to be drawn from street level.
+
+Wall jumps accept Space or C while airborne within 1.8m of a wall, with a
+0.18s input buffer and one kick per landing. Cooldown is one second, or 0.65s
+for Rift. Crouch is held input: release C to stand when headroom permits.
+Camera eye height eases over stairs, and shots use the same eye height.
 
 ## Performance work
 
@@ -186,14 +227,18 @@ queries use height slices. This keeps a tower's other storeys out of local
 movement checks. These changes target CPU spikes; they do not guarantee a
 particular frame rate or live Render capacity.
 
-Local comparison against 1.3.0: a 100-actor, 30-game-second simulation's largest
-measured tick fell from about 263ms to 20ms, and its 95th-percentile tick from
-9.38ms to 3.73ms. The crowded mesh/DOM fixture dropped from about 561ms to 136ms
-per measured render and from 744,408 to 384,804 submitted vertices, despite the
-larger city. This is an instrumented local fixture, **not a real-device FPS or
-internet load benchmark**. Initial map construction/preparation is separate.
+The denser city has more total geometry and furnished floors. Placement checks
+use spatial buckets, exterior walls share compact full-height shells, interior
+meshes are loaded by nearby floor, and bots use height-aware paths around roof
+obstacles before descending stairs. This limits repeated work; actual device
+FPS and production server capacity still require live playtesting.
 
 Sprint now moves at **12.5 m/s**, compared with 7 m/s walking. A running slide starts at **20 m/s** and slows to 8 m/s over 0.8 seconds. Sprint and slide smoothly widen the field of view, lower/sway the held weapon, and have movement sounds. ADS retains its normal zoom and centered aim. Other players see a faster run cycle and an extended-leg slide pose. The existing Slide Focus, Slip Reload and Vector Break timing windows are unchanged.
+
+Ground cards have persistent name/distance markers, edge indicators when offscreen,
+and icons on both maps, including distant teammates outside the actor view radius.
+Vertical arrows show when a card is above/below your floor. Carried cards stop
+showing a ground marker; recovered or respawned players leave no stale marker.
 
 ## Team spectating, falls and travel
 
@@ -203,7 +248,7 @@ follows the teammate's camera, aim, health, shield, inventory, reload/action and
 full-map state. Previous/Next buttons, A/D, arrow keys, wheel or left/right clicks
 switch teammates. Watching cannot move or control that teammate. When the watched
 teammate dies, another living ally is selected automatically. A station respawn
-returns you to your own empty inventory. Online views use the normal network
+returns you to your own new respawn kit. Online views use the normal network
 updates and interpolation; they are not a video stream or a zero-latency feed.
 
 Ordinary falls over 4 metres inflict 8 health damage per extra metre, rounded and
@@ -247,7 +292,7 @@ Click the arena to capture the mouse. Settings include sensitivity, volume and
 view distance. Bot matches pause in the menu; online matches continue.
 The first release is desktop-only.
 
-## 1.5.0 arsenal, operators and upgrades
+## Arsenal, operators and upgrades
 
 The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
 
@@ -294,7 +339,7 @@ teammate recovers it with E, carries it separately from inventory slots, and
 holds E at a cyan respawn station for three seconds. Releasing E, moving away,
 firing, running or taking damage cancels the swipe without consuming the card.
 A completed swipe reinserts all carried teammates **above the station**, gliding
-with 100 health, no shield and empty inventory. Carried cards drop back onto the
+with 100 health, no shield and a random Common gun / consumable / travel kit. Carried cards drop back onto the
 ground if their carrier is defeated. Cards do not expire in this build.
 
 An eliminated operator watches a surviving squadmate while waiting. The round
@@ -309,9 +354,10 @@ each require execution in three different matches. The seventh requires five
 Vector Break hits in **one** match. Partial mastery counts do not carry between
 matches; a completed qualification quest stays saved. See TECHNIQUES.md.
 
-Ranked has separate online Solo, Duo, Trio and Quad queues and saved rating tracks.
+Ranked has separate online Solo, Duo, Trio and Quad queues and three Reloaded squad
+queues, each with its own saved rating track.
 Your previous rating remains the Solo rating; the other tracks begin at zero.
-The rank tab lets you inspect each track. A win gives 100 rank points, a top-ten placement
+The rank tab lets you inspect all seven tracks. A win gives 100 rank points, a top-ten placement
 25, and another placement loses 10. Each rank has five 100-point levels; an earned
 rank is protected from demotion. Ranks are Wood, Bronze, Silver, Gold, Diamond,
 Mythic, Platinum, Legendary, Masters and Pro. There is no Ranked Road.
