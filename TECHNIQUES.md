@@ -16,9 +16,9 @@ They are retained alongside the more difficult mastery challenge.
 
 ## Rebound Step
 
-Jump beside a wall, then press C while airborne within 1.2m of it. A wall kick
+Jump beside a wall, then press Space again or C while airborne within 1.8m of it. A wall kick
 pushes you away and gives a small upward boost. One use per landing, with a
-five-second cooldown. It does not let you pass through walls or add damage.
+one-second cooldown (0.65s for Rift). Slightly early presses are buffered for 0.18 seconds. It does not let you pass through walls or add damage.
 
 ## Slip Reload
 

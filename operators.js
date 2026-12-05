@@ -10,7 +10,7 @@ const OPERATORS=[
 {id:'veil',name:'Veil',classId:'controller',ability:'Smoke Screen',effect:'Create a ten-second smoke cloud that blocks sight, but not bullets.',passive:'Smoke runner',passiveInfo:'Move 15% faster inside smoke.',cooldown:30,kind:'smoke'},
 {id:'patch',name:'Patch',classId:'support',ability:'Triage',effect:'Restore 20 health over four seconds to yourself and nearby squadmates.',passive:'Field pockets',passiveInfo:'Stack 15 consumables in a slot instead of 10.',cooldown:32,kind:'heal'},
 {id:'porter',name:'Porter',classId:'support',ability:'Supply Parcel',effect:'Drop ammunition of all four types and a bandage for anyone to use.',passive:'Reinsertion specialist',passiveInfo:'Swipe respawn cards in two seconds instead of three.',cooldown:35,kind:'supply'},
-{id:'rift',name:'Rift',classId:'skirmisher',ability:'Gap Dash',effect:'Dash forward six metres without crossing solid obstacles.',passive:'Spring heel',passiveInfo:'Wall-kick cooldown is three seconds instead of five.',cooldown:18,kind:'dash'},
+{id:'rift',name:'Rift',classId:'skirmisher',ability:'Gap Dash',effect:'Dash forward six metres without crossing solid obstacles.',passive:'Spring heel',passiveInfo:'Wall-jump cooldown is 0.65 seconds instead of one.',cooldown:18,kind:'dash'},
 {id:'kite',name:'Kite',classId:'skirmisher',ability:'Updraft',effect:'Launch upward from the ground for a better route or firing angle.',passive:'Air control',passiveInfo:'Steer your glide 20% faster.',cooldown:22,kind:'updraft'}];
 const XP_THRESHOLDS=[0,90,240,460],operator=id=>OPERATORS.find(o=>o.id===id)||OPERATORS[0];
 return {CLASSES,OPERATORS,XP_THRESHOLDS,operator};});

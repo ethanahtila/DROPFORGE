@@ -1,4 +1,4 @@
-# DROPFORGE 1.3.0
+# DROPFORGE 1.4.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
@@ -20,7 +20,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.3.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.4.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -82,7 +82,7 @@ lighting on curved surfaces. Distant actors use fewer segments to limit drawing
 cost. Props, caches, car bodies, roof trim and upper tower corners have curved or
 bevelled edges. Architectural wall collision stays conservative.
 
-The built-in procedural material pack adds masonry courses/mortar, concrete
+The built-in procedural material pack adds higher-contrast grass/dirt patches, asphalt grain, visible masonry courses/mortar, concrete
 panel seams and grain, corrugated metal, granular ground/asphalt and reflective
 glass shading. Patterns are evaluated in world coordinates in the shader, with
 no external textures, CDN or image download. This remains compact stylized 3D;
@@ -115,19 +115,76 @@ The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
 ## Maps and landing zones
 
-Greywater Docks, Redstone Basin and **Ironveil City** are each 768 × 768 world metres, with
-25 points of interest, traversable hills, cover, trees, 150 large supply crates and 50 smaller ammunition caches, seven respawn stations,
-and enterable buildings. Ironveil adds 50 buildings: a mix of tall towers and low-rise shops, each with a lootable ground floor, two wide opposing doorways and two interior crates. Upper tower storeys provide solid cover and skyline silhouettes; they are not fully explorable floors. Streets have pavements, lane markings, parked cars and planters. The shared terrain surface affects movement, landing, bullet obstruction and line of sight; buildings remain on flattened sites. Trees, crates, cover and dropped loot are grounded to the surface.
-Walls and roofs stop bullets; jumpable low cover can create firing angles.
+Greywater Docks, Redstone Basin and **Ironveil City** are each 768 × 768 world
+metres, with 25 named loot territories and seven respawn stations. The territories
+form a complete partition of the map: roads, hills and spaces between points of
+interest all belong to a region. Both map views show the full colored regions;
+drop views show their boundaries. Every crate, including upper-floor and roof
+crates, uses the rarity weighting of the territory containing its position.
 
-The three maps rotate in order at midnight in **America/New_York**, including daylight
-saving time, matching Cedarville, Ohio. Ongoing matches retain their original
-map. New deployments use that day's map.
+Each map has **40 travel-route layouts** with physical cover, trees, shrubs,
+planters or wayside props. Twenty of the fifty ammunition caches are placed along
+these routes. Buildings remain on flat foundations; hills use a finer 4m grid,
+blended hill shapes, bounded grades and shared smooth lighting normals. Walking
+up/down the terrain follows the surface without repeatedly falling and landing.
 
-Gray / green / blue / purple / gold landing-zone rings identify increasing
-odds of higher-rarity **guns**. They are visible on the tactical map and in
-world while dropping. Better zones improve odds; they do not guarantee a rarity.
-Bandages and elixir have no rarity tiers.
+The original maps each contain 25 buildings, with differing warehouse/outpost
+footprints, room divisions and themed furniture arrangements. Each has an
+external stair route to its roof and a roof crate. Each original map now has
+**175 large crates and 50 ammunition caches**.
+
+Ironveil has **50 buildings and 248 furnished floors**, with towers up to 16
+storeys and shorter buildings. Every floor has a central passage, doorways and
+three furnished rooms matching an office, apartment, clinic, laboratory, hotel
+or workshop theme. Furniture is placed to leave usable passages. Switchback
+stairs connect each floor and the roof; roof railings and ventilation plant
+provide cover. Every floor has two crates, and every building has a roof crate.
+Ironveil has **596 large crates and 50 ammunition caches** in total. Building
+heights, footprints, furnishing themes and surrounding layouts vary by zone.
+
+Stairs use actual step collision, floor slabs include stair openings, and ceilings
+block upward movement. The camera eases over steps; shots use the same eye
+position as the camera. Crates require the player's actual floor to be within
+reach. Bots landing on roofs can descend using stair routes. Portable cover,
+sensors, smoke, dropped items and crate contents respect the occupied floor.
+
+The three maps rotate in order at midnight in **America/New_York**, including
+daylight saving time. Ongoing matches retain their original map. Gray / green /
+blue / purple / gold territory colors identify increasing odds of higher-rarity
+**guns**; they improve odds without guaranteeing a particular rarity. Consumables
+and ammunition have no rarity tiers.
+
+Wall jumps accept **Space or C** while airborne within **1.8m** of a wall.
+Inputs are buffered for 0.18 seconds so slightly early presses still work.
+The cooldown is one second (0.65s for Rift), with one kick per landing. A nearby
+wall prompt shows readiness, and a kick produces a contact puff, sound, brief
+screen-edge cue and a small FOV/weapon impulse. These effects do not turn aim.
+Crouching is now held input: release C to stand or end a slide. A low ceiling
+keeps the player crouched until standing is safe. The normal jump/slide/rebound
+sequence still qualifies for the existing mastery quest.
+
+## Performance work
+
+Static scenery is split into spatial sections. Sections outside the view/range and
+interiors on unrelated floors are skipped. Interior meshes are prepared a few
+sections at a time as the player approaches. Flat windows, slabs and stairs use
+simple geometry; curved furniture and character surfaces retain rounded shapes.
+Character poses and crate meshes are cached, with pose interpolation between
+cached frames. Sphere geometry is reused and the minimap's static background is
+cached instead of redrawing every floor every frame.
+
+Bot decisions are staggered. At most three new path searches run per simulation
+tick, static navigation is reused when temporary cover changes, and collision
+queries use height slices. This keeps a tower's other storeys out of local
+movement checks. These changes target CPU spikes; they do not guarantee a
+particular frame rate or live Render capacity.
+
+Local comparison against 1.3.0: a 100-actor, 30-game-second simulation's largest
+measured tick fell from about 263ms to 20ms, and its 95th-percentile tick from
+9.38ms to 3.73ms. The crowded mesh/DOM fixture dropped from about 561ms to 136ms
+per measured render and from 744,408 to 384,804 submitted vertices, despite the
+larger city. This is an instrumented local fixture, **not a real-device FPS or
+internet load benchmark**. Initial map construction/preparation is separate.
 
 Sprint now moves at **12.5 m/s**, compared with 7 m/s walking. A running slide starts at **20 m/s** and slows to 8 m/s over 0.8 seconds. Sprint and slide smoothly widen the field of view, lower/sway the held weapon, and have movement sounds. ADS retains its normal zoom and centered aim. Other players see a faster run cycle and an extended-leg slide pose. The existing Slide Focus, Slip Reload and Vector Break timing windows are unchanged.
 
@@ -137,8 +194,8 @@ Sprint now moves at **12.5 m/s**, compared with 7 m/s walking. A running slide s
 | --- | --- |
 | WASD | Move; steer while gliding |
 | Shift | Run |
-| Space | Jump; leave the transport |
-| C | Toggle crouch; slide while running; wall kick while airborne beside a wall |
+| Space | Jump; leave the transport; press again near a wall for an airborne wall jump |
+| Hold C | Crouch; slide while running. Release to stand when headroom permits. |
 | E | Open a crate, equip nearby loot, recover a teammate card |
 | Hold E at a station | Three-second respawn-card swipe |
 | 1–5 / mouse wheel | Select one of five shared inventory slots |
@@ -154,7 +211,7 @@ Click the arena to capture the mouse. Settings include sensitivity, volume and
 view distance. Bot matches pause in the menu; online matches continue.
 The first release is desktop-only.
 
-## 1.3.0 arsenal, operators and upgrades
+## 1.4.0 arsenal, operators and upgrades
 
 The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
 

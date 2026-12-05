@@ -12,7 +12,7 @@ Venn is the only starting operator. Unlock the other nine with coins earned from
 | Veil | controller | Smoke Screen: Create a ten-second smoke cloud that blocks sight, but not bullets. | Smoke runner: Move 15% faster inside smoke. | 30s |
 | Patch | support | Triage: Restore 20 health over four seconds to yourself and nearby squadmates. | Field pockets: Stack 15 consumables in a slot instead of 10. | 32s |
 | Porter | support | Supply Parcel: Drop ammunition of all four types and a bandage for anyone to use. | Reinsertion specialist: Swipe respawn cards in two seconds instead of three. | 35s |
-| Rift | skirmisher | Gap Dash: Dash forward six metres without crossing solid obstacles. | Spring heel: Wall-kick cooldown is three seconds instead of five. | 18s |
+| Rift | skirmisher | Gap Dash: Dash forward six metres without crossing solid obstacles. | Spring heel: Wall-jump cooldown is 0.65 seconds instead of one. | 18s |
 | Kite | skirmisher | Updraft: Launch upward from the ground for a better route or firing angle. | Air control: Steer your glide 20% faster. | 22s |
 
 ## Match-only upgrades

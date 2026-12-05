@@ -1,60 +1,55 @@
-DROPFORGE 1.3.0 — Elimination rewards, operator unlocks and surface update
+DROPFORGE 1.4.0 — Smooth terrain, full buildings and performance
 
-94 automated tests passed, zero failures.
-npm ci --omit=dev: passed.
-Build and JavaScript syntax checks: passed.
-Offline PLAY.html regenerated from release sources.
-HTTP smoke: /health reports 1.3.0; index, CSS, six JS modules and offline
-PLAY.html return 200. Offline scripts are self-contained.
+108 automated tests passed, zero failures.
+npm ci --omit=dev: passed. Offline PLAY.html regenerated from release sources.
+HTTP smoke: /health reports 1.4.0; index, CSS, all six JS modules and PLAY.html
+return 200. Offline scripts are self-contained.
+Actual graphics shaders compiled, linked and rendered with Mesa software GLES2
+without GL errors; the rendered terrain/material/window output was inspected.
 
-Coverage includes:
-- Fresh/migrated profiles start with Venn; owned operators persist through saves.
-- 100 elimination XP per kill, 300 XP per box, saved remainder and queued boxes.
-- Correct box tier boundaries/coin ranges, opening once, no duplicate snapshot
-  payments, no reroll on reload, exact-price operator purchases and UI locking.
-- Actual result screen reward flow and separate permanent versus match XP.
-- Online default/locked selection uses Venn; owned operator selection works.
-- Finite human geometry, tapered limbs, smooth unit normals and rounded props.
-- Actual updated shaders compiled, linked and rendered with Mesa software GLES2
-  without GL errors; the output was visually inspected. Distant actor mesh
-  detail decreases to limit render cost.
-- Three-map midnight rotation, including spring/fall DST; existing matches
-  retain their selected map.
-- Ironveil City: fifty enterable ground floors, both entrances checked, interior
-  loot, bot routes, tall/short silhouettes, upper-storey and roof bullet blocking.
-- Walk/sprint/slide speeds, wall collision, synchronized sprint state, smooth
-  movement FOV, fixed aim center, unchanged ADS zoom and actual client HUD.
-- 100-bot city simulation for 30 game seconds: finite actor positions throughout,
-  68 caches opened; about 1.7 seconds CPU here. This is a local smoke benchmark,
-  not a live server capacity guarantee.
-- 75 uniquely named guns and distinct geometry across five styles, shared
-  ammo pools, reloads, five-slot inventory and 100 damage per-trigger cap.
-- Traversable hills, terrain bullet obstruction, grounded and accessible
-  large/small caches, enterable buildings, blocking walls and roofs.
-- Small caches only supply ammunition, bandages and shield elixir; large
-  crates retain four to six items and include guns.
-- Ten operators across five classes, immediately available active/passive
-  abilities, fixed-radius count-only scans and line-of-sight Recon glow.
-- Physical temporary cover, smoke, support supplies/healing, dash and updraft.
-- Survival/hit XP, utility upgrades, respawn persistence and new-match reset;
-  characters and upgrades never increase gun damage.
-- Six consumables, distinct finite meshes and all shared-ammo types.
-- Real online operator selection, authoritative abilities/cache opening,
-  rejection of client-provided XP, upgrades and ammunition.
-- 100 local WebSocket seats, squad modes, transport/gliding, respawn cards,
-  retained qualification quests and Eastern midnight/DST map rotation.
-- UI class selection, HUD, actual renderer geometry and offline packaging.
+Verified new behavior:
+- Hold-to-crouch and release-to-stand/stop-slide, with safe headroom handling.
+- Space/C airborne wall jumps at 1.8m, 0.18s early-input buffer, one-second
+  cooldown (0.65s for Rift), readiness prompt, contact puff and screen feedback.
+- Existing slide/jump/rebound mastery sequence still qualifies correctly.
+- Gentler terrain with bounded grades, finer cells and smooth shared normals;
+  walking down hills remains grounded. Camera eye height eases over stair steps
+  and the same eye position is used by shots.
+- Forty travel-route layouts per map, physical cover/scenery and twenty existing
+  ammunition caches moved into inter-zone travel routes.
+- Loot territories partition the whole map; crate rarity matches its territory
+  on every floor, roof, road and hillside.
+- All 100 buildings have actual stair routes to their roofs. The movement tests
+  physically traverse those routes and open roof crates.
+- Ironveil has 50 buildings, 248 furnished floors and 646 crates. Every floor
+  has three themed rooms and two crates; every building has a roof crate.
+- The original maps each have 175 large crates and 50 ammunition caches, including
+  25 roof crates, differing room divisions and furnishing layouts.
+- Floor-aware crate interaction, stairs and ceiling collision, bot roof descent,
+  local height-indexed collision and correct roof/upper-floor loot placement.
+- Spatial/floor rendering culling, lazy interior preparation, cached/interpolated
+  poses, cached crate/sphere geometry and cached minimap backgrounds.
+- Existing weapons, 100 damage cap, four ammunition types, consumables, utilities,
+  match upgrades, Venn-only starter roster, reward boxes and operator purchases.
+- Online authoritative combat, operator selection, 100 local socket seats,
+  mode/squad isolation, transport, respawn cards and retained ranked techniques.
 
-The UI harness runs real scripts against DOM/WebGL command fixtures.
-A working browser binary was unavailable: actual browser graphics, pointer
-lock and device frame rates still need an in-browser check. Local socket
-coverage does not certify 100-player internet or Render performance.
-Profiles, coins, owned operators, boxes and ranked qualification remain
-browser-saved, not account-authenticated. Online ownership claims are advisory;
-production anti-cheat-secure progression needs server-backed accounts.
+Local comparison with 1.3.0 (not real-device FPS or Internet load certification):
+100 actors / 30 game seconds:
+  largest measured tick about 263ms -> 20ms; p95 about 9.38ms -> 3.73ms.
+Crowded mesh/DOM fixture:
+  measured render about 561ms -> 136ms; submitted vertices 744408 -> 384804.
+The larger city costs more total simulation work; improvements target spikes
+and rendering. Initial map preparation is separate from those measurements.
 
-Not deployed from this session. Update your existing DROPFORGE repository
-and Render service; keep CU-Escape and ZONEBREAK separate.
+The UI harness runs real scripts with DOM/WebGL command fixtures. A working
+browser binary was unavailable; hardware browser performance, actual pointer
+lock and a live 100-player Render deployment still need device/server checks.
+Profiles, economy and qualification remain browser-saved; online ownership
+claims are advisory, not authenticated server account progression.
+
+Not deployed from this session. Update your existing DROPFORGE repository and
+Render service. Keep CU-Escape and ZONEBREAK services separate.
 Build: npm ci --omit=dev && npm run build
 Start: npm start
 Health: /health
