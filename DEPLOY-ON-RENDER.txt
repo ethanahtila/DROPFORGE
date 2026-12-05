@@ -1,4 +1,4 @@
-DROPFORGE 1.7.0 — DENSE CITY, DISTINCT WORLDS AND SHUFFLED LOOT ZONES
+DROPFORGE 1.7.1 — BOT LOOTING AND BOT-ON-BOT COMBAT FIX
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
@@ -18,7 +18,7 @@ DROPFORGE 1.7.0 — DENSE CITY, DISTINCT WORLDS AND SHUFFLED LOOT ZONES
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 1.7.0.
+   It must report game DROPFORGE and version 1.7.1.
    Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 
