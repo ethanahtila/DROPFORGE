@@ -1,4 +1,4 @@
-# DROPFORGE 1.0.0
+# DROPFORGE 1.2.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
@@ -7,8 +7,9 @@ libraries, paid services or external image assets are required.
 
 ## Deploy
 
-Upload the **contents** of `DROPFORGE/` to a new GitHub repository connected to
-a new Render Web Service. Keep `package.json` at the repository root.
+Upload the **contents** of `DROPFORGE/` to your existing DROPFORGE GitHub repository,
+including the new `arsenal.js` and `operators.js`. Keep `package.json` at the
+repository root and deploy the latest commit on your existing Render service.
 
 - Node: 24
 - Build: `npm ci --omit=dev && npm run build`
@@ -19,7 +20,7 @@ a new Render Web Service. Keep `package.json` at the repository root.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.0.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.2.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -30,8 +31,8 @@ local computer run `npm start` and open `http://localhost:3000`.
 
 The centered 3D operator, side navigation and bottom event/play dock provide
 mode selection, profile/name, six free cosmetic suit finishes, rank information,
-and controls/settings. There is no Trophy Road, Battle Pass or Ranked Road.
-Skin choice, victories, rank points and qualification progress save in the
+and controls/settings. Ten operators are selectable through five class tabs; each starts with a ready ability and an active passive. There is no Trophy Road, Battle Pass or Ranked Road.
+Skin and character choice, victories, rank points and qualification progress save in the
 current browser. Clearing browser storage or changing website origin loses
 that local profile. There are no paid cosmetics or accounts in this build.
 
@@ -62,12 +63,12 @@ The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
 ## Maps and landing zones
 
-Greywater Docks and Redstone Basin are each 768 × 768 world metres, with
-25 points of interest, cover, trees, 150 supply crates, seven respawn stations,
-and enterable warehouse/outpost buildings. Each building has two interior crates.
+Greywater Docks, Redstone Basin and **Ironveil City** are each 768 × 768 world metres, with
+25 points of interest, traversable hills, cover, trees, 150 large supply crates and 50 smaller ammunition caches, seven respawn stations,
+and enterable buildings. Ironveil adds 50 buildings: a mix of tall towers and low-rise shops, each with a lootable ground floor, two wide opposing doorways and two interior crates. Upper tower storeys provide solid cover and skyline silhouettes; they are not fully explorable floors. Streets have pavements, lane markings, parked cars and planters. The shared terrain surface affects movement, landing, bullet obstruction and line of sight; buildings remain on flattened sites. Trees, crates, cover and dropped loot are grounded to the surface.
 Walls and roofs stop bullets; jumpable low cover can create firing angles.
 
-The map alternates at midnight in **America/New_York**, including daylight
+The three maps rotate in order at midnight in **America/New_York**, including daylight
 saving time, matching Cedarville, Ohio. Ongoing matches retain their original
 map. New deployments use that day's map.
 
@@ -75,6 +76,8 @@ Gray / green / blue / purple / gold landing-zone rings identify increasing
 odds of higher-rarity **guns**. They are visible on the tactical map and in
 world while dropping. Better zones improve odds; they do not guarantee a rarity.
 Bandages and elixir have no rarity tiers.
+
+Sprint now moves at **12.5 m/s**, compared with 7 m/s walking. A running slide starts at **20 m/s** and slows to 8 m/s over 0.8 seconds. Sprint and slide smoothly widen the field of view, lower/sway the held weapon, and have movement sounds. ADS retains its normal zoom and centered aim. Other players see a faster run cycle and an extended-leg slide pose. The existing Slide Focus, Slip Reload and Vector Break timing windows are unchanged.
 
 ## Controls
 
@@ -89,7 +92,8 @@ Bandages and elixir have no rarity tiers.
 | 1–5 / mouse wheel | Select one of five shared inventory slots |
 | Left click / hold | Fire a gun or use the selected consumable |
 | Right click / hold | Aim down sights; marksman optic |
-| R | Reload |
+| R | Reload from the gun type’s shared ammo pool |
+| Q | Use the selected character’s utility ability |
 | G | Drop selected slot |
 | Tab / hold | Full map, landing-zone colors and squad stations |
 | Escape | Release mouse; settings |
@@ -98,11 +102,21 @@ Click the arena to capture the mouse. Settings include sensitivity, volume and
 view distance. Bot matches pause in the menu; online matches continue.
 The first release is desktop-only.
 
+## 1.2.0 arsenal, operators and upgrades
+
+The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
+
+Characters span Assault, Recon, Controller, Support and Skirmisher (two per class). Abilities use **Q** and cooldowns, with no charge or unlock requirement. Passives are active from the start. Survival earns 1 match XP per second after leaving the transport; enemy hits earn 0.4 XP per actual damage. Automatic utility upgrades occur at 90 / 240 / 460 XP. Match XP and upgrades survive reinsertion but reset to zero in each new match. They do not increase weapon damage. See OPERATORS.md for the complete roster and upgrade effects.
+
+Recon enemies glow red only within clear sight. Headcount and Watchpost report only an enemy count within their fixed detection area, never distance or enemy markers. Terrain, walls and smoke block the red visual highlight.
+
+New consumables: Trauma kit (100 health / 6s), Shield battery (75 shield / 5s), Repair foam (25 health + 25 shield / 4s), Stride injector (15% speed for 6s after a 1s use). All have distinct 3D designs, and health/shield remain capped at 100. Bandages and elixir remain available.
+
 ## Loot and combat
 
-Each crate opens once and scatters **4–6** pickups, including at least one gun.
-Five shared slots can contain any combination of guns, bandages and elixir.
-Consumables stack up to ten per slot. When no slot is free, E replaces and drops
+Each large crate opens once and scatters **4–6** pickups, including at least one gun. Smaller blue ammunition caches drop 2–3 ammo / bandage / elixir pickups and never guns.
+Five shared slots can contain any combination of guns and the six consumables. Ammunition lives in four shared reserve pools, outside those slots.
+Consumables stack up to ten per slot (15 for Patch). When no slot is free, E replaces and drops
 the selected slot, preserving the replaced gun's ammunition.
 
 Everyone starts unarmed with **100 health and zero shield**. Maximum shield is
@@ -111,15 +125,15 @@ after a three-second use. Running, switching slots or clicking again cancels use
 There is no automatic health regeneration. Health and shield never exceed 100.
 
 Only guns have Common, Uncommon, Rare, Epic and Legendary rarities. Rarity boosts
-damage by 1 / 1.12 / 1.24 / 1.36 / 1.5. Guns have finite magazines and reserve ammo.
-There are no headshot multipliers. Every trigger pull is capped at 90 damage;
+damage by 1 / 1.12 / 1.24 / 1.36 / 1.5. Guns have finite magazines and four shared reserve types: Light (pistols + carbines), SMG, Marksman and Shells. Reloading one gun reduces the same reserve used by other carried guns of that ammo type.
+There are no headshot multipliers. Every trigger pull is capped at 100 damage;
 that cap covers the **combined shotgun pellets**, not each pellet.
 
 | Gun | Type | Common damage | Legendary damage | Range |
 | --- | --- | --- | --- | --- |
 | Kestrel | Carbine | 19 | 28.5 | 110 m |
 | Needle | SMG | 11 | 16.5 | 55 m |
-| Breaker | Shotgun | 60 maximum | 90 maximum | 24 m, with falloff |
+| Breaker | Shotgun | 66.67 maximum | 100 maximum | 24 m, with falloff |
 | Longwatch | Scoped marksman | 48 | 72 | 175 m |
 | Sidewinder | Pistol | 23 | 34.5 | 70 m |
 

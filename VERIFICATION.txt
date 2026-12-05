@@ -1,40 +1,49 @@
-DROPFORGE 1.0.0 — first playable prototype
+DROPFORGE 1.2.0 — Ironveil City and movement
 
-58 automated tests passed, zero failures.
-After the last landing-ring rendering optimization, all 21 affected
-interface/deployment/geometry tests passed again.
+84 automated tests passed, zero failures.
 npm ci --omit=dev: passed.
-JavaScript syntax checks: passed.
+Build and JavaScript syntax checks: passed.
 Offline PLAY.html regenerated from release sources.
-HTTP health and all six public game assets: passed; /health reports 1.0.0.
+HTTP smoke: /health reports 1.2.0; index, CSS, five JS modules and offline
+PLAY.html return 200. Offline scripts are self-contained.
 
-Verified coverage includes:
-- 100 local WebSocket seats in one match, authoritative loot and inventory,
-  proximity/wall checks, coalesced key presses, finite ammo and damage.
-- Solo / Duo / Trio / Quad / Ranked mode isolation, complete squads, shared
-  victory, friendly-fire protection, teammate following and 99-seat Trios.
-- Transport departure timing, automatic drop, glide steering and drop-zone
-  color/rarity probabilities.
-- Enterable buildings with interior loot, blocking walls and roofs.
-- Respawn card pickup, carried-card drops, held-E swipe, interruption, empty-kit
-  reinsertion above stations, and actual multiplayer respawn synchronization.
-- 100 health, zero starting shield, 100 maximum shield, healing caps, five
-  inventory slots, mouse-wheel / numbers, scope / ADS and captured mouse input.
-- Four to six crate items, five gun rarities, 90-damage total shotgun cap.
-- Rebound Step, Slip Reload, actual achievable Vector Break sequences and
-  rejection of ordinary / missed / late / too-close / unaimed attempts.
-- Retained six qualification quests and five-in-one-match mastery progress,
-  including no accumulation of partial mastery between matches.
-- Eastern midnight map rotation, including daylight saving transitions.
+Coverage includes:
+- Three-map midnight rotation, including spring/fall DST; existing matches
+  retain their selected map.
+- Ironveil City: fifty enterable ground floors, both entrances checked, interior
+  loot, bot routes, tall/short silhouettes, upper-storey and roof bullet blocking.
+- Walk/sprint/slide speeds, wall collision, synchronized sprint state, smooth
+  movement FOV, fixed aim center, unchanged ADS zoom and actual client HUD.
+- 100-bot city simulation for 30 game seconds: finite actor positions throughout,
+  68 caches opened; about 1.7 seconds CPU here. This is a local smoke benchmark,
+  not a live server capacity guarantee.
+- 75 uniquely named guns and distinct geometry across five styles, shared
+  ammo pools, reloads, five-slot inventory and 100 damage per-trigger cap.
+- Traversable hills, terrain bullet obstruction, grounded and accessible
+  large/small caches, enterable buildings, blocking walls and roofs.
+- Small caches only supply ammunition, bandages and shield elixir; large
+  crates retain four to six items and include guns.
+- Ten operators across five classes, immediately available active/passive
+  abilities, fixed-radius count-only scans and line-of-sight Recon glow.
+- Physical temporary cover, smoke, support supplies/healing, dash and updraft.
+- Survival/hit XP, utility upgrades, respawn persistence and new-match reset;
+  characters and upgrades never increase gun damage.
+- Six consumables, distinct finite meshes and all shared-ammo types.
+- Real online operator selection, authoritative abilities/cache opening,
+  rejection of client-provided XP, upgrades and ammunition.
+- 100 local WebSocket seats, squad modes, transport/gliding, respawn cards,
+  retained qualification quests and Eastern midnight/DST map rotation.
+- UI class selection, HUD, actual renderer geometry and offline packaging.
 
-The UI harness runs real game scripts against DOM and WebGL command fixtures.
-A working browser binary was unavailable, so this is not a certification of
-hardware graphics, pointer-lock behavior or frame rates on actual devices.
-100 local sockets do not certify 100-player internet or Render performance.
-Profiles and ranked qualification are browser-saved, not account-authenticated.
+The UI harness runs real scripts against DOM/WebGL command fixtures.
+A working browser binary was unavailable: hardware graphics, actual pointer
+lock and device frame rates still need an in-browser check. Local socket
+coverage does not certify 100-player internet or Render performance.
+Profiles and ranked qualification remain browser-saved, not authenticated.
 
-Not deployed from this session. Deploy the contents of DROPFORGE/ to a NEW
-repository / Render service; leave CU-Escape and ZONEBREAK services intact.
+Not deployed from this session. Update your existing DROPFORGE repository
+and Render service; keep CU-Escape and ZONEBREAK separate.
 Build: npm ci --omit=dev && npm run build
 Start: npm start
 Health: /health
+Docker context: .

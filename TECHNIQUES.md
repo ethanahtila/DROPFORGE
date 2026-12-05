@@ -40,7 +40,7 @@ There is **no counter-steering requirement and no landing-only timing window**.
 This is the revised version agreed after the original sequence was too difficult.
 
 A qualifying shot has **75% less random spread than its normal aimed spread**.
-It does not increase bullet damage or bypass the 90-damage shotgun trigger cap.
+It does not increase bullet damage or bypass the 100-damage shotgun trigger cap.
 Each rebound can qualify one trigger pull; shotgun pellets cannot grant several
 credits. Friendly, blocked, missed, late and too-close shots do not count.
 
