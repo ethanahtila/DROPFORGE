@@ -37,3 +37,31 @@ Each level reduces base ability cooldown by 8% (24% at level 3). Other improveme
 Recon count abilities report only a count; no enemy distances or markers are shown. All Recon operators highlight enemies red only in clear sight. Walls, hills and smoke obstruct that highlight.
 
 Controller cover is real collision and bullet cover and disappears on expiry. Smoke blocks visual detection and bots’ sight but not bullets. Support includes both healing and non-healing supply / reinsertion utility.
+
+
+## Charged supers · F
+
+Q utility abilities are unchanged. All F supers start at zero charge and combine
+one full meter per 600 actual enemy damage with one per 120 seconds alive after
+transport departure. Super damage does not normally recharge the meter; damaging six distinct enemies
+with one cast refills it instantly. Allies and repeated hits on one enemy do not count. They do not use
+inventory/ammo. The HUD shows charge and readiness. Waiting Island disables them.
+Aim before pressing F; warning geometry locks in at activation. Weapons cannot
+fire during wind-up. Death before impact cancels it. Walls block every super,
+and each target takes damage at most once per cast, even where lanes overlap.
+
+| Operator | Super | Damage | Range / pattern | Warning |
+|---|---|---:|---|---:|
+| Venn | Breach Wave | 160 | 22 m directional cone | 0.85 s |
+| Bastion | Siegebreaker | 175 | 10 m radius at casting position | 1.1 s |
+| Tally | Rail Lance | 185 | 100 m beam, 0.95 m hit radius | 1.15 s |
+| Parallax | Skyfall | 155 | Aim point up to 50 m; 5.5 m blast radius | 1.5 s |
+| Lattice | Fault Grid | 150 | Four crossing 24 m energy lanes, 2 m hit radius | 1.2 s |
+| Veil | Vapor Collapse | 145 | Three 5 m blasts spread about 22 m ahead; four-second smoke | 1.35 s |
+| Patch | Vital Shock | 135 | 12 m radius; also restores 35 ally health | 1 s |
+| Porter | Express Delivery | 165 | Descending capsule up to 32 m; 7 m blast radius | 1.8 s |
+| Rift | Rift Cutter | 170 | 28 m cut, 2 m hit radius; then an obstacle-safe blink | 0.7 s |
+| Kite | Cyclone Array | 150 | Three diverging 40 m lances, 1.3 m hit radius | 1.1 s |
+
+All damage is absorbed by shield first. Normal guns retain the 100-damage cap.
+Supers never increase maximum health, shield or base gun damage.

@@ -1,50 +1,52 @@
-DROPFORGE 1.8.1 — CONDENSED MODE SELECTION
+DROPFORGE 1.9.0 — INTERACTIVE ITEMS + OPERATOR SUPERS
 
-Release checks: npm ci --omit=dev, npm run build, npm test (Node 24).
-Final result: 167 tests passed, 0 failed (59.3 seconds).
+Build/install: npm ci --omit=dev && npm run build (Node 24).
+Full regression result: 176 tests passed, 0 failed (69.9 seconds).
+After the six-enemy chaining addition: all 7 targeted combat/network tests passed,
+including the new five-versus-six boundary and no-duplicate-refill check.
 
-Mode selector: four squad-size buttons, then Normal/Reloaded/Ranked. Ranked
-squads retain a compact Normal/Reloaded format selector. All fourteen existing
-combinations remain reachable; Solo Reloaded is disabled. Switching squads
-preserves play type when possible; ranked locks, capacities and independent
-rank tracks are preserved. All fourteen combinations were checked in the actual
-client scripts using the DOM fixture.
+Twelve deterministic loose weapons per match map, mostly common and occasionally
+uncommon; spread across regions, accessible, grounded, no overlap and no refill.
+Players still deploy unarmed. Waiting Island supplies are separate and unchanged.
 
-Preparation: separate cached indoor staging room, selected operator/suit preview,
-no match map or game simulation. Returning from a match restores that room.
-Online matchmaking: shared Haven Island, ten enterable huts, rolling hills,
-75 common gun spawns and 60 ammo spawns; supplies replenish. Damage, fall damage,
-elimination rewards, qualification progress and pass XP are disabled there.
-Fresh match creation clears all practice inventory, ammo and match upgrades.
-World-scoped island input cannot control the subsequent match. Leaving removes
-the island actor and queued seat. Queues retain the existing 20-second bot fill.
+All nine consumables now have animated first-person use poses, visible remote
+operator use poses, and completion effects. Boxes open with hinged lids, pickups
+bob/turn, cards pulse, cover unfolds, smoke swirls, healing particles rise and
+sensors sweep. Utility activations include shield rings, scanning pulses, dash
+trails and launch effects. Use times, cancellation and inventory rules remain.
 
-IGNITION: 100 free levels at 500 XP, twelve unlockable emotes plus free Wave,
-eight suit finishes, five coin boxes and seventy-five coin rewards. Claims,
-daily bonuses and match XP are duplicate-safe; daily progress resets using the
-Cedarville America/New_York calendar. Saves are local to the current browser.
-No payment integration or automatic pass expiration has been added.
+Ten operator supers: F key or HUD button, separate from Q utilities. Charge is
+server-owned: actual enemy damage /600 plus active alive time /120 seconds.
+Supers begin empty, are unavailable on the island or transport/intentional
+flight, and consume one full meter. Super damage does not grant normal recharge. A cast damaging six distinct enemies
+fully refills the meter and triggers a SUPER CHAIN notification; fewer give none.
+Each cast locks aim/origin, has a visible 0.7–1.8 second warning and resolves
+once; dying before impact cancels it. Weapons cannot fire during the wind-up.
+Damage ranges 135–185, shield first; gun damage remains capped at 100. All
+patterns have finite range and honor solid cover/team safety. Patch also heals
+nearby allies; Veil leaves smoke; Rift follows with an obstacle-safe blink.
+Bots use the same charge and damage rules. See OPERATORS.md for the full table.
 
-Emotes: B menu, full-body third-person animation, movement/jump/fire cancellation,
-ownership checks and synchronized multiplayer state. Combat emotes give no
-protection. All thirteen animation meshes have finite vertices and distinct poses.
-Client checks cover emote input without pausing, pass paging/claiming, saved
-unlocks, island queue HUD/input and clean deployment. Real WebSocket tests cover
-shared island interaction/emotes, inventory reset and disconnect cleanup.
+New simulation tests exercise every super shape/damage/telegraph, no duplicate
+impact, actual-damage charging, time charge, cover/team safety, death cancellation,
+waiting-island protection, inventory preservation and deterministic floor loot.
+New real-WebSocket check verifies rejected charge spoofing, coalesced F pulses,
+shared warnings, authoritative 185-damage hit and unchanged loose spawn count.
+Client checks verify F/HUD, finite item/remote poses, all ten warning and impact
+meshes and distinct progressing hand animations. Existing checks retain bot
+combat, squads, ranked, cards, maps, travel, pass rewards and queue separation.
 
-Actual game shaders compiled/linked and rendered in Mesa software GLES2 without
-GL errors. Haven Island and Supernova preview were visually inspected. These
-checks do not certify hardware browser FPS, real mouse capture or public-internet
-latency. Other regressions retain bot combat, map rotation, squads, ranked,
-Reloaded, cards, spectating, all guns, terrain, UI and authoritative networking.
+Game shader compilation and real draw calls were checked through Mesa software
+GLES2, with first-person item and super previews visually inspected. DOM/WebGL
+fixtures execute the actual client scripts but do not certify hardware FPS,
+real browser pointer lock, production internet latency or Render capacity.
 
-HTTP /health reports DROPFORGE 1.8.1. All six JS modules, stylesheet, main page
-and offline PLAY.html are served; PLAY.html contains no external dependencies.
-No runtime npm dependencies, external images or services were added.
+HTTP /health and the six JS modules/offline build are checked before packaging.
+No runtime npm dependencies or external image assets were added.
+No deployment performed. Profiles/economy/ranks remain browser-local and online
+ownership/qualification claims remain advisory rather than account-authenticated.
 
-No deployment performed. Profiles, economy and ranks remain browser-local;
-online ownership claims are advisory, not backed by authenticated accounts.
-Build: npm ci --omit=dev && npm run build
+Render build: npm ci --omit=dev && npm run build
 Start: npm start
 Health check path: /health
-Docker build context: .
+Docker context: .

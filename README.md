@@ -1,11 +1,39 @@
-# DROPFORGE 1.8.1
+# DROPFORGE 1.9.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.8.1
+## New in 1.9.0
+
+Each match starts with **twelve loose weapons** distributed across its loot
+regions. They are mostly common, occasionally uncommon, do not respawn, and
+use the same proximity checks and inventory slots as boxed weapons.
+
+Non-weapon pickups gently turn and bob. Boxes have hinged opening animations;
+consumables now have item-specific hand actions: bandage wrapping, bottle
+lifting/tilting, opening trauma kits, battery connections, foam spray, injector
+plungers, spinning phase relays and unfolding travel gear. Nearby operators
+show their use poses too. Utility activations have visible pulses, expanding
+scans, unfolding cover, animated smoke/healing fields and moving sensor sweeps.
+These visual effects do not change their original use times or effects.
+
+Every operator now has an **F super**, separate from Q utility. Supers begin
+empty and charge through actual enemy damage (600 damage for a full meter),
+plus time alive after leaving the transport (120 seconds for a full meter).
+Both sources combine. Supers deal 135–185 damage, exceeding the **gun-only**
+100-damage cap; health and shield still cap at 100 each. Super damage grants no normal recharge, but damaging six different enemies
+with one cast immediately refills the super meter. Allies do not count. Waiting-island play gives no super charge or damage.
+
+Press F to commit your current aim. The attack shows a 0.7–1.8 second warning
+before impact. You can move while it winds up, but cannot fire a weapon during
+that wind-up. Its origin and target remain fixed. Solid cover blocks damage,
+allies are safe, and dying before the impact cancels it. Bots use the same
+charge rules. Charges persist through reinsertion but reset for a new match.
+See OPERATORS.md for each super’s range, damage and effect.
+
+## Condensed mode selection (1.8.1)
 
 Mode selection now groups the options: choose Solo, Duo, Trio or Quad, then
 Normal, Reloaded or Ranked. Reloaded needs a squad. Ranked squads have a compact
@@ -50,7 +78,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.8.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.9.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -163,7 +191,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.8.1)
+## Reloaded Showdown (1.9.0)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -200,7 +228,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.8.1)
+## Rebuilt maps and per-match landing zones (1.9.0)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so
@@ -321,6 +349,7 @@ a reusable midgame parachute. Small ammunition caches still contain no guns.
 | Right click / hold | Aim down sights; marksman optic |
 | R | Reload from the gun type’s shared ammo pool |
 | Q | Use the selected character’s utility ability |
+| F | Activate the operator’s charged super |
 | G | Drop selected slot |
 | Tab / hold | Full map, landing-zone colors and squad stations |
 | Escape | Release mouse; settings |
