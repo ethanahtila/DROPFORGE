@@ -1,7 +1,14 @@
-DROPFORGE 1.8.0 — HAVEN ISLAND + IGNITION PASS
+DROPFORGE 1.8.1 — CONDENSED MODE SELECTION
 
 Release checks: npm ci --omit=dev, npm run build, npm test (Node 24).
 Final result: 167 tests passed, 0 failed (59.3 seconds).
+
+Mode selector: four squad-size buttons, then Normal/Reloaded/Ranked. Ranked
+squads retain a compact Normal/Reloaded format selector. All fourteen existing
+combinations remain reachable; Solo Reloaded is disabled. Switching squads
+preserves play type when possible; ranked locks, capacities and independent
+rank tracks are preserved. All fourteen combinations were checked in the actual
+client scripts using the DOM fixture.
 
 Preparation: separate cached indoor staging room, selected operator/suit preview,
 no match map or game simulation. Returning from a match restores that room.
@@ -31,7 +38,7 @@ checks do not certify hardware browser FPS, real mouse capture or public-interne
 latency. Other regressions retain bot combat, map rotation, squads, ranked,
 Reloaded, cards, spectating, all guns, terrain, UI and authoritative networking.
 
-HTTP /health reports DROPFORGE 1.8.0. All six JS modules, stylesheet, main page
+HTTP /health reports DROPFORGE 1.8.1. All six JS modules, stylesheet, main page
 and offline PLAY.html are served; PLAY.html contains no external dependencies.
 No runtime npm dependencies, external images or services were added.
 

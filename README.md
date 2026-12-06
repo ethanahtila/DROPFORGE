@@ -1,11 +1,17 @@
-# DROPFORGE 1.8.0
+# DROPFORGE 1.8.1
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.8.0
+## New in 1.8.1
+
+Mode selection now groups the options: choose Solo, Duo, Trio or Quad, then
+Normal, Reloaded or Ranked. Reloaded needs a squad. Ranked squads have a compact
+Normal/Reloaded format selector, retaining all seven independent ranked tracks.
+
+## Haven Island and Ignition (1.8.0)
 
 Preparation takes place in a dedicated indoor operator room. Online matchmaking
 then takes you to **Haven Island**, a shared practice space with rolling hills,
@@ -44,7 +50,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.8.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.8.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -157,7 +163,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.8.0)
+## Reloaded Showdown (1.8.1)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -194,7 +200,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.8.0)
+## Rebuilt maps and per-match landing zones (1.8.1)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so
