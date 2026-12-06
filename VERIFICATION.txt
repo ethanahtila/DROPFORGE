@@ -1,36 +1,43 @@
-DROPFORGE1.7.1 — Bot looting and bot-on-bot combat fix
+DROPFORGE 1.8.0 — HAVEN ISLAND + IGNITION PASS
 
-149 automated tests passed, zero failures (84.4 seconds).
-npm ci --omit=dev and npm run build passed.
-HTTP smoke: health reports1.7.1; index, CSS, all six modules and PLAY.html return200.
+Release checks: npm ci --omit=dev, npm run build, npm test (Node 24).
+Final result: 167 tests passed, 0 failed (59.3 seconds).
 
-Cause reproduced in1.7.0: five of the six staggered thinking schedules could
-never trigger their interact press. Only phase zero opened a nearby crate and
-picked up a gun. The patch makes interaction pulses independent of global tick
-phase, with a slower final approach so bots do not overshoot nearby pickups.
+Preparation: separate cached indoor staging room, selected operator/suit preview,
+no match map or game simulation. Returning from a match restores that room.
+Online matchmaking: shared Haven Island, ten enterable huts, rolling hills,
+75 common gun spawns and 60 ammo spawns; supplies replenish. Damage, fall damage,
+elimination rewards, qualification progress and pass XP are disabled there.
+Fresh match creation clears all practice inventory, ammo and match upgrades.
+World-scoped island input cannot control the subsequent match. Leaving removes
+the island actor and queued seat. Queues retain the existing 20-second bot fill.
 
-New checks cover:
-- All six schedules open crates and pick up usable guns.
-- Fifteen initially unarmed Solo bots loot and fight with no human present.
-- A nearby opposing bot is selected ahead of a more distant human.
-- Squads select enemies and retain friendly-fire protection.
-- Shotgun bots approach into weapon range before firing.
-- Unarmed bots prioritize guns over unwanted supplies/full ammunition piles.
-- Bots reload, continue attacking and retarget surviving opponents.
-- Actual WebSocket server bots loot and damage one another with a human idle
-  elsewhere; the human receives the changing alive count.
+IGNITION: 100 free levels at 500 XP, twelve unlockable emotes plus free Wave,
+eight suit finishes, five coin boxes and seventy-five coin rewards. Claims,
+daily bonuses and match XP are duplicate-safe; daily progress resets using the
+Cedarville America/New_York calendar. Saves are local to the current browser.
+No payment integration or automatic pass expiration has been added.
 
-The controlled fifteen-bot scenario armed all15 and produced14 bot-on-bot
-eliminations. This demonstrates the fix, not a real-device performance result.
-The renderer and the three rebuilt maps are retained from1.7.0.
+Emotes: B menu, full-body third-person animation, movement/jump/fire cancellation,
+ownership checks and synchronized multiplayer state. Combat emotes give no
+protection. All thirteen animation meshes have finite vertices and distinct poses.
+Client checks cover emote input without pausing, pass paging/claiming, saved
+unlocks, island queue HUD/input and clean deployment. Real WebSocket tests cover
+shared island interaction/emotes, inventory reset and disconnect cleanup.
 
-Existing simulation, client-fixture and server regression checks cover ranked,
-Reloaded respawns, spectating, card markers, shuffled rarities, movement, fall
-damage, weapons, inventories and saved economy. Hardware/browser playtesting
-and live Render capacity still need actual-device checks.
+Actual game shaders compiled/linked and rendered in Mesa software GLES2 without
+GL errors. Haven Island and Supernova preview were visually inspected. These
+checks do not certify hardware browser FPS, real mouse capture or public-internet
+latency. Other regressions retain bot combat, map rotation, squads, ranked,
+Reloaded, cards, spectating, all guns, terrain, UI and authoritative networking.
 
-No deployment performed. Profiles/ranks remain browser-local.
-Node24. Build: npm ci --omit=dev && npm run build
+HTTP /health reports DROPFORGE 1.8.0. All six JS modules, stylesheet, main page
+and offline PLAY.html are served; PLAY.html contains no external dependencies.
+No runtime npm dependencies, external images or services were added.
+
+No deployment performed. Profiles, economy and ranks remain browser-local;
+online ownership claims are advisory, not backed by authenticated accounts.
+Build: npm ci --omit=dev && npm run build
 Start: npm start
-Health: /health
-Docker context: .
+Health check path: /health
+Docker build context: .

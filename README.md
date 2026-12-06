@@ -1,27 +1,33 @@
-# DROPFORGE 1.7.1
+# DROPFORGE 1.8.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## Bot combat patch (1.7.1)
+## New in 1.8.0
 
-Bot loot interaction now works for all six staggered thinking schedules. A
-server timing mismatch previously prevented five schedules from opening crates
-or picking up weapons. Bots now alternate their interaction presses on their
-own schedule and slow their final approach to pickups instead of overshooting.
+Preparation takes place in a dedicated indoor operator room. Online matchmaking
+then takes you to **Haven Island**, a shared practice space with rolling hills,
+ten accessible huts and replenishing common guns and ammunition. Practice is
+invulnerable and awards no progression. Matchmaking still deploys after 20 seconds
+(or when full), with bots filling remaining seats. Deployment always creates a
+fresh unarmed inventory; nothing from the island carries over. Escape > Leave
+cancels matchmaking. Offline bot games go straight into their selected match.
 
-Unarmed bots prioritize usable guns, and nearby loot claims spread bots across
-available pickups/crates. Full ammunition piles no longer mask other pickups.
-Bots select opposing actors by visibility, team and distance, with the same
-rules for human and bot opponents. Friendly fire remains disabled in squads.
-Weapon range now controls engagement distance: shotgun bots close in and avoid
-wasting shots outside their range. Bots reload and retarget surviving opponents.
+**IGNITION** is a free, 100-level gameplay pass with 500 XP per level and a
+reward at every level: twelve animated emotes, eight exclusive suit finishes,
+five coin caches and coins. Earn 100 XP per elimination, 60 per active minute,
+and a match-finish bonus (300 for a win, 100 for top ten, otherwise 25).
+Three daily challenges give extra XP for five eliminations, five active minutes
+and one victory, resetting at midnight in America/New_York. The first pass has
+no expiration timer or paid track. Claim rewards in the pass tab; unlocked suits
+join your customization options. Existing saves are preserved.
 
-The regression checks include every thinking phase, a fifteen-bot Solo fight
-with no humans, opposing-bot targeting with a human farther away, squad safety,
-short-range pursuit, reloading and a real-server fight while a human stays idle.
+Press **B** for the emote menu. Wave is available immediately; twelve more emotes
+come from the pass. Emotes animate your full operator in a third-person view for
+up to five seconds. Moving, jumping or firing cancels them. They offer no combat
+protection. Preview emotes from the pass or the preparation room.
 
 ## Deploy
 
@@ -38,7 +44,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.7.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.8.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -47,10 +53,17 @@ local computer run `npm start` and open `http://localhost:3000`.
 
 ## Preparation lobby
 
+The preparation screen now uses its own indoor staging room, with a display
+platform, equipment lockers, benches and soft lighting. It does not render or
+simulate a battlefield. Your selected operator and suit appear in a relaxed
+standing pose; changing either updates the preview. Joining online matchmaking loads the separate practice island. Starting a match loads its actual map;
+returning to the menu restores the staging room. Daily map rotation changes the
+event information, not this room.
+
 The centered 3D operator, side navigation and bottom event/play dock provide
 mode selection, profile/name, six free cosmetic suit finishes, rank information,
-and controls/settings. Ten operators are listed through five class tabs. **Venn is the only starting operator**; buy the other nine with earned coins. Once owned, an operator starts each match with a ready ability and an active passive. There is no Trophy Road, Battle Pass or Ranked Road.
-Skin and character choice, victories, rank points and qualification progress save in the
+and controls/settings. Ten operators are listed through five class tabs. **Venn is the only starting operator**; buy the other nine with earned coins. Once owned, an operator starts each match with a ready ability and an active passive. There is no Trophy Road or Ranked Road. The Ignition pass is described above.
+Pass progress, emotes, suit and character choice, victories, rank points and qualification progress save in the
 current browser. Clearing browser storage or changing website origin loses
 that local profile. There are no paid cosmetics or accounts in this build.
 
@@ -144,7 +157,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.7.1)
+## Reloaded Showdown (1.8.0)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -181,7 +194,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.7.1)
+## Rebuilt maps and per-match landing zones (1.8.0)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so
