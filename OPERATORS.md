@@ -1,4 +1,4 @@
-# DROPFORGE 1.1.0 — Operators
+# DROPFORGE 1.9.1 — Operators
 
 Venn is the only starting operator. Unlock the other nine with coins earned from elimination reward boxes. Select an owned operator before deployment; locked operators can be previewed. Q uses the active utility ability; passives require no unlock. All operators start at 100 health, zero shield and upgrade level zero. No character or upgrade increases gun damage.
 
@@ -65,3 +65,25 @@ and each target takes damage at most once per cast, even where lanes overlap.
 
 All damage is absorbed by shield first. Normal guns retain the 100-damage cap.
 Supers never increase maximum health, shield or base gun damage.
+
+
+## Operator identification
+
+Suit color remains customizable. Identify operators by their equipment and
+headgear even when everyone has the same suit finish:
+
+| Operator | Signature appearance |
+|---|---|
+| Venn | Open helmet, oversized single shoulder and diagonal ammunition harness |
+| Bastion | Enclosed slit visor, broad armor collar, reinforced knee plates and bracers |
+| Tally | Knit watch cap, monocular scanner, tall antenna and wrapped scarf |
+| Parallax | Broad optical visor, paired sensor fins and split survey coat |
+| Lattice | Engineer helmet with brim, exposed equipment frame and tool apron |
+| Veil | Deep hood, twin-filter respirator and angular shoulder cape |
+| Patch | Medical headband, rescue vest, treatment canisters and medical backpack |
+| Porter | Courier cap, large cargo pack, twin satchels and shoulder straps |
+| Rift | Swept hair crest, lower-face mask and asymmetric cropped jacket |
+| Kite | Flight helmet, round goggles, trailing scarf and twin thrusters |
+
+Looks are cosmetic. Movement, body collision, health, damage, unlock prices,
+super charge and the six-enemy chaining rule are unchanged.

@@ -1,52 +1,35 @@
-DROPFORGE 1.9.0 — INTERACTIVE ITEMS + OPERATOR SUPERS
+DROPFORGE 1.9.1 — DISTINCT OPERATOR LOOKS
 
-Build/install: npm ci --omit=dev && npm run build (Node 24).
-Full regression result: 176 tests passed, 0 failed (69.9 seconds).
-After the six-enemy chaining addition: all 7 targeted combat/network tests passed,
-including the new five-versus-six boundary and no-duplicate-refill check.
+Installed/built with Node 24: npm ci --omit=dev && npm run build.
+20 existing client/render regression tests passed before final gear alignment.
+After final gear alignment: all 6 focused render/lobby checks passed.
+All 100 operator/pose combinations were checked again successfully.
 
-Twelve deterministic loose weapons per match map, mostly common and occasionally
-uncommon; spread across regions, accessible, grounded, no overlap and no refill.
-Players still deploy unarmed. Waiting Island supplies are separate and unchanged.
+Each of the ten existing operator IDs has signature 3D headgear, outfit panels,
+equipment, face palette and accent details. Main suit finishes remain applied
+to the clothing. First-person cuffs and bracers have operator details too.
+Preparation, operator previews, online/bot bodies, emotes, flight, item use and
+spectating share the same procedural appearance. Decorative plates transform
+with the animated body, including intentional flight and crouching.
 
-All nine consumables now have animated first-person use poses, visible remote
-operator use poses, and completion effects. Boxes open with hinged lids, pickups
-bob/turn, cards pulse, cover unfolds, smoke swirls, healing particles rise and
-sensors sweep. Utility activations include shield rings, scanning pulses, dash
-trails and launch effects. Use times, cancellation and inventory rules remain.
+All ten operators were rendered with the same Slate suit in Mesa software GLES2
+and the lineup was visually inspected. Actual shaders compiled/linked and
+rendered without GL errors. A separate 100-combination check covered each
+operator standing, crouched, sliding, freefalling, parachuting, wingsuiting,
+running, emoting, using an item and casting a super with finite geometry.
 
-Ten operator supers: F key or HUD button, separate from Q utilities. Charge is
-server-owned: actual enemy damage /600 plus active alive time /120 seconds.
-Supers begin empty, are unavailable on the island or transport/intentional
-flight, and consume one full meter. Super damage does not grant normal recharge. A cast damaging six distinct enemies
-fully refills the meter and triggers a SUPER CHAIN notification; fewer give none.
-Each cast locks aim/origin, has a visible 0.7–1.8 second warning and resolves
-once; dying before impact cancels it. Weapons cannot fire during the wind-up.
-Damage ranges 135–185, shield first; gun damage remains capped at 100. All
-patterns have finite range and honor solid cover/team safety. Patch also heals
-nearby allies; Veil leaves smoke; Rift follows with an obstacle-safe blink.
-Bots use the same charge and damage rules. See OPERATORS.md for the full table.
+The renderer retains its actor pose cache and distance-based detail system.
+No image downloads, runtime dependencies or external assets were added. These
+are cosmetic changes; hitboxes, health, movement, damage, unlocks, super charge
+and the six-enemy super-chain rule are unchanged. Existing saved operators,
+suits and pass rewards keep their IDs and ownership.
 
-New simulation tests exercise every super shape/damage/telegraph, no duplicate
-impact, actual-damage charging, time charge, cover/team safety, death cancellation,
-waiting-island protection, inventory preservation and deterministic floor loot.
-New real-WebSocket check verifies rejected charge spoofing, coalesced F pulses,
-shared warnings, authoritative 185-damage hit and unchanged loose spawn count.
-Client checks verify F/HUD, finite item/remote poses, all ten warning and impact
-meshes and distinct progressing hand animations. Existing checks retain bot
-combat, squads, ranked, cards, maps, travel, pass rewards and queue separation.
+HTTP /health reports 1.9.1. Main JS/HTML routes respond successfully. PLAY.html
+is rebuilt and self-contained. Device FPS, hardware browser mouse capture and
+public internet/Render load have not been certified by these software checks.
+No deployment performed; profile progress remains browser-local.
 
-Game shader compilation and real draw calls were checked through Mesa software
-GLES2, with first-person item and super previews visually inspected. DOM/WebGL
-fixtures execute the actual client scripts but do not certify hardware FPS,
-real browser pointer lock, production internet latency or Render capacity.
-
-HTTP /health and the six JS modules/offline build are checked before packaging.
-No runtime npm dependencies or external image assets were added.
-No deployment performed. Profiles/economy/ranks remain browser-local and online
-ownership/qualification claims remain advisory rather than account-authenticated.
-
-Render build: npm ci --omit=dev && npm run build
+Build: npm ci --omit=dev && npm run build
 Start: npm start
 Health check path: /health
 Docker context: .

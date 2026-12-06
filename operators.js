@@ -25,5 +25,18 @@ rift:{name:'Rift Cutter',shape:'beam',range:28,width:2,damage:170,delay:.7,color
 kite:{name:'Cyclone Array',shape:'trident',range:40,width:1.3,damage:150,delay:1.1,color:[.5,1,1],text:'Three diverging wind lances, each stopped by cover.'}
 };
 for(const o of OPERATORS)o.super=SUPERS[o.id];
+const LOOKS={
+venn:{accent:[.91,.57,.24],face:[.62,.43,.31],description:'Open combat helmet, single heavy shoulder and diagonal ammunition harness.'},
+bastion:{accent:[.69,.72,.68],face:[.78,.58,.44],description:'Enclosed slit-visor helmet, broad armor collar and reinforced bracers.'},
+tally:{accent:[.38,.76,.73],face:[.43,.29,.23],description:'Knitted watch cap, monocular scanner, tall antenna and wrapped scarf.'},
+parallax:{accent:[.59,.69,.91],face:[.72,.5,.37],description:'Wide optical visor, twin sensor fins and long split survey coat.'},
+lattice:{accent:[.94,.73,.26],face:[.53,.36,.27],description:'Brimmed engineer helmet, exposed backpack frame and tool apron.'},
+veil:{accent:[.65,.51,.76],face:[.74,.54,.4],description:'Deep hood, twin-filter respirator and angular shoulder cape.'},
+patch:{accent:[.6,.89,.77],face:[.39,.27,.23],description:'Medical headband, bright rescue vest and round treatment canisters.'},
+porter:{accent:[.84,.63,.36],face:[.67,.46,.32],description:'Brimmed courier cap, oversized cargo pack and paired satchels.'},
+rift:{accent:[.77,.49,.42],face:[.8,.62,.47],description:'Swept crest hairstyle, lower-face mask and asymmetric cropped jacket.'},
+kite:{accent:[.43,.79,.91],face:[.5,.34,.27],description:'Flight helmet and goggles, trailing scarf and twin-thruster pack.'}
+};
+for(const o of OPERATORS)o.look=LOOKS[o.id];
 const XP_THRESHOLDS=[0,90,240,460],operator=id=>OPERATORS.find(o=>o.id===id)||OPERATORS[0];
-return {SUPERS,CLASSES,OPERATORS,XP_THRESHOLDS,operator};});
+return {LOOKS,SUPERS,CLASSES,OPERATORS,XP_THRESHOLDS,operator};});

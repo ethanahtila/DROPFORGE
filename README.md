@@ -1,11 +1,20 @@
-# DROPFORGE 1.9.0
+# DROPFORGE 1.9.1
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.9.0
+## New in 1.9.1
+
+Every operator now has signature headgear, clothing, equipment and accent trim.
+These are distinct 3D models using the existing lightweight procedural renderer,
+visible in preparation, online play, bots, emotes and airborne views. Selected
+suit finishes still recolor the base outfit. First-person sleeves/cuffs carry
+operator details too. No image downloads, stats or hitboxes were added/changed.
+See OPERATORS.md for the identification guide.
+
+## Interactive items and supers (1.9.0)
 
 Each match starts with **twelve loose weapons** distributed across its loot
 regions. They are mostly common, occasionally uncommon, do not respawn, and
@@ -78,7 +87,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.9.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.9.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -191,7 +200,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.9.0)
+## Reloaded Showdown (1.9.1)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -228,7 +237,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.9.0)
+## Rebuilt maps and per-match landing zones (1.9.1)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so
