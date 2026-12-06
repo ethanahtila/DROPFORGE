@@ -1,11 +1,82 @@
-# DROPFORGE 1.9.1
+# DROPFORGE 1.10.1
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.9.1
+## New in 1.10.1
+
+**LMGs** are the sixth gun family, with fifteen designs (90 guns total).
+The base Beltfire has a 48-round magazine versus the carbine’s 24, an SMG-matching
+0.085-second fire interval, and a slow 4.6-second reload. Variants carry 42–54
+rounds; each has twice its corresponding carbine’s magazine, matching SMG fire
+intervals and reloads of about 4.4–4.9 seconds. Base range is 85 metres, between
+SMGs and carbines. LMGs use the existing Light rounds pool alongside carbines
+and pistols. They have bulky receivers, long shrouded barrels, drum/box magazines,
+visible ammunition belts, carry handles and bipods.
+
+They can appear in crates, loose map loot and respawn kits, and all fifteen
+have common-only practice pickups on Haven Island. Bot targeting, scopes/ADS,
+rarity, finite shared ammo and reload rules apply normally. Headshots still use
+the gun’s current-rarity maximum; normal gun damage never exceeds 100. LMG play
+counts toward the existing elimination, damage, headshot and technique tracks;
+the existing 500 achievement/title IDs remain intact.
+
+## Achievements, headshots and ranked readiness (1.10.0)
+
+**500 achievements and earned titles:** the Achievements tab has 25 challenge
+ladders, each with twenty progressively harder milestones. Every milestone
+unlocks a distinct title; there are no bought, random or default achievement
+titles. Filter by challenge or earned/locked status, page through twenty cards
+at a time, equip an earned title or remove it. Your title appears beside your
+profile name, in squad status and above nearby visible operators. Equip before
+joining a new online match. Progress and titles save in the current browser.
+
+Tracks cover victories, ranked/solo/Reloaded victories, eliminations, damage,
+headshots, all five weapon styles, health/shield recovery, boxes, card rescues,
+six combat/survival techniques, super eliminations/chains and sprint distance.
+Example first milestones: 100 headshot triggers, 10 wins, 25 super eliminations,
+20 wall-rebound hits or 2 six-enemy super chains. Every later milestone raises
+the goal. These are cumulative long-term challenges. Earlier saved career wins
+and kills seed those two tracks; other statistics begin with this update.
+Waiting-island actions never advance them. Replayed snapshots and repeated
+match-finish messages cannot award progress twice. No currency reward is added.
+
+**Headshots:** every gun now distinguishes head and body hits. A headshot deals
+that gun’s full existing damage at its current rarity. Body shots deal 75% of
+that value (shotgun body damage also keeps distance falloff). Gun maximums and
+the 100-damage trigger cap are unchanged. A shotgun critical consumes its full
+trigger budget; stray pellets cannot add extra damage. Supers retain their
+separate 135–185 damage rules. Headshot hits have feedback and achievement stats.
+
+Include the new **achievements.js** when uploading all files for deployment.
+
+## Ranked readiness checklist
+
+Ranked readiness is now a repeatable checklist: each skill needs 3–6 distinct
+successful executions and practice in at least three different matches. The
+menu displays both totals. Repeated shots from one maneuver, duplicate snapshots
+and multiple pellets do not create extra credit. Progress saves automatically,
+including the final action of a match. Existing fully qualified players keep
+access, and completed Fifth Reversal mastery receives replacement credit.
+
+**Break Contact** replaces The Fifth Reversal: take enemy damage, break sight
+for two continuous seconds, then finish health/shield recovery while still
+hidden within 20 seconds. Repeat in five distinct encounters across three games.
+**Bring Them Home** requires actual card collection and station swipe rescues
+in three games. Reloaded automatic respawns never count.
+
+Ranked bots now use a separate tactical controller: sliding aimed attacks,
+early-slide reloads, wall rebounds, jumping onto low cover, retreating behind
+cover to reload/heal, then peeking to re-engage. It uses the same inputs,
+movement, ammunition and healing rules as players. Ordinary and unranked
+Reloaded bots do not run these advanced routines. Their basic combat, healing
+and squad rescue behavior remains. Ranked Reloaded uses the ranked controller.
+
+See TECHNIQUES.md for the full checklist and controls.
+
+## Distinct operator looks (1.9.1)
 
 Every operator now has signature headgear, clothing, equipment and accent trim.
 These are distinct 3D models using the existing lightweight procedural renderer,
@@ -87,7 +158,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.9.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.10.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -200,7 +271,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.9.1)
+## Reloaded Showdown (1.10.1)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -237,7 +308,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.9.1)
+## Rebuilt maps and per-match landing zones (1.10.1)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so
@@ -369,7 +440,7 @@ The first release is desktop-only.
 
 ## Arsenal, operators and upgrades
 
-The original five guns remain, with 14 additions per style: **75 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 75 models and shared ammunition.
+Six gun styles have fifteen designs each: **90 guns total**. Each has its own model, used in first person, on other operators, as ground loot and in inventory thumbnails. Within a style, base damage stays within roughly ±7% of the original; capacity, handling and accuracy vary. The total trigger-pull cap is 100, including combined shotgun pellets. See ARSENAL.md for all 90 models and shared ammunition.
 
 Characters span Assault, Recon, Controller, Support and Skirmisher (two per class). Abilities use **Q** and cooldowns, with no charge or unlock requirement. Passives are active from the start. Survival earns 1 match XP per second after leaving the transport; enemy hits earn 0.4 XP per actual damage. Automatic utility upgrades occur at 90 / 240 / 460 XP. Match XP and upgrades survive reinsertion but reset to zero in each new match. They do not increase weapon damage. See OPERATORS.md for the complete roster and upgrade effects.
 
@@ -390,11 +461,11 @@ after a three-second use. Running, switching slots or clicking again cancels use
 There is no automatic health regeneration. Health and shield never exceed 100.
 
 Only guns have Common, Uncommon, Rare, Epic and Legendary rarities. Rarity boosts
-damage by 1 / 1.12 / 1.24 / 1.36 / 1.5. Guns have finite magazines and four shared reserve types: Light (pistols + carbines), SMG, Marksman and Shells. Reloading one gun reduces the same reserve used by other carried guns of that ammo type.
-There are no headshot multipliers. Every trigger pull is capped at 100 damage;
+damage by 1 / 1.12 / 1.24 / 1.36 / 1.5. Guns have finite magazines and four shared reserve types: Light (pistols + carbines + LMGs), SMG, Marksman and Shells. Reloading one gun reduces the same reserve used by other carried guns of that ammo type.
+Headshots use the gun’s current-rarity maximum; body hits use 75% of it. Every gun trigger pull is capped at 100 damage;
 that cap covers the **combined shotgun pellets**, not each pellet.
 
-| Gun | Type | Common damage | Legendary damage | Range |
+| Gun | Type | Common maximum/headshot | Legendary maximum/headshot | Range |
 | --- | --- | --- | --- | --- |
 | Kestrel | Carbine | 19 | 28.5 | 110 m |
 | Needle | SMG | 11 | 16.5 | 55 m |
@@ -424,10 +495,10 @@ team. A first-place victory belongs to all members of the winning squad.
 ## Ranked and special techniques
 
 Ranked requires **25 first-place victories and all seven qualification quests**.
-Bot and online wins both count in this initial build. The first six challenges
-each require execution in three different matches. The seventh requires five
-Vector Break hits in **one** match. Partial mastery counts do not carry between
-matches; a completed qualification quest stays saved. See TECHNIQUES.md.
+Bot and online wins both count in this initial build. All seven quests now require
+repeatable skill demonstrations and at least three separate matches. The Fifth
+Reversal is no longer a gate. See TECHNIQUES.md for each technique, controls,
+required uses and the rules that prevent duplicate credit.
 
 Ranked has separate online Solo, Duo, Trio and Quad queues and three Reloaded squad
 queues, each with its own saved rating track.

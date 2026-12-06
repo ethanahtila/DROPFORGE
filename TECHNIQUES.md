@@ -1,49 +1,72 @@
-# DROPFORGE — techniques and Ranked qualification
+# DROPFORGE — Ranked readiness checklist (1.10.0)
 
-Ranked opens after **25 first-place victories** plus all seven quests below.
-The first six count once per match and each need **three different matches**.
-They are retained alongside the more difficult mastery challenge.
+Ranked requires 25 first-place victories and all seven checklist entries.
+Every entry needs BOTH its successful-use total and three different matches.
+No daily reset, no required win streak and no demand to perform everything in
+one match. Progress saves as you play bot or online matches; the waiting island
+never gives progress. The rank menu shows uses and matches separately.
 
-| Quest | Actual gameplay requirement |
-| --- | --- |
-| Slide into focus | Start a running slide, aim down sights and hit an enemy within 3 seconds. |
-| Make an angle | Jump onto cover at least 0.6m high and hit an enemy while grounded on it within 8 seconds of the jump. |
-| Reset and return | Reload an empty gun; use a bandage/elixir within 12 seconds after the reload; hit an enemy within 8 seconds after recovery finishes. |
-| Bring them home | Recover a teammate's card and finish a respawn-station swipe. |
-| Rebound Step | Kick off a wall while airborne and hit an enemy within 4 seconds. |
-| Slip Reload | Begin R in the first 0.35 seconds of a running slide, then hit an enemy within 4 seconds of finishing the reload. |
-| The Fifth Reversal | Land **five Vector Break hits in one match**. Partial progress does not carry to another match. |
+| Skill | Successful uses | Different matches | What it demonstrates |
+|---|---:|---:|---|
+| Slide into focus | 6 | 3 | Move evasively, then regain an aimed shot |
+| Make an angle | 5 | 3 | Use raised cover and fire from a different angle |
+| Reset and return | 4 | 3 | Reload, recover resources and safely return to combat |
+| Bring them home | 3 | 3 | Collect a teammate’s card and successfully swipe a station |
+| Rebound Step | 5 | 3 | Escape a wall and regain an accurate attack |
+| Slip Reload | 5 | 3 | Reload during evasive movement and land a follow-up hit |
+| Break Contact | 5 | 3 | Leave an attacker’s sight and recover behind cover |
 
-## Rebound Step
+## How to practice
 
-Jump beside a wall, then press Space again or C while airborne within 1.8m of it. A wall kick
-pushes you away and gives a small upward boost. One use per landing, with a
-one-second cooldown (0.65s for Rift). Slightly early presses are buffered for 0.18 seconds. It does not let you pass through walls or add damage.
+- **Slide into focus:** run with Shift, press C to slide, then right-click to
+  aim and hit within three seconds. Hold C to keep sliding. One credit per slide,
+  regardless of bullets, pellets or enemies hit.
+- **Make an angle:** Space onto cover at least 0.6m above the terrain, then hit
+  an enemy while standing on it within eight seconds of jumping. One credit
+  per jump; repeated shots from the same jump do not farm progress.
+- **Reset and return:** empty and reload a gun with R; finish a health/shield
+  consumable within twelve seconds of the reload completing; land a hit within
+  eight seconds after recovery. One credit per recovery sequence.
+- **Bring them home:** in a squad game, collect a fallen teammate’s card with E,
+  take it to a respawn station, and hold E until a living teammate is actually
+  restored. Interrupted swipes, picking up the card alone, and Reloaded automatic
+  respawns do not count. A multi-teammate batch swipe is one success.
+- **Rebound Step:** jump beside a tall wall and press Space again or C while
+  airborne within 1.8m of it. Hit an enemy within four seconds after the kick.
+  One credit per kick. One kick per landing, with a one-second cooldown
+  (0.65 seconds for Rift); early presses have a 0.18-second buffer.
+- **Slip Reload:** Shift + C, keep C held and press R within the slide’s first
+  0.35 seconds. Land a hit within four seconds of completing the reload. The
+  reload uses normal reserve ammo and is 24% faster. One credit per reload.
+- **Break Contact:** take actual enemy damage, hide from that living attacker
+  for two continuous seconds, then finish a consumable that actually restores
+  health/shield while still hidden, within twenty seconds of the hit. Solid
+  cover and smoke both block sight. Being spotted resets the two-second timer.
+  One credit per distinct damage encounter; extra healing after the same hit
+  does not add progress. Environmental/friendly damage and travel items do not
+  qualify. Repeat across separate encounters and matches.
 
-## Slip Reload
+Skills are checked by the shared simulation. Hits must connect with enemies;
+misses, friendly hits and supers cannot substitute for the weapon-hit drills.
+Each unique action is counted once, and snapshot replays cannot award it again.
 
-Start a reload early in a running slide (within 0.35 seconds of slide start).
-That reload takes **24% less time** and uses the normal reserve ammunition.
-An empty gun is not necessary for Slip Reload; Reset and Return does require it.
+## Existing profiles
 
-## Vector Break — final, achievable version
+Already-qualified profiles keep ranked access. Earlier partial quest progress
+is retained as successful uses and match practice. A previously completed Fifth
+Reversal grants full Break Contact credit. New progress uses the repeatable
+checklist. The 25-victory requirement is unchanged.
 
-1. Run with Shift and start a slide with C.
-2. Jump with Space within **0.5 seconds** of slide start.
-3. Rebound from a nearby wall with C within **0.65 seconds** of that jump.
-4. Turn at least **90 degrees** from your facing direction at the rebound.
-5. Aim down sights and hit an enemy **12m or farther away**, within **1.5 seconds**
-   of the rebound.
+## Ranked bots
 
-You may shoot airborne or after landing. The enemy does not need to be moving.
-There is **no counter-steering requirement and no landing-only timing window**.
-This is the revised version agreed after the original sequence was too difficult.
+Only ranked queues (including Ranked Reloaded) run the advanced controller.
+Bots use normal inputs for slide-aim shots, early-slide reloads, tall-wall kicks,
+low-cover jumps and retreat/reload/heal/peek sequences. They use available ammo
+and consumables and obey the same movement and cooldown rules. Basic healing,
+combat and station rescues remain available to ordinary bots.
 
-A qualifying shot has **75% less random spread than its normal aimed spread**.
-It does not increase bullet damage or bypass the 100-damage shotgun trigger cap.
-Each rebound can qualify one trigger pull; shotgun pellets cannot grant several
-credits. Friendly, blocked, missed, late and too-close shots do not count.
+## Optional Vector Break
 
-The HUD shows the current match's successful Vector Break count. Five completes
-The Fifth Reversal permanently. Four in one match and one in another do not.
-The regular Rebound Step and Slip Reload are also useful on their own.
+The difficult slide-jump-rebound-and-turn combination remains an optional
+movement mechanic, with its existing spread bonus. It is no longer required
+for ranked and its five-hit counter no longer appears as a qualification gate.

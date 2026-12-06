@@ -1,6 +1,6 @@
 # DROPFORGE 1.1.0 — Arsenal
 
-75 guns: the original five plus 14 additions per style. Models have style-specific
+90 guns: six weapon families with fifteen designs per style. Models have style-specific
 receivers, barrels, magazines, stocks, grips, pumps and optics; the same meshes
 are used for held, dropped and inventory views. Damage never exceeds 100 per
 trigger, across shotgun pellets combined.
@@ -122,3 +122,28 @@ Shotgun values are maxima before range falloff. Other styles use their listed tr
 Pistols and carbines share Light rounds. SMGs, marksmen and shotguns each have their own pool. Ammo uses no inventory slot; a gun magazine stays with that gun when dropped, while reserves stay with the operator. Death drops the reserve pools as ammo pickups. Gun pickups include an initial ammunition allotment that is immediately transferred to the shared pool; switching guns never creates ammo.
 
 Smaller ammunition caches contain 2–3 pickups drawn from ammo, bandages and elixir, with no guns. Large crates retain 4–6 pickups with at least one gun.
+
+
+## LMGs · new in 1.10.1
+
+Large magazines, SMG fire intervals and slow reloads. Uses Light rounds. Headshots
+use the listed rarity maximum; body hits use 75%. Ordinary trigger damage remains
+capped at 100. Carbine and SMG counterparts use the same variant index.
+
+| LMG | Common max/headshot | Legendary max/headshot | Magazine | Fire interval | Reload | Range |
+|---|---:|---:|---:|---:|---:|---:|
+| Beltfire | 13.00 | 19.50 | 48 | 0.085s | 4.60s | 85.0m |
+| Ironclad | 13.00 | 19.50 | 48 | 0.085s | 4.60s | 85.0m |
+| Barricade | 13.91 | 20.87 | 54 | 0.089s | 4.34s | 91.0m |
+| Bastille | 12.87 | 19.30 | 46 | 0.084s | 4.64s | 84.2m |
+| Foundry | 13.78 | 20.67 | 52 | 0.088s | 4.38s | 90.1m |
+| Warhound | 12.74 | 19.11 | 44 | 0.084s | 4.67s | 83.3m |
+| Stonewall | 13.65 | 20.48 | 50 | 0.088s | 4.42s | 89.3m |
+| Drumline | 12.61 | 18.91 | 42 | 0.083s | 4.71s | 82.5m |
+| Redoubt | 13.52 | 20.28 | 48 | 0.087s | 4.45s | 88.4m |
+| Monolith | 12.48 | 18.72 | 54 | 0.083s | 4.75s | 81.6m |
+| Juggernaut | 13.39 | 20.09 | 46 | 0.087s | 4.49s | 87.5m |
+| Sledge | 12.35 | 18.52 | 52 | 0.082s | 4.78s | 80.8m |
+| Trench | 13.26 | 19.89 | 44 | 0.086s | 4.53s | 86.7m |
+| Forgehammer | 12.22 | 18.33 | 50 | 0.082s | 4.82s | 79.9m |
+| Citadel | 13.13 | 19.70 | 42 | 0.086s | 4.56s | 85.8m |

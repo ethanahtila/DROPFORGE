@@ -1,35 +1,43 @@
-DROPFORGE 1.9.1 — DISTINCT OPERATOR LOOKS
+DROPFORGE 1.10.1 — LIGHT MACHINE GUNS
 
 Installed/built with Node 24: npm ci --omit=dev && npm run build.
-20 existing client/render regression tests passed before final gear alignment.
-After final gear alignment: all 6 focused render/lobby checks passed.
-All 100 operator/pose combinations were checked again successfully.
+All 197 checks passed across the full and focused runs. The full run passed
+196 checks; its base-reload fixture was corrected to use Tally rather than
+Venn (whose reload passive is faster). All 3 dedicated LMG checks then passed.
+A separate actual-bot combat/slow-reload check also passed.
 
-Each of the ten existing operator IDs has signature 3D headgear, outfit panels,
-equipment, face palette and accent details. Main suit finishes remain applied
-to the clothing. First-person cuffs and bracers have operator details too.
-Preparation, operator previews, online/bot bodies, emotes, flight, item use and
-spectating share the same procedural appearance. Decorative plates transform
-with the animated body, including intentional flight and crouching.
+Fifteen LMGs added to the same arsenal pipeline, for 90 guns total. Base Beltfire:
+48 rounds, 0.085s fire interval, 4.6s reload, 85m range, 13 maximum common damage
+and 19.5 maximum legendary damage. All variants have twice their corresponding
+carbine magazine and matching SMG firing interval; reloads are over twice the
+carbine's. Light rounds are shared with carbines/pistols. No fifth ammo pool.
 
-All ten operators were rendered with the same Slate suit in Mesa software GLES2
-and the lineup was visually inspected. Actual shaders compiled/linked and
-rendered without GL errors. A separate 100-combination check covered each
-operator standing, crouched, sliding, freefalling, parachuting, wingsuiting,
-running, emoting, using an item and casting a super with finite geometry.
+Models add bulky receivers, long shrouded barrels, drum/box magazines, carry
+handles, visible belt rounds and bipods, in first person, pickups and actor
+models. Existing model cache and distance/pose rendering remain in use.
 
-The renderer retains its actor pose cache and distance-based detail system.
-No image downloads, runtime dependencies or external assets were added. These
-are cosmetic changes; hitboxes, health, movement, damage, unlocks, super charge
-and the six-enemy super-chain rule are unchanged. Existing saved operators,
-suits and pass rewards keep their IDs and ownership.
+LMGs are eligible in normal crate rolls, loose floor weapons and respawn kits;
+all fifteen appear as Common waiting-island practice weapons. The waiting ring
+now spaces pickups by arsenal size instead of a hardcoded 75. Normal match
+loose pickup count stays twelve. All other loot/progression rules are retained.
 
-HTTP /health reports 1.9.1. Main JS/HTML routes respond successfully. PLAY.html
-is rebuilt and self-contained. Device FPS, hardware browser mouse capture and
-public internet/Render load have not been certified by these software checks.
-No deployment performed; profile progress remains browser-local.
+New checks verify fifteen variants, precise magazine/fire/reload comparisons,
+finite shared-ammo reloading over the full 4.6 seconds, firing cooldown, normal
+loot availability and all common practice variants. Expanded geometry/name
+checks cover all 90 guns; head/body/max damage checks now cover 90 too. Original
+100-damage trigger cap, super cap/chain rule, ranked readiness, operators, saved
+achievements/titles and pass IDs are unchanged. Global elimination, damage,
+headshot and technique achievement tracks include LMG actions.
+
+Health/static HTTP routes and standalone offline build are checked before
+packaging. No runtime dependencies or image assets added. Real hardware FPS and
+public-internet capacity are not certified by the local test harness.
+No deployment performed; profiles remain browser-local.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start
-Health check path: /health
+Health path: /health
 Docker context: .
+
+The first-person LMG was rendered in Mesa software GLES2 and visually inspected;
+shader compilation/drawing completed without GL errors.
