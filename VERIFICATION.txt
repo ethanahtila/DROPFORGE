@@ -1,19 +1,31 @@
-DROPFORGE 1.15.1 — OPERATOR UPGRADE PREVIEWS
+DROPFORGE 1.15.2 — FASTER OPERATOR UPGRADE XP
 
-Operator-page preview verified against the live gameplay catalogue for all ten
-operators: three tiers and two options each, all 60 names/descriptions/IDs and
-90 / 240 / 460 XP labels. Preview switches when browsing classes/operators,
-including locked operators, and does not modify ownership or choose upgrades.
-Desktop uses two comparison columns; narrow screens stack the option cards.
-Actual match selections, XP thresholds and upgrade effects remain unchanged.
-Verification uses the real client scripts with a DOM/WebGL fixture.
+Final regression: 264 tests passed; 0 failed, cancelled or skipped.
+HTTP health 1.15.2 and the current self-contained offline build verified.
+Focused XP checks: nine passed. Existing operator mechanics checks also passed.
 
-Node 24 install/build passed. HTTP health reports 1.15.1, and the current
-self-contained offline build was verified. All 60 preview cards matched the
-gameplay catalogue; locked-operator preview did not change ownership.
-No production deployment performed. No new runtime dependencies/assets/files.
-Prior 1.15.0 full regression passed 255 tests; this patch receives focused UI,
-build and HTTP checks rather than claiming a rerun of that full suite.
+Validated changes:
+- Thresholds stay exactly [0,90,240,460]. Active survival is 2 XP/second, reaching
+  the three tiers at 45 / 120 / 230 seconds. Floating point tolerance prevents
+  a nominal milestone from needing an extra simulation tick.
+- Actual enemy health, shield and downed damage earns 1 XP per damage, capped at
+  depleted health/shield. Friendly, self, environment and overkill do not farm XP.
+- Every newly opened ordinary crate, small cache or Mythic event crate awards
+  0.5 once. Reopening or picking up loot cannot duplicate the opening reward.
+- Final elimination gives 4 bonus XP, headshot triggers give 2. Headshot kills
+  give 6 total bonus XP plus damage, without adding another separate 6. Shotgun
+  pellets do not multiply the headshot bonus. Knocks are not eliminations.
+- Credited bleed-out elimination awards once. Legitimate delayed combat XP may
+  be retained by a dead attacker; dead survival and transport/island XP remain off.
+- Downed/dead bot auto-selection is bounded and deferred, avoiding an endless
+  attempt to choose upgrades while selection is forbidden. Bots choose pending
+  upgrades after recovering. Simulation fixtures explicitly cover this case.
+
+Displayed earning rules and documentation updated. Battle-pass XP, coin-box XP,
+weapons, XP thresholds and upgrade choices retain their existing definitions.
+Tests use the shared real simulation plus existing UI/WebSocket regression suite.
+No production deployment or real-device frame-rate certification performed.
+No new runtime dependencies, modules or art assets.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start

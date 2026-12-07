@@ -125,3 +125,10 @@ reset next match. No option changes gun damage.
 | Kite | 1 | High draft: Updraft launch velocity +1m/s. | Fast draft: Ability cooldown -8%. |
 | Kite | 2 | Crosswind: Updraft grants 2 seconds of haste. | Rising draft: Launch velocity +1m/s. |
 | Kite | 3 | Tower draft: Launch velocity +1.5m/s. | Rapid draft: Ability cooldown -15%. |
+
+## Match XP rates (1.15.2)
+
+Thresholds remain 90 / 240 / 460 XP. Active survival earns 2 XP/s, actual enemy
+damage earns 1 XP per damage, opening world boxes earns 0.5 XP, elimination earns
+4 bonus XP and a headshot trigger earns 2. A headshot elimination has 6 total
+bonus XP in addition to damage. See README for eligibility and timing details.

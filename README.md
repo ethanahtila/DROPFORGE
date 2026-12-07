@@ -1,9 +1,36 @@
-# DROPFORGE 1.15.1
+# DROPFORGE 1.15.2
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
+
+## New in 1.15.2 — faster match upgrade XP
+
+Operator upgrade costs remain **90 / 240 / 460 total XP**. Earning rates are now:
+
+| Action | Match XP |
+| --- | ---: |
+| Active survival after leaving transport | 2 per second |
+| Actual enemy damage (health, shield or downed health) | 1 per damage |
+| Opening a supply crate, small cache or event crate | 0.5 |
+| Final elimination | +4 |
+| Gun headshot trigger that damages an enemy | +2 |
+| Headshot elimination | +6 total bonus (the +4 and +2 above) |
+
+Damage XP stacks with bonuses. A headshot elimination dealing 30 actual damage
+therefore earns 36 XP, not 42. Shotgun headshot XP is once per trigger, not per
+pellet. Knocks do not pay the elimination bonus until final elimination; overkill,
+misses, friendly/self damage, passive bleed ticks, reopening a crate and
+waiting-island activity do not generate action/damage XP. Legitimate combat credit
+can be retained after the attacker is eliminated. Plane passengers and dead
+players do not gain survival XP. Match upgrade XP still resets next match and
+remains separate from battle-pass and coin-box XP.
+
+With survival alone, upgrades now arrive after **45 seconds, 2 minutes, and
+3 minutes 50 seconds** of active time. Damage and other actions shorten that.
+A downed-bot upgrade-choice loop was also fixed: bots defer unavailable choices
+until recovered, rather than repeatedly attempting a forbidden selection.
 
 ## New in 1.15.1 — operator upgrade previews
 
