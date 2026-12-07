@@ -1,3 +1,13 @@
+DROPFORGE 1.18.1 — LOBBY NAVIGATION
+
+- Seven existing preparation, operator-preview and menu-navigation checks passed.
+- Confirmed three selection buttons, three progression buttons and four utility buttons, with unique IDs and existing handlers preserved.
+- Removed the scrolling rail; lobby uses viewport-sized rows and short-screen navigation breakpoints.
+- npm run build succeeded and regenerated the self-contained PLAY.html.
+- A real headless-browser layout check was attempted, but this environment has only a Chromium launcher without its browser binary. Responsive geometry was not browser-measured.
+
+Previous feature-update verification follows:
+
 DROPFORGE 1.18.0 — FIELD STATIONS, STAGED RINGS AND ISLANDS
 
 Validation:

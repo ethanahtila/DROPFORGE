@@ -1,3 +1,11 @@
+# DROPFORGE 1.18.1 — Lobby navigation
+
+Lobby buttons no longer form a scrolling column. Operators, Game Modes and My Rank are on the left; Rewards, Ignition Pass and Achievements are on the right. Practice Range, Custom Squads, Settings and Controls are below the operator. Match selection and Play remain along the bottom. The layout compresses on shorter screens.
+
+Render build/start/health settings are unchanged. Upload all files from the DROPFORGE folder together.
+
+---
+
 # DROPFORGE 1.18.0 — Islands, stations and private practice
 
 Three feature updates after 1.15.3. Upload the complete contents of the DROPFORGE folder together to GitHub, then deploy that commit on Render. No external dependencies or art downloads added.
