@@ -1,40 +1,19 @@
-DROPFORGE 1.14.0 — SQUAD RETURN PLANES + DETACHABLE PARTS
+DROPFORGE 1.15.1 — OPERATOR UPGRADE PREVIEWS
 
-Final regression: 245 tests passed; 0 failed, cancelled or skipped.
-New return-flight/attachment scenarios: 8 local/UI tests plus 1 online test.
-Install/build: npm ci --omit=dev && npm run build, Node 24.
-HTTP /health reports 1.14.0; self-contained PLAY.html contains current systems.
+Operator-page preview verified against the live gameplay catalogue for all ten
+operators: three tiers and two options each, all 60 names/descriptions/IDs and
+90 / 240 / 460 XP labels. Preview switches when browsing classes/operators,
+including locked operators, and does not modify ownership or choose upgrades.
+Desktop uses two comparison columns; narrow screens stack the option cards.
+Actual match selections, XP thresholds and upgrade effects remain unchanged.
+Verification uses the real client scripts with a DOM/WebGL fixture.
 
-Return-flight scenario checks:
-- Reloaded timer and card swipes reinsert aboard a plane rather than directly on
-  the ground or under an automatically opened parachute. Existing common-gun,
-  three-consumable and travel-item kit is unchanged.
-- Plane follows a standing squadmate at least 70m above their height/supporting
-  terrain. Original transport route and deployment phase are independent.
-- Space exits to freefall, Space again deploys a fresh parachute. Twelve-second
-  boarding timeout automatically ejects; bots exit after 1.5 seconds. Unoccupied
-  planes expire. No weapon use or damage while aboard, matching initial transport.
-- Same-wave respawns share a plane. Cards clear once, station quest credit stays
-  station-only, Reloaded cutoff remains ten teams. Downed revives stay on foot.
-- HUD and tactical marker distinguish return flights and show time/jump controls.
-  The existing aircraft model renders for return flights and third-person flight
-  camera remains limited to intentional flight.
-
-Attachment checks:
-- Every gun drop removes all installed parts into distinct nearby pickups.
-- Manual G, full-inventory replacement and elimination use the same path.
-- Extended magazine overflow becomes correct ammo; loaded and reserve rounds are
-  conserved. Holstering, ordinary selection and Ctrl switching keep parts installed.
-- Ground guns contain no installed attachments; pickups can be fitted again.
-- Source objects are copied rather than mutated while materializing world loot.
-
-Local simulation/UI checks and real WebSocket clients verify current snapshots,
-brief jump/drop input pulses, passenger position, detached pickups and prevention
-of client-supplied teleports, flight IDs or attachment grants. Legacy respawn
-expectations were updated from ground/parachute return to the new boarding phase.
-No runtime dependencies/assets/files added. Production deployment, real-device
-frame rates and real-internet 100-player capacity are not certified by these tests.
-Existing coins/profiles remain browser-local/advisory. No deployment performed.
+Node 24 install/build passed. HTTP health reports 1.15.1, and the current
+self-contained offline build was verified. All 60 preview cards matched the
+gameplay catalogue; locked-operator preview did not change ownership.
+No production deployment performed. No new runtime dependencies/assets/files.
+Prior 1.15.0 full regression passed 255 tests; this patch receives focused UI,
+build and HTTP checks rather than claiming a rerun of that full suite.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start

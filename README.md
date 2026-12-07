@@ -1,9 +1,58 @@
-# DROPFORGE 1.14.0
+# DROPFORGE 1.15.1
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
+
+## New in 1.15.1 — operator upgrade previews
+
+Open Operators and preview any operator to compare both choices at all three
+match XP tiers (90 / 240 / 460). Every card shows the upgrade name, effect and
+left/right match shortcut, directly from the gameplay upgrade catalogue. Locked
+operators can also be previewed. This page helps plan your build; the actual
+choice is still made when you earn each tier in a match. No purchase is needed
+for match upgrades, and choices reset each match.
+
+## New in 1.15.0 — moving rail cover, upgrade choices and sound
+
+**Ironveil freight train.** A locomotive and two low flatbeds run nonstop on a
+rounded city-avenue loop at 4m/s. Jump onto the 0.8m-high flatbed from either side;
+the moving deck carries standing/crouched passengers through turns. You can walk,
+fight behind the engine/cargo, or jump off. Train bodies block shots and movement.
+It gently pushes pedestrians aside and breaks temporary cover placed on its path.
+The rail corridor clears parked cars and relocates an obstructing station onto
+nearby clear ground. Other maps and Haven have no train. Rails use cached geometry;
+three moving car models are reused. Online passenger prediction follows server
+train time. There is no stop button or boarding teleport.
+
+**Choose operator upgrades.** At 90, 240 and 460 match XP you earn one choice from
+two operator-specific utility upgrades (60 options total across ten operators).
+Press **Z** for the left option or **X** for the right. **U** releases/reclaims the
+cursor so you can click the cards. The match continues while selecting. Choices
+apply to future ability casts, stack across stages, survive reinsertion, and reset
+next match. They never increase gun damage or permanent operator level. Existing
+base match-tier improvements remain. Bots choose from the same legal options.
+The server checks XP, operator, next stage and mutually exclusive choice IDs.
+
+**Ping your death card.** While eliminated, press **P**, click the HUD card button,
+or press the middle mouse button. All teammates receive a private recovery alert
+with district and distance from their viewing position, plus the existing map and
+world card markers. Coordinates come from the actual loose card, not input data.
+The ping lasts 15 seconds with a 5-second cooldown; recovery removes it. A carried
+or already recovered card cannot be pinged. Dead input still cannot move, fire,
+revive or change upgrades. Short online ping presses are retained between ticks.
+
+**Procedural game sound.** No sound downloads are needed. Synthesized weapon
+reports differ by gun class and suppression; nearby sounds have distance falloff,
+stereo panning and muffling behind cover. Added footsteps, metal train footsteps,
+slides, jumping/landing, magazine handling, loot/crates, doors and breaking props,
+consumables, rescue feedback, upgrade cues, card alerts and a storm-entry alarm.
+There are light environmental beds, flight noise, nearby train rumble/clacks and
+an occasional train horn. Sound begins after a user gesture. Volume settings apply
+live, zero mutes effects, menu/paused local matches fade environmental loops, and
+short effect voices are capped at 24. Browser audio support is optional and a
+failure to initialize audio does not stop the game.
 
 ## New in 1.14.0 — squad return flights and detachable parts
 

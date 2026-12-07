@@ -87,3 +87,41 @@ headgear even when everyone has the same suit finish:
 
 Looks are cosmetic. Movement, body collision, health, damage, unlock prices,
 super charge and the six-enemy chaining rule are unchanged.
+
+## Match upgrade choices (1.15.0)
+
+At each XP tier choose one option below. Choices stack, apply to future casts and
+reset next match. No option changes gun damage.
+
+| Operator | Stage | Left (Z) | Right (X) |
+| --- | ---: | --- | --- |
+| Venn | 1 | Long rush: +2 seconds of Cover Rush. | Quick reset: Ability cooldown -8%. |
+| Venn | 2 | Overtake: Rush adds another 5% movement speed. | Second wind: Rush lasts 2 more seconds. |
+| Venn | 3 | Redline: Rush adds another 8% speed. | Rapid cycle: Ability cooldown -12%. |
+| Bastion | 1 | Extra reserve: Restore 10 more shield. | Quick reset: Ability cooldown -8%. |
+| Bastion | 2 | Deep reserve: Restore 15 more shield. | Field rhythm: Ability cooldown -10%. |
+| Bastion | 3 | Full reserve: Restore 20 more shield, capped at 100. | Rapid cycle: Ability cooldown -12%. |
+| Tally | 1 | Wide sweep: Count enemies within 90m instead of 75m. | Quick sweep: Ability cooldown -8%. |
+| Tally | 2 | Persistent read: Count display lasts 4 more seconds. | Far sweep: Detection radius +15m. |
+| Tally | 3 | Sector census: Detection radius +25m. | Rapid census: Ability cooldown -15%. |
+| Parallax | 1 | Wide watch: Sensor count radius +15m. | Long watch: Sensor lasts 4 more seconds. |
+| Parallax | 2 | Fast setup: Ability cooldown -10%. | Deep watch: Sensor lasts 5 more seconds. |
+| Parallax | 3 | Sector watch: Sensor count radius +25m. | Rapid network: Ability cooldown -15%. |
+| Lattice | 1 | Broad cover: Cover width +1m. | Lasting cover: Cover lasts 5 more seconds. |
+| Lattice | 2 | Raised cover: Cover is 0.25m taller. | Fast fold: Ability cooldown -10%. |
+| Lattice | 3 | Fortify: Cover lasts 8 more seconds. | Barricade: Cover width +1.2m. |
+| Veil | 1 | Wide smoke: Smoke radius +2m. | Lingering smoke: Smoke lasts 3 more seconds. |
+| Veil | 2 | Fast canister: Ability cooldown -10%. | Smoke bank: Smoke radius +2m. |
+| Veil | 3 | Dense bank: Smoke lasts 5 more seconds. | Rapid canister: Ability cooldown -15%. |
+| Patch | 1 | Wide triage: Healing radius +3m. | Strong triage: Healing rate +1 health/sec. |
+| Patch | 2 | Sustained care: Healing field lasts 2 more seconds. | Fast care: Ability cooldown -10%. |
+| Patch | 3 | Trauma field: Healing rate +2 health/sec. | Squad clinic: Healing radius +4m. |
+| Porter | 1 | Heavy parcel: Parcel ammunition +25%. | Medical parcel: Parcel includes 1 extra bandage. |
+| Porter | 2 | Fast delivery: Ability cooldown -10%. | Deep supply: Parcel ammunition +35%. |
+| Porter | 3 | Relief parcel: Parcel includes 2 extra bandages. | Rapid delivery: Ability cooldown -15%. |
+| Rift | 1 | Long gap: Dash range +1.5m. | Fast gap: Ability cooldown -8%. |
+| Rift | 2 | Escape burst: Dash grants 2 seconds of haste. | Wide gap: Dash range +1.5m. |
+| Rift | 3 | Rapid gap: Ability cooldown -15%. | Great gap: Dash range +2m. |
+| Kite | 1 | High draft: Updraft launch velocity +1m/s. | Fast draft: Ability cooldown -8%. |
+| Kite | 2 | Crosswind: Updraft grants 2 seconds of haste. | Rising draft: Launch velocity +1m/s. |
+| Kite | 3 | Tower draft: Launch velocity +1.5m/s. | Rapid draft: Ability cooldown -15%. |
