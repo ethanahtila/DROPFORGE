@@ -1,32 +1,21 @@
-DROPFORGE 1.15.3 — CLEAR ADS + FUNCTIONAL FOCUS OPTIC
+DROPFORGE 1.18.0 — FIELD STATIONS, STAGED RINGS AND ISLANDS
 
-Full regression: 268 tests passed; 0 failed, cancelled or skipped.
-After the hit-marker polish, all four aiming checks passed again.
-HTTP health 1.15.3 and the current self-contained offline build verified.
-Focused aim checks: four new scenarios plus ten existing interface checks passed.
+Validation:
+- Exact Render build command succeeds on Node 24: npm ci --omit=dev && npm run build.
+- HTTP /health returns ok:true and version 1.18.0.
+- PLAY.html contains eight syntactically valid inlined runtime modules, including new features.
+- Focused world/station/calendar/network checks: 20 passed, zero failed after shoreline smoothing.
+- Additional actual-client crafting UI check: wallet visibility, spending, Escape exit, pointer capture restoration all passed.
+- Terrain walking fixture was relocated inland because its original corner is now ocean and its first replacement became a flat beach. Inland hill test passed.
 
-Validated behavior:
-- Shared aim profile gives exact 2x projection magnification for non-marksman
-  guns fitted with the existing sight attachment, and preserves the native 31deg
-  marksman field of view (stronger than 2x). Iron sights remain 59deg; hipfire is
-  82deg. Melee/consumables/invalid attachment IDs cannot activate an optic.
-- Actual UI switches optic/marksman/iron overlays and camera zoom correctly.
-- Magnified ADS hides first-person weapon meshes at the start of transition.
-  Own ADS fire contributes no tracer or muzzle-flash geometry, including while
-  spectating another player. Sustained-fire mesh counts match quiet aim.
-- Hipfire trails originate off the eye line; visible shot segments are clipped
-  outside a 1.2m camera sphere. Point-blank trails entirely inside it are omitted.
-  Visible tracers last under two simulation ticks and are thinner than before.
-- Focus reticle has a transparent background, thin outer ring and 3px red dot.
-- ADS hit marker reduced from 35px/glowing to 18px/non-glowing, 70ms lifetime;
-  hipfire feedback remains at 150ms. Existing damage popups/sound still work.
+Coverage includes physically walking all building stair routes, bot stair descent,
+reachable machines, scrap spending/card ownership, cooldown/class/proximity checks,
+private scan visibility, ring containment/activity/15-second closure/20-second hold,
+Eastern seasonal boundaries, holiday year boundaries, seasonal render cache changes,
+private room codes/host permissions/host transfer/squad order, authoritative brief
+crafting inputs, practice-range moving targets and progression isolation.
 
-Tests use real client scripts with DOM/WebGL command capture, not physical
-screen/headset inspection. No production deployment performed. Rendering changes
-do not alter hit detection, gun damage/range, inventory ownership or ammo logic.
-No new external assets or runtime dependencies.
+Browser graphics checks use the real runtime through a DOM/WebGL test harness.
+No claim of physical-device playtesting or deployment to the user's Render service.
 
-Build: npm ci --omit=dev && npm run build
-Start: npm start
-Health: /health
-Docker context: .
+Final regression accounting: 278 other cases passed in the full run. The relocated inland terrain case and the additional crafting UI case both passed in a focused rerun, covering all 280 final test cases across these runs.

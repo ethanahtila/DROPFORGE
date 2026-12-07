@@ -1,11 +1,59 @@
-# DROPFORGE 1.15.3
+# DROPFORGE 1.18.0 — Islands, stations and private practice
+
+Three feature updates after 1.15.3. Upload the complete contents of the DROPFORGE folder together to GitHub, then deploy that commit on Render. No external dependencies or art downloads added.
+
+## Roof landings, practice and custom squads
+
+- Every exterior staircase ends at a broad 5.2m roof deck. City roofs have expanded landings beside their stairwell exits. Follow stairs down to avoid fall damage.
+- **Practice Range**, in the lobby and Game Modes, lets you try any operator and gun, including locked ones. Choose gun rarity before entering. Three moving targets reset after elimination. Reserve ammunition refills, utility/super recharge immediately, and all three upgrade choice tiers are ready. Escape → Leave returns to preparation. No permanent rewards, achievements, pass progress or ranked qualification credit.
+- **Custom Squads**, in the same menus, works on your Render URL. Create a room and share its six-character code. Up to 24 human players can join. Consecutive slots form squads; the host can use Move Up to arrange teams. Choose duo/trio/quad, normal or Reloaded, any map, bot difficulty and field size. Size rounds up to complete squads. Empty seats fill with bots. The host transfers on disconnect. Private matches give no permanent rewards or ranked progress.
+
+## Field stations
+
+Hold Tab for a labeled tactical map. All stations appear on it. Press E nearby.
+
+| Station | Appearance | Use |
+| --- | --- | --- |
+| Respawn | Cyan pad, terminal, tall beacon and cross | Carry a recovered/crafted teammate card, then hold E for the existing swipe and reinsertion aircraft. |
+| Craft | Gold workbench | Healing: 12 scraps for 2 bandages and 2 elixirs. Ammo: 10 scraps for a bundle of all four types. Card: 35 scraps to recover a chosen dead teammate's uncollected card into your carried cards; you still need to swipe it. |
+| Controller | Violet dish console | Controllers only. Squad sees one ring farther ahead than the public white forecast, shown violet. Scan again after the next arrival. 30-second station cooldown. |
+| Recon | Pink console and tall antenna | Recon only. Squad sees live map contacts for enemies within 100m of the tower for 15 seconds. No remote loadouts or extra distant actors are sent. 30-second cooldown. |
+
+Scraps are match-only: +6 per supply crate, +3 per small cache, +1 per 20m on foot. No floating pickup, notification or general wallet HUD. Your balance appears only at a craft station. Crafting does not pause the game. Escape or Return closes the menu. Costs, distance, line of sight, class and card ownership are server-validated.
+
+## Rings and islands
+
+The first closure starts 70 seconds after deployment begins (50-second transport + 20 seconds). Each closure takes 15 seconds; subsequent holds last 20 seconds. Destinations stay inside the previous circle. Recent zone activity decides the destination first, then lower gun rarity breaks activity ties. Player presence and firing count; activity decays.
+
+The public white forecast advances when a moving circle arrives. The following destination stays hidden until then, except for a controller's squad-only violet forecast. All four battle maps have rounded coastlines, sandy shore transitions and an ocean. The outside water cannot be walked into.
+
+## Solstice Reach and calendar events
+
+A fourth rotating match map: a wooded settlement with winding lanes and a different building layout. All four maps rotate at Cedarville (America/New_York) midnight. Appearance is set when a match starts.
+
+| Months | Season |
+| --- | --- |
+| December–February | Winter: snow ground and roof caps |
+| March–May | Spring: fresh green terrain/foliage |
+| June–August | Summer: deep foliage, warm terrain |
+| September–November | Fall: amber foliage, brown terrain |
+
+Decorations run from seven days before through seven days after New Year (Jan 1), Valentine's Day (Feb 14), St. Patrick's Day (Mar 17), Juneteenth (Jun 19), Independence Day (Jul 4), Halloween (Oct 31), Veterans Day (Nov 11), and Christmas (Dec 25). These include flags/lights, Halloween pumpkins, and Christmas trees/gifts. Year-boundary windows work; holidays with changing dates are not included.
+
+## Deployment
+
+Node 24 or the included Dockerfile. Build: `npm ci --omit=dev && npm run build`. Start: `npm start`. Health path: `/health`. Docker build context: `.` (a directory, never a command). Keep one server instance because matches and private rooms are in memory. The self-contained PLAY.html includes offline matches and the practice range; online/custom play needs the server.
+
+---
+
+# DROPFORGE 1.18.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.15.3 — clear ADS and a functional low-power optic
+## New in 1.18.0 — clear ADS and a functional low-power optic
 
 - Removed your own eye-origin tracer lines and muzzle flashes during ADS,
   including when spectating a teammate. Other shot trails are thinner, shorter
@@ -550,7 +598,7 @@ respawn-station reinsertions already have an open chute. Bot squadmates follow
 their human teammate's drop and deploy safely. Passengers are protected aboard the
 transport. Weapons and utility abilities cannot be used during intentional flight.
 
-The closing danger zone starts after 90 seconds and gradually contracts.
+The first ring movement starts after the 50-second transport and a 20-second hold. Closures take 15 seconds, followed by 20-second holds. See 1.18.0 notes above.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
 ## Reloaded Showdown (1.11.0)

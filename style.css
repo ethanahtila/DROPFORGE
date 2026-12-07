@@ -40,3 +40,7 @@
 #opticSight{position:absolute;inset:0;pointer-events:none;background:transparent}#opticSight .optic-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(54vh,76vw);height:min(54vh,76vw);border:2px solid #263d46aa;border-radius:50%;box-shadow:0 0 0 1px #b2c6c34d;background:transparent}#opticSight>i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3px;height:3px;border-radius:50%;background:#ff5b48;box-shadow:0 0 0 1px #162d31b3}#opticSight>small{position:absolute;left:50%;top:calc(50% + min(27vh,38vw) + 8px);transform:translateX(-50%);font-size:10px;letter-spacing:.12em;color:#d3e0dc;text-shadow:0 1px 2px #000}body.optic-ads #crosshair{opacity:0}
 
 body.ads #hitmarker{font-size:18px;color:#ffe6bf9c;text-shadow:none}
+
+.field-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.field-tools>*{flex:1;min-width:110px}.room-player{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff22}#craftMenu{background:#07151ac9}#craftChoices button{margin:6px 0}#roomStatus{display:block;color:#8de7da;padding:12px 0}
+
+.home-rail{max-height:calc(100vh - 260px);overflow-y:auto;min-height:0;align-self:center;scrollbar-width:thin;padding-right:7px}
