@@ -1,9 +1,118 @@
-# DROPFORGE 1.11.0
+# DROPFORGE 1.13.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
+
+## New in 1.13.0 — carried melee locker
+
+New profiles own **fists only**. Your five loadout slots start empty, and your
+selected carried melee starts in hand. Open **Operators → Melee Locker** before
+playing to buy a weapon with earned coins or equip one you own. Purchases and
+selection persist in the same browser profile as coins/operators. There are no
+melee drops in crates, event crates, loose ground loot or the waiting island.
+Elimination never drops or removes your permanently owned melee.
+
+- **Ctrl** toggles between carried melee and the last selected loadout slot.
+  It does not spend an inventory slot, discard a gun, alter ammunition, or grant
+  ammunition. Number keys/scroll select loadout items directly. Empty selections
+  keep fists/the chosen melee in hand; Ctrl with no inventory stays on melee.
+- **Left click** punches/swings while melee is held. Every attack has a cooldown,
+  short reach, directional cone, height limit and a cover check. Shields absorb
+  damage normally. Friendly fire, knockdown, death and island protection still
+  apply. Melee can break windows/doors and detonate nearby explosive barrels.
+- All carried melees, **including free fists**, give **20% faster grounded
+  sprinting while held** (15m/s instead of 12.5m/s before operator/item modifiers).
+  Walking, crouching, sliding, jumping and flight do not receive that boost.
+- Knives and larger weapons trade damage, reach and recovery speed. Purchases do
+  not change the movement bonus. Right-click scope/aim is disabled with melee.
+  Switching cancels an unfinished reload or item action. G cannot drop a hidden
+  loadout item while melee is held. Reloaded/card respawns still equip their
+  common gun; Ctrl brings out your saved melee again.
+- Distinct procedural models appear in the locker, first person and remote
+  operators' hands. Fists punch, thrusting knives stab and other weapons
+  slash. Melee swings/hits/damage have their own field-report section.
+- Online joins normalize the carried-melee selection against declared ownership;
+  live input can toggle only, never set a weapon ID, reach, speed or damage.
+  As with existing coins/operator ownership, profile claims remain browser-local
+  and advisory; this update does not introduce server accounts or paid purchases.
+
+| Melee | Coins | Damage | Reach | Attack interval |
+| --- | ---: | ---: | ---: | ---: |
+| Fists | 0 | 20 | 1.75m | 0.48s |
+| Shiv | 175 | 22 | 1.85m | 0.42s |
+| Field knife | 300 | 28 | 2m | 0.55s |
+| Butterfly knife | 575 | 24 | 1.95m | 0.4s |
+| Bowie knife | 625 | 35 | 2.2m | 0.7s |
+| Tanto | 700 | 31 | 2.1m | 0.58s |
+| Dagger | 850 | 29 | 2.15m | 0.53s |
+| Push dagger | 900 | 27 | 1.8m | 0.43s |
+| Stiletto | 1100 | 33 | 2.25m | 0.62s |
+| Slugger | 450 | 36 | 2.4m | 0.8s |
+| Karambit | 500 | 25 | 1.9m | 0.44s |
+| Kukri | 650 | 34 | 2.15m | 0.66s |
+| Hatchet | 750 | 40 | 2.05m | 0.85s |
+| Tonfa | 800 | 30 | 2.2m | 0.57s |
+| Machete | 950 | 38 | 2.45m | 0.78s |
+| Saber | 1400 | 42 | 2.6m | 0.9s |
+| Forgehammer | 1800 | 55 | 2.25m | 1.2s |
+
+## New in 1.12.0 — field teamwork and encounters
+
+- **Squad pings:** hold the middle mouse button, move toward one of six choices,
+  and release. Go, Danger, Loot, Need help, Hold and Regroup are squad-private.
+  Settings lets you choose the double-middle-click shortcut before deploying.
+  A quick single click uses Go; a double click uses your chosen shortcut. Pings
+  expire after 12 seconds, have a 0.7-second rate limit, and appear in the world
+  and tactical maps. Mouse look is suspended while choosing; pointer lock stays.
+- **Knockdowns:** in team modes, lethal damage knocks you if a teammate is still
+  standing. Downed health starts at 100 and bleeds at 1 per second. You can crawl
+  and ping, but cannot fire, use consumables, abilities or supers. Hold E within
+  2.6m with line of sight for six seconds to revive with 35 health and your kit.
+  Bleeding pauses during a valid revive. **Damage to either participant does not
+  interrupt it.** Bullets can still finish the casualty or knock the reviver.
+  Releasing E, moving away, losing sight, running or firing cancels progress.
+  Healing fields and Patch's super cannot restore downed health or shield.
+  When the final standing squadmate falls, remaining casualties are finished.
+  Cards, spectating and Reloaded timers begin only after final elimination.
+  Bots help nearby downed allies when there is no visible enemy within 18m.
+- **Match events:** seeded random supply drops, district blackouts and short
+  armored supply convoys, with no immediate type repeats. Events start after
+  95–130 seconds and recur every 95–135 seconds, at most five per match. Supply
+  crates descend for 18 seconds. Convoys expose their crate after 12 seconds;
+  they stop if their short route is obstructed. Blackouts darken local sky/fog
+  for 40 seconds. Events are shared on the map and HUD, and do not run on Haven.
+- **Mythic prototypes:** one exclusive gun for each of six weapon classes,
+  red rarity/background, distinctive red gun details and pickup particles.
+  Sovereign (Carbine), Wildfire (SMG), Cataclysm (Shotgun), Judgment (Marksman),
+  Regicide (Pistol), Leviathan (LMG). Event crates award one random prototype,
+  supplies and an attachment. They never appear in ordinary crates, loose
+  weapon spawns, respawn kits or waiting-island racks. Damage/handling exceed
+  ordinary guns; the existing 100-damage trigger cap still applies.
+- **Attachments:** small ammunition caches can drop them, and up to 14 loose
+  attachments appear around buildings. E installs on the selected gun, using
+  no inventory slot; drops and pickups preserve installed parts. Suppressor:
+  quieter shot audio, 15% less range. Focus sight: tighter spread, 15% slower
+  aimed movement. Extended magazine: 40% more capacity, 20% slower reload.
+  Stability grip: 30% tighter spread, 8% slower reload. Reloading uses modified
+  capacity and consumes shared finite ammunition; installing a part grants none.
+- **Environmental interaction:** E opens/closes breakable entrance doors.
+  Closed doors block movement and shots; doors start open. Twelve buildings per
+  map have real breakable side-window openings. Explosive barrels damage nearby
+  enemies and their shooter with cover checks and can chain to nearby barrels.
+  Three bidirectional rooftop zipline pairs per map and eight city lifts provide
+  traversal. Hold E for a city lift; E mounts a zipline. Blocked rides stop safely.
+- **Measured field report:** trigger accuracy, shots/hits, headshot triggers,
+  taken damage, healing, shield recovery, knocks, revives, station rescues and
+  K/D; weapon-by-weapon accuracy/damage; all squad contributions; last elimination
+  source/time; your twelve most recent opponent damage exchanges; and successful
+  ranked technique counts. This is match telemetry, not a replay or kill camera.
+  Reports and pings are scoped to the requesting player/squad by the server.
+
+Sound localization improvements are reserved for a later update. No additional
+runtime files, npm dependencies or external assets are required for this release. Upload
+all replacement files together and rebuild PLAY.html for offline bot play.
 
 ## New in 1.11.0
 

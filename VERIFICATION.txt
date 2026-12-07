@@ -1,60 +1,32 @@
-DROPFORGE 1.11.0 — COMPACT READINESS, BOT DIFFICULTY + NAVIGATION
+DROPFORGE 1.13.0 — CARRIED MELEE + KNIFE LOCKER
 
-Install/build: npm ci --omit=dev && npm run build (Node 24).
-Full regression: 207 tests passed, 0 failed.
-After the final canvas allocation optimization: all 4 navigation/HUD tests passed.
-Build completed successfully; HTTP routes and self-contained PLAY.html checked.
+Final regression: 236 tests passed; 0 failed, cancelled or skipped.
+Melee-specific unit/UI/network run: 10 passed.
+HTTP health reports 1.13.0; PLAY.html is self-contained and current.
+Node 24 install/build: npm ci --omit=dev && npm run build.
 
-Rank UI: main-menu checklist badge, prominent readiness summary/bar and seven
-compact rows. Counts stay visible; instructions expand on click or keyboard.
-Playlist/rating detail is collapsible. Old requirements/progress are unchanged;
-stale Fifth Reversal text has been removed from the rank panel.
+Melee-specific checks:
+- New profile owns fists only, starts with them held and five empty loadout slots.
+- Seventeen distinct finite procedural melee meshes: fists, ten knife types,
+  machete, bat, hatchet, tonfa, saber and hammer. Purchases spend coins once,
+  refuse insufficient funds, save ownership and equip selection across reloads.
+- Ctrl toggles once per keypress; G cannot drop a holstered item; selecting a
+  numbered loadout slot returns to that item; no hidden ammunition creation.
+- All melee grants +20% grounded sprint only, with no walking/slide/flight bonus.
+- Directional, finite-reach attacks enforce cooldowns, walls, shield, team,
+  downed/dead/airborne and invulnerable island rules. Damage has its own recap.
+- Owned melee persists after elimination and through reinsertion; it never drops
+  from death, ordinary/event/ammo caches, loose map items or island racks.
+- Live WebSocket checks preserve saved equip through Haven and deployment,
+  reject unavailable selections, retain brief Ctrl/attack pulses, replicate held
+  melee to other players and ignore input claims for melee damage/weapon IDs.
+- Existing firearm/consumable/movement fixtures explicitly holster melee during
+  manual setup. New initial-state and input tests cover actual fists-first play.
 
-Offline bot selector: Rookie/Easy, Soldier/Normal, Veterans/Hard, Officer/Extreme,
-Special Forces/Pro. Selection saves and applies only to Play vs Bots. The server
-forces Soldier in unranked online modes; ranked defaults to Veterans and uses
-Special Forces when the highest participant rank in that playlist is Masters
-or Pro. Client difficulty claims cannot override this. Differences cover thinking
-frequency, sight, aim error, head/body preference, firing pauses and tactics.
-Health, ammo, damage and gun cooldowns remain normal. Veterans and above use the
-advanced controller; Rookie/Soldier retain basic routines.
-
-Special Forces: aggregate online tactical learning from actual human damage
-exchanges, split into close/mid/long distance and pressure/strafe/hold policies.
-Exploration and measured outcomes influence choices; bounded experience refines
-aiming. No bot-farming learning or per-player identity/history storage. Offline
-model saves with the browser profile. Server model is shared across matches,
-atomically saved every 30 seconds if changed and on graceful shutdown, restored
-from .data/bot-learning.json or BOT_LEARNING_FILE. Retaining learning across
-restarts/deployments requires retaining that file. This is bounded adaptive
-policy learning, not unrestricted neural training or guaranteed improvement in
-every match. Health reports sample/storage/save-error diagnostics, no private path.
-
-Navigation: world +Z maps up and +X maps right. Heading follows positive mouse
-turns clockwise. Cached map terrain is reflected while labels remain upright.
-YOU uses a larger gold arrow and heading ray. Squad markers are bright numbered
-circles, separated near overlaps, clamped at minimap edges with distance/floor
-cues; full map adds names and compass labels. Map/screen cardinal tests verify
-heading, projection and clockwise turning.
-
-Damage direction: rounded 30-degree red arcs around aim, up to four recent
-bearings, front/top and rear/bottom, fading over 1.3 seconds. Bearings use impact
-direction and current view yaw; they do not follow live enemy positions.
-Fall/environment/self damage has no direction indicator. Snapshot privacy only
-allows victim and their authorized spectating teammate to receive bearings.
-Canvas trace checks verify arc span, top/bottom position, round caps and fading.
-
-Tests additionally cover selector persistence, compact instructions, ranked
-assignments against forged difficulty input, human-only model updates, policy
-selection, bounded aim refinement, atomic save/load/corrupt-file recovery, plus
-prior bots, operators, combat, achievements, titles, squads and respawn behavior.
-UI uses actual scripts with DOM/WebGL command fixtures; real device frame rates
-and production network capacity are not certified. No deployment performed.
-
-Eight-module PLAY.html remains self-contained. bots.js is public game logic;
-bot-store.cjs and runtime model files are not exposed by HTTP. No npm runtime
-dependencies or image assets added. Render build/start/health are unchanged.
-Profiles, ownership and ranked qualification remain browser-local/advisory.
+Actual scripts run in DOM/WebGL command fixtures plus a local WebSocket server.
+No production deployment or real-device frame-rate certification performed.
+No new runtime files, npm dependencies, external images or sprite assets.
+Accounts, coins and ownership remain browser-local/advisory as before.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start

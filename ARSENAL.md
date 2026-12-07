@@ -147,3 +147,18 @@ capped at 100. Carbine and SMG counterparts use the same variant index.
 | Trench | 13.26 | 19.89 | 44 | 0.086s | 4.53s | 86.7m |
 | Forgehammer | 12.22 | 18.33 | 50 | 0.082s | 4.82s | 79.9m |
 | Citadel | 13.13 | 19.70 | 42 | 0.086s | 4.56s | 85.8m |
+
+## Event prototypes and attachments (1.12.0)
+Six exclusive Mythic guns sit above Legendary: Sovereign, Wildfire, Cataclysm,
+Judgment, Regicide and Leviathan. Only event crates supply them. Red backgrounds,
+red gun trim and floating pickup embers identify them. Damage per trigger stays
+at or below 100, including all shotgun pellets together. There are 90 normal
+variants plus these six prototypes. Attachments preserve ammunition conservation
+and have handling tradeoffs; see README for all four types and their drop rules.
+
+## Carried melee (1.13.0)
+
+Fists are free; sixteen additional melee weapons are available for coins in the
+Operator menu. All are separate from inventory slots and never appear as loot.
+See README for the complete stat/price table. Ctrl toggles melee, left click
+attacks, and holding melee grants a uniform 20% grounded sprint bonus.
