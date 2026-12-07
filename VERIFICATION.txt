@@ -1,31 +1,30 @@
-DROPFORGE 1.15.2 — FASTER OPERATOR UPGRADE XP
+DROPFORGE 1.15.3 — CLEAR ADS + FUNCTIONAL FOCUS OPTIC
 
-Final regression: 264 tests passed; 0 failed, cancelled or skipped.
-HTTP health 1.15.2 and the current self-contained offline build verified.
-Focused XP checks: nine passed. Existing operator mechanics checks also passed.
+Full regression: 268 tests passed; 0 failed, cancelled or skipped.
+After the hit-marker polish, all four aiming checks passed again.
+HTTP health 1.15.3 and the current self-contained offline build verified.
+Focused aim checks: four new scenarios plus ten existing interface checks passed.
 
-Validated changes:
-- Thresholds stay exactly [0,90,240,460]. Active survival is 2 XP/second, reaching
-  the three tiers at 45 / 120 / 230 seconds. Floating point tolerance prevents
-  a nominal milestone from needing an extra simulation tick.
-- Actual enemy health, shield and downed damage earns 1 XP per damage, capped at
-  depleted health/shield. Friendly, self, environment and overkill do not farm XP.
-- Every newly opened ordinary crate, small cache or Mythic event crate awards
-  0.5 once. Reopening or picking up loot cannot duplicate the opening reward.
-- Final elimination gives 4 bonus XP, headshot triggers give 2. Headshot kills
-  give 6 total bonus XP plus damage, without adding another separate 6. Shotgun
-  pellets do not multiply the headshot bonus. Knocks are not eliminations.
-- Credited bleed-out elimination awards once. Legitimate delayed combat XP may
-  be retained by a dead attacker; dead survival and transport/island XP remain off.
-- Downed/dead bot auto-selection is bounded and deferred, avoiding an endless
-  attempt to choose upgrades while selection is forbidden. Bots choose pending
-  upgrades after recovering. Simulation fixtures explicitly cover this case.
+Validated behavior:
+- Shared aim profile gives exact 2x projection magnification for non-marksman
+  guns fitted with the existing sight attachment, and preserves the native 31deg
+  marksman field of view (stronger than 2x). Iron sights remain 59deg; hipfire is
+  82deg. Melee/consumables/invalid attachment IDs cannot activate an optic.
+- Actual UI switches optic/marksman/iron overlays and camera zoom correctly.
+- Magnified ADS hides first-person weapon meshes at the start of transition.
+  Own ADS fire contributes no tracer or muzzle-flash geometry, including while
+  spectating another player. Sustained-fire mesh counts match quiet aim.
+- Hipfire trails originate off the eye line; visible shot segments are clipped
+  outside a 1.2m camera sphere. Point-blank trails entirely inside it are omitted.
+  Visible tracers last under two simulation ticks and are thinner than before.
+- Focus reticle has a transparent background, thin outer ring and 3px red dot.
+- ADS hit marker reduced from 35px/glowing to 18px/non-glowing, 70ms lifetime;
+  hipfire feedback remains at 150ms. Existing damage popups/sound still work.
 
-Displayed earning rules and documentation updated. Battle-pass XP, coin-box XP,
-weapons, XP thresholds and upgrade choices retain their existing definitions.
-Tests use the shared real simulation plus existing UI/WebSocket regression suite.
-No production deployment or real-device frame-rate certification performed.
-No new runtime dependencies, modules or art assets.
+Tests use real client scripts with DOM/WebGL command capture, not physical
+screen/headset inspection. No production deployment performed. Rendering changes
+do not alter hit detection, gun damage/range, inventory ownership or ammo logic.
+No new external assets or runtime dependencies.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start

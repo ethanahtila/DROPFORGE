@@ -167,3 +167,9 @@ attacks, and holding melee grants a uniform 20% grounded sprint bonus.
 Every gun drop detaches installed parts as separate ground pickups. Extended-mag
 overflow becomes matching loose ammo. Applies to manual G, inventory replacement
 and elimination; holstering and switching inventory slots keep parts installed.
+
+## Focus optic (1.15.3)
+The existing sight attachment is now a functional 2× Focus optic, using a clear
+reticle view instead of looking through an opaque model. Native marksman scopes
+retain their stronger zoom. Its saved ID and existing handling effects remain.
+Own ADS tracers/muzzle flash are suppressed visually; damage/range are unchanged.

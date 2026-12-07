@@ -1,9 +1,27 @@
-# DROPFORGE 1.15.2
+# DROPFORGE 1.15.3
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
+
+## New in 1.15.3 — clear ADS and a functional low-power optic
+
+- Removed your own eye-origin tracer lines and muzzle flashes during ADS,
+  including when spectating a teammate. Other shot trails are thinner, shorter
+  lived and clipped outside a 1.2m sphere around the camera. Hipfire trails start
+  at an offset muzzle position, not at the eye; near-wall shots cannot fill the lens.
+- Magnified aiming hides the held weapon/scope model immediately, so opaque lens
+  meshes cannot sit between the camera and target during the zoom transition.
+- The existing sight attachment (same saved item ID) is now named **2× Focus optic**.
+  It gives an actual 2× view with a transparent open reticle and small red dot.
+  Its zoom is stronger than iron sights but weaker than the native marksman scope.
+  Marksman guns keep their existing stronger scope even if this attachment is fitted.
+- Aiming without a gun cannot trigger optical zoom. Removing/dropping the attachment
+  restores iron-sight magnification. Existing sight spread/movement effects remain.
+- ADS hit markers are smaller, no longer glow and fade after 70ms (hipfire stays
+  150ms). Damage, hit detection, bullet range, ammunition and recoil/aim inputs
+  retain their existing behavior; these changes clear the sight picture.
 
 ## New in 1.15.2 — faster match upgrade XP
 
