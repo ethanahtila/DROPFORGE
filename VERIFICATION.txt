@@ -1,32 +1,40 @@
-DROPFORGE 1.13.0 — CARRIED MELEE + KNIFE LOCKER
+DROPFORGE 1.14.0 — SQUAD RETURN PLANES + DETACHABLE PARTS
 
-Final regression: 236 tests passed; 0 failed, cancelled or skipped.
-Melee-specific unit/UI/network run: 10 passed.
-HTTP health reports 1.13.0; PLAY.html is self-contained and current.
-Node 24 install/build: npm ci --omit=dev && npm run build.
+Final regression: 245 tests passed; 0 failed, cancelled or skipped.
+New return-flight/attachment scenarios: 8 local/UI tests plus 1 online test.
+Install/build: npm ci --omit=dev && npm run build, Node 24.
+HTTP /health reports 1.14.0; self-contained PLAY.html contains current systems.
 
-Melee-specific checks:
-- New profile owns fists only, starts with them held and five empty loadout slots.
-- Seventeen distinct finite procedural melee meshes: fists, ten knife types,
-  machete, bat, hatchet, tonfa, saber and hammer. Purchases spend coins once,
-  refuse insufficient funds, save ownership and equip selection across reloads.
-- Ctrl toggles once per keypress; G cannot drop a holstered item; selecting a
-  numbered loadout slot returns to that item; no hidden ammunition creation.
-- All melee grants +20% grounded sprint only, with no walking/slide/flight bonus.
-- Directional, finite-reach attacks enforce cooldowns, walls, shield, team,
-  downed/dead/airborne and invulnerable island rules. Damage has its own recap.
-- Owned melee persists after elimination and through reinsertion; it never drops
-  from death, ordinary/event/ammo caches, loose map items or island racks.
-- Live WebSocket checks preserve saved equip through Haven and deployment,
-  reject unavailable selections, retain brief Ctrl/attack pulses, replicate held
-  melee to other players and ignore input claims for melee damage/weapon IDs.
-- Existing firearm/consumable/movement fixtures explicitly holster melee during
-  manual setup. New initial-state and input tests cover actual fists-first play.
+Return-flight scenario checks:
+- Reloaded timer and card swipes reinsert aboard a plane rather than directly on
+  the ground or under an automatically opened parachute. Existing common-gun,
+  three-consumable and travel-item kit is unchanged.
+- Plane follows a standing squadmate at least 70m above their height/supporting
+  terrain. Original transport route and deployment phase are independent.
+- Space exits to freefall, Space again deploys a fresh parachute. Twelve-second
+  boarding timeout automatically ejects; bots exit after 1.5 seconds. Unoccupied
+  planes expire. No weapon use or damage while aboard, matching initial transport.
+- Same-wave respawns share a plane. Cards clear once, station quest credit stays
+  station-only, Reloaded cutoff remains ten teams. Downed revives stay on foot.
+- HUD and tactical marker distinguish return flights and show time/jump controls.
+  The existing aircraft model renders for return flights and third-person flight
+  camera remains limited to intentional flight.
 
-Actual scripts run in DOM/WebGL command fixtures plus a local WebSocket server.
-No production deployment or real-device frame-rate certification performed.
-No new runtime files, npm dependencies, external images or sprite assets.
-Accounts, coins and ownership remain browser-local/advisory as before.
+Attachment checks:
+- Every gun drop removes all installed parts into distinct nearby pickups.
+- Manual G, full-inventory replacement and elimination use the same path.
+- Extended magazine overflow becomes correct ammo; loaded and reserve rounds are
+  conserved. Holstering, ordinary selection and Ctrl switching keep parts installed.
+- Ground guns contain no installed attachments; pickups can be fitted again.
+- Source objects are copied rather than mutated while materializing world loot.
+
+Local simulation/UI checks and real WebSocket clients verify current snapshots,
+brief jump/drop input pulses, passenger position, detached pickups and prevention
+of client-supplied teleports, flight IDs or attachment grants. Legacy respawn
+expectations were updated from ground/parachute return to the new boarding phase.
+No runtime dependencies/assets/files added. Production deployment, real-device
+frame rates and real-internet 100-player capacity are not certified by these tests.
+Existing coins/profiles remain browser-local/advisory. No deployment performed.
 
 Build: npm ci --omit=dev && npm run build
 Start: npm start

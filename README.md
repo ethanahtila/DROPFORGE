@@ -1,9 +1,32 @@
-# DROPFORGE 1.13.0
+# DROPFORGE 1.14.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
+
+## New in 1.14.0 — squad return flights and detachable parts
+
+**Every Reloaded or card-swipe respawn boards a reinsertion plane over surviving
+teammates.** It follows a standing teammate during a 12-second boarding window;
+Space jumps into freefall and a second Space press opens a fresh parachute. If
+nobody jumps, the plane automatically drops its passengers when that window ends.
+Bots jump after 1.5 seconds. Planes remain above rooftops and terrain, do not alter
+the initial transport route, and disappear shortly after everyone exits.
+
+Card batches and simultaneous Reloaded returns share a squad plane. The 20-second
+Reloaded timer, final-ten-teams cutoff, station rescue requirements and common-gun
+reinsertion kit remain intact. A normal revive from downed status stays on the
+ground. Plane passengers use the existing third-person deployment view and cannot
+shoot or take damage aboard. The HUD shows the return-flight countdown, jump
+instructions and a squad plane marker on the tactical map.
+
+**Dropping a gun removes every installed attachment.** The unmodified gun and
+individual attachment pickups land together. This applies to G, replacement when
+all five slots are full, and final elimination. Removing an extended magazine
+limits loaded rounds to normal capacity; overflow drops as matching ammo, so
+rounds are conserved. Parts can be recovered and installed again on a held gun.
+Installed parts remain on a gun while it is simply holstered or carried in a slot.
 
 ## New in 1.13.0 — carried melee locker
 
@@ -92,7 +115,7 @@ Elimination never drops or removes your permanently owned melee.
   ordinary guns; the existing 100-damage trigger cap still applies.
 - **Attachments:** small ammunition caches can drop them, and up to 14 loose
   attachments appear around buildings. E installs on the selected gun, using
-  no inventory slot; drops and pickups preserve installed parts. Suppressor:
+  no inventory slot; dropping detaches parts into separate pickups. Suppressor:
   quieter shot audio, 15% less range. Focus sight: tighter spread, 15% slower
   aimed movement. Extended magazine: 40% more capacity, 20% slower reload.
   Stability grip: 30% tighter spread, 8% slower reload. Reloading uses modified

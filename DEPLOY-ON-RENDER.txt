@@ -1,4 +1,4 @@
-DROPFORGE 1.13.0 — CARRIED MELEE + KNIFE LOCKER
+DROPFORGE 1.14.0 — SQUAD RETURN PLANES + DETACHABLE PARTS
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
@@ -18,7 +18,7 @@ DROPFORGE 1.13.0 — CARRIED MELEE + KNIFE LOCKER
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 1.13.0.
+   It must report game DROPFORGE and version 1.14.0.
    Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 

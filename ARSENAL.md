@@ -162,3 +162,8 @@ Fists are free; sixteen additional melee weapons are available for coins in the
 Operator menu. All are separate from inventory slots and never appear as loot.
 See README for the complete stat/price table. Ctrl toggles melee, left click
 attacks, and holding melee grants a uniform 20% grounded sprint bonus.
+
+## Attachment drops (1.14.0)
+Every gun drop detaches installed parts as separate ground pickups. Extended-mag
+overflow becomes matching loose ammo. Applies to manual G, inventory replacement
+and elimination; holstering and switching inventory slots keep parts installed.
