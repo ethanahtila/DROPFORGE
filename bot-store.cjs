@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),B=require('./bots');
+function openStore(file){let model=B.normalize();if(file)try{const stat=fs.statSync(file);if(stat.size<65536)model=B.normalize(JSON.parse(fs.readFileSync(file,'utf8')));}catch{}let saved=model.revision,pending=Promise.resolve(),lastError=null;return {file,model,get error(){return lastError;},async flush(){if(!file||saved===model.revision)return;const snapshot=JSON.stringify(model),samples=model.revision;pending=pending.catch(()=>{}).then(async()=>{try{await fs.promises.mkdir(path.dirname(file),{recursive:true});const tmp=file+'.tmp';await fs.promises.writeFile(tmp,snapshot);await fs.promises.rename(tmp,file);saved=samples;lastError=null;}catch(e){lastError=e.message;console.warn('Bot learning save failed: '+e.message);}});await pending;}};}
+module.exports={openStore};

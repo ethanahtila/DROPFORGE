@@ -1,11 +1,68 @@
-# DROPFORGE 1.10.1
+# DROPFORGE 1.11.0
 
 A separate, compact first-person last-squad-standing prototype. It does not
 modify CU-Escape or ZONEBREAK. Original procedural WebGL scenery, 3D operator
 bodies and first-person arms keep the game small; no sprite downloads, CDN
 libraries, paid services or external image assets are required.
 
-## New in 1.10.1
+## New in 1.11.0
+
+**Compact ranked readiness:** the main Rank button now shows a checklist badge.
+Open it to see a highlighted wins/skills summary, overall readiness bar and seven
+compact progress rows. Tap a row for detailed instructions. Rating ladders and
+playlist/rating explanations are in a collapsible section, keeping the checklist
+prominent. Requirements and existing progress are unchanged.
+
+**Bot difficulty:** only Play vs Bots uses the saved difficulty selector.
+
+| Level | Offline behavior |
+|---|---|
+| Rookie (Easy) | Slower decisions, shorter sight, forgiving aim and firing pauses |
+| Soldier (Normal) | Existing standard combat |
+| Veterans (Hard) | Faster decisions, more accurate aim and ranked movement/recovery techniques |
+| Officer (Extreme) | Still faster decisions, longer sight and tighter aim with advanced tactics |
+| Special Forces (Pro) | Elite tracking, ranked techniques and adaptive combat choices |
+
+Unranked online fill bots are always Soldier. Ranked fill bots are Veterans;
+when a Masters or Pro participant queues, that match's fill bots are Special
+Forces. This uses the highest participant rank in that playlist. Client-selected
+bot difficulty cannot override online assignment. None of these levels changes
+health, bullet damage, ammo capacity, firing cooldowns or the world collision rules.
+
+**Special Forces adaptation:** real damage dealt/taken in human encounters trains
+aggregate tactical scores for pressure, strafing and holding an angle, separately
+for close/mid/long distance. Exploration gives way to responses with better combat
+outcomes; bounded experience also refines aiming. Learning does not come from
+bot-on-bot farming. It is lightweight adaptive policy learning, not unrestricted
+neural-network training or a promise to win every fight. Online learning models
+are private to the server and contain no player identities or movement histories.
+
+Offline learning is saved in the current browser with your profile. Online
+learning is shared between matches on one server, saved atomically every thirty
+seconds when changed and on graceful shutdown, then restored at startup. The
+default file is `.data/bot-learning.json`; optionally set **BOT_LEARNING_FILE** to
+a path on retained storage, such as `/var/data/bot-learning.json`. Learning can
+survive a restart only if that file remains available, and retaining it across
+redeployments requires durable storage. `/health` shows aggregate sample count,
+file/memory storage mode and save-error status, without exposing the file path.
+No additional dependency or paid API is required by the implementation.
+
+**Map readability:** map north is now +Z/up, matching the game's facing and right
+turns. Both map views have compass labels, a large gold YOU arrow with heading line,
+and bright numbered squad markers. Nearby overlapping teammates are separated
+with leader lines; far teammates clamp to the minimap edge with distance and
+floor arrows. Full-map names and labels remain upright.
+
+**Incoming damage:** a rounded 30-degree red arc sits around the aim point in
+the attacker's direction (ahead/top, behind/bottom, right/right). It rotates with
+your view and fades after 1.3 seconds. Up to four recent directions can appear.
+It uses the bearing at impact, not live attacker tracking, and environmental/fall
+damage does not generate it. Bearings are sent only to the victim and an
+already-authorized teammate spectating that victim.
+
+Upload the new **bots.js** and **bot-store.cjs** with all the other files.
+
+## Light machine guns (1.10.1)
 
 **LMGs** are the sixth gun family, with fifteen designs (90 guns total).
 The base Beltfire has a 48-round magazine versus the carbine’s 24, an SMG-matching
@@ -70,9 +127,8 @@ in three games. Reloaded automatic respawns never count.
 Ranked bots now use a separate tactical controller: sliding aimed attacks,
 early-slide reloads, wall rebounds, jumping onto low cover, retreating behind
 cover to reload/heal, then peeking to re-engage. It uses the same inputs,
-movement, ammunition and healing rules as players. Ordinary and unranked
-Reloaded bots do not run these advanced routines. Their basic combat, healing
-and squad rescue behavior remains. Ranked Reloaded uses the ranked controller.
+movement, ammunition and healing rules as players. Soldier and Rookie bots do not run these advanced routines; selected offline
+Veterans/Officer/Special Forces do. Basic combat, healing and squad rescue behavior remains. Ranked Reloaded uses the ranked controller.
 
 See TECHNIQUES.md for the full checklist and controls.
 
@@ -158,7 +214,7 @@ repository root and deploy the latest commit on your existing Render service.
 
 The included Dockerfile and render.yaml are alternatives for the same game.
 No API keys or database setup are needed. `/health` should report DROPFORGE
-1.10.1. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
+1.11.0. Online play uses same-origin WebSockets, automatically WSS over HTTPS.
 Keep a single server instance; sessions and matches live in that instance.
 
 `PLAY.html` is a complete offline bot build. Download and open it directly in
@@ -271,7 +327,7 @@ transport. Weapons and utility abilities cannot be used during intentional fligh
 The closing danger zone starts after 90 seconds and gradually contracts.
 The last living team wins. A time limit ends any unresolved round at 11 minutes.
 
-## Reloaded Showdown (1.10.1)
+## Reloaded Showdown (1.11.0)
 
 Reloaded has Duos, Trios and Quads, plus an independently rated ranked queue for
 each. Ranked qualification is shared with regular ranked; ratings are not.
@@ -308,7 +364,7 @@ in over the station. Ordinary Showdown never gets automatic respawns.
 These rolls are made by the server online. Initial deployment remains unarmed.
 Match upgrades and earned match statistics survive reinsertion.
 
-## Rebuilt maps and per-match landing zones (1.10.1)
+## Rebuilt maps and per-match landing zones (1.11.0)
 
 All three playable areas remain 768 × 768 metres, but their settlement shapes,
 streets, terrain and cover are now different. Geometry is fixed for a map so

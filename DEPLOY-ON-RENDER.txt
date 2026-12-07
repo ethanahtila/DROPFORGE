@@ -1,9 +1,9 @@
-DROPFORGE 1.10.1 — LIGHT MACHINE GUNS
+DROPFORGE 1.11.0 — BOT DIFFICULTIES + NAVIGATION
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
    package.json, index.html, core.js, app.js and server.cjs should be at root.
-   Include arsenal.js, operators.js, rewards.js and the new achievements.js, plus vendor/ws and test/. There is NO public folder or sprite upload.
+   Include arsenal.js, operators.js, rewards.js and the new achievements.js, plus bots.js, bot-store.cjs, vendor/ws and test/. There is NO public folder or sprite upload.
 3. Open the existing DROPFORGE Render Web Service linked to that repository.
    Keep CU-Escape and ZONEBREAK repositories/services separate.
 4. For a Node service:
@@ -18,7 +18,7 @@ DROPFORGE 1.10.1 — LIGHT MACHINE GUNS
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 1.10.1.
+   It must report game DROPFORGE and version 1.11.0.
    Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 
@@ -29,3 +29,8 @@ The initial game uses browser-local saves. Keep the same URL to keep that save.
 100 local socket seats were tested. Real internet/Render capacity at 100 and
 hardware WebGL visuals remain to be checked on actual devices. This is a first
 playable prototype; competitive profile verification is not yet account-backed.
+
+Special Forces learning saves to .data/bot-learning.json by default. To keep it
+across deployments, set BOT_LEARNING_FILE to a path on retained/durable storage.
+Offline learning saves in the same browser profile. /health includes botLearning
+samples/storage/saveError diagnostics. Default learning adds no dependency.

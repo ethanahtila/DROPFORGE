@@ -59,7 +59,8 @@ checklist. The 25-victory requirement is unchanged.
 
 ## Ranked bots
 
-Only ranked queues (including Ranked Reloaded) run the advanced controller.
+Ranked queues (including Ranked Reloaded) and offline Veterans/Officer/Special
+Forces run the advanced controller. Rookie/Soldier bots do not.
 Bots use normal inputs for slide-aim shots, early-slide reloads, tall-wall kicks,
 low-cover jumps and retreat/reload/heal/peek sequences. They use available ammo
 and consumables and obey the same movement and cooldown rules. Basic healing,
