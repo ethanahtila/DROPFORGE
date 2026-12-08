@@ -1,3 +1,18 @@
+# DROPFORGE 1.20.0 — Squad flight and operator expansion
+
+Five operators join the roster, bringing each class to three: Breach (assault), Echo (recon), Mason (controller), Aerie (support), and Talon (skirmisher). Preview abilities and match upgrade choices on the operator page; test all operators in the Practice Range. Venn remains the only starting unlock.
+
+- Squad deployment randomly assigns a jumpmaster. Attached squadmates follow their jump, steering, dive and parachute deployment. Hold E for one second in the plane or during the fall to detach. Detaching as master transfers leadership to another attached squadmate.
+- Aerie surveys airborne enemies with boxed distance markers. Skyhook Evac launches nearby standing squadmates into a fresh tethered freefall with parachutes available for later deployment. It requires open sky; passengers can detach. Rescue Screen provides temporary cover.
+- Talon hooks terrain or enemies up to 50 metres away. Terrain anchors reel Talon in; enemy hits reel the target in, prevent actions while pulling, and stun for 0.2 seconds after the pull. Solid walls stop pulls. Anchor Storm adds a charged multi-lane hook strike.
+- Breach vaults low cover; Echo places a squad scanner; Mason lays a slowing trap. Their supers, passive effects, appearances and upgrade choices are distinct.
+
+Actor transforms and pose interpolation now run in the GPU shader using reusable pose buffers instead of rebuilding transformed character vertices every frame. An inactive damage indicator no longer clears a full-screen canvas every frame. See PERFORMANCE.md for the controlled comparison and its limits.
+
+Upload the complete folder contents together. Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health path: `/health`. Use Node 24 or the included Dockerfile. Docker build context is `.` (a directory, not a command). Keep one server instance for online rooms. PLAY.html includes offline bot play.
+
+---
+
 # DROPFORGE 1.19.1 — Dedicated seasonal playlist
 
 Choose the **Solstice Reach** island tile in Game Modes. That single selection sets the map and format: **Reloaded Trios**, three players per squad, up to 99 operators. You do not need to choose a squad size or format afterward. Format buttons are hidden while the island is selected; choose a regular squad tile to leave the seasonal playlist.

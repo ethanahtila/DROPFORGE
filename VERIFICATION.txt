@@ -1,20 +1,29 @@
-DROPFORGE 1.19.1 — SEASONAL RELOADED TRIOS
+DROPFORGE 1.20.0 — GPU ACTOR RENDERING + SQUAD FLIGHT
 
-27 focused regression and integration checks passed, zero failed.
-Render build: npm ci --omit=dev && npm run build succeeded on Node 24.
-HTTP /health: ok:true, version 1.19.1.
+Full regression run: 305 passed, zero failed.
+Final feature/network run: 25 passed, zero failed (overlaps the full suite).
+Production install/build: npm ci --omit=dev && npm run build succeeded on Node 24.
+HTTP /health: status 200, ok:true, version 1.20.0.
+Root, PLAY.html, operators.js and render.js: HTTP 200.
 
-Checks include:
-- 35 consecutive Eastern-midnight rotations exclude map 3 and include all three
-  regular maps; existing daylight-saving transition checks remain in the suite.
-- Seasonal simulation ignores attempted alternate maps and enforces Solstice Reach,
-  three per team, Reloaded rules and no Ranked flag.
-- Real client seasonal tile selects map/format together, hides format selection,
-  deploys to Solstice Reach and returns to regular mode selection correctly.
-- Real WebSocket seasonal queue remains separate from regular Reloaded Trios,
-  fills to 99 operators and receives the server-fixed seasonal map.
-- Reloaded teammate respawns and the final-ten-teams cutoff remain active.
-- Existing reloaded, preparation/menu and field-system checks included.
+New checks cover:
+- Three operators per class, 15 distinct names, supers/looks/prices, 90 choices.
+- Seeded random jumpmaster, shared movement/parachute, hold-E detachment,
+  leadership transfer, and last-moment safe parachute landing for passengers.
+- Nearby standing squad evacuation, delayed parachute deployment, private
+  airborne enemy contacts, and practice-step evacuation.
+- 50m grapple limit, enemy action denial and 0.2s post-pull stun,
+  collision-safe terrain pulling, momentum, airborne tether detachment.
+- Rescue panels, squad probes, snares and vault utility.
+- Persistent GPU pose reuse and finite model transforms.
+- Real WebSocket selection of Aerie, synchronized jumpmaster fields,
+  and airborne contacts visible only to the owning operator.
 
-The full 1.19.0 regression run passed 290 checks before this routing update.
-No deployed Render or physical-device playtest is claimed.
+Performance comparison at the SAME 666,708 vertices per frame:
+1.19.1: 125.20ms renderer CPU/frame; GPU actor path: 26.57ms.
+This is a controlled DOM/WebGL VM harness comparison, not device FPS.
+See PERFORMANCE.md for methodology. No physical-device, real-GPU browser,
+or deployed Render playtest is claimed. Network/server lag may still differ.
+
+The final package includes the complete source, vendored websocket runtime,
+regression tests, lock file, Docker/Render settings and rebuilt offline PLAY.html.

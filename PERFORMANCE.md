@@ -1,3 +1,20 @@
+# 1.20.0 actor rendering comparison
+
+The actual renderer was run in the existing DOM/WebGL VM harness against the same dense Ironveil City scene: 100 operators on an 80m grid, identical Venn/Slate models and camera, 13 warm-up frames, then 30 measured frames.
+
+| Metric | 1.19.1 baseline | 1.20.0 GPU actor path |
+| --- | ---: | ---: |
+| Submitted vertices/frame | 666,708 | 666,708 |
+| Average renderer CPU time/frame | 125.20 ms | 26.57 ms |
+
+This is approximately 79% less renderer CPU time at the same geometry. These are comparative VM timings, not real-device FPS, GPU timings, or a deployed Render playtest. Device, network and server performance still affect online play.
+
+Character transforms and interpolated poses now use model matrices and paired persistent pose buffers in the vertex shader. Stationary actors reuse their uploaded poses; moving actors upload only when their cached pose interval changes. Mismatched mesh topology falls back to its current pose. Cached GPU buffers are released when actors or maps are discarded. The hidden damage overlay also avoids empty full-screen clears.
+
+Earlier frustum culling, interior build budgeting, adaptive resolution, and terrain/train caches remain included. The new operator contacts use lightweight position records rather than sending distant character models.
+
+---
+
 # Rendering comparison
 
 A repeatable CPU-side test uses the actual renderer in the existing DOM/WebGL harness: Ironveil City, 100 operators placed in an 80m grid around the camera, 13 warm-up frames, then 30 measured frames from a fixed camera. Both versions use the same simulation state, view distance and camera.
