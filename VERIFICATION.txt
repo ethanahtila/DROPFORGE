@@ -1,29 +1,29 @@
-DROPFORGE 1.20.0 — GPU ACTOR RENDERING + SQUAD FLIGHT
+DROPFORGE 1.20.1 — AUTOMATIC LANDING BOOSTERS
 
-Full regression run: 305 passed, zero failed.
-Final feature/network run: 25 passed, zero failed (overlaps the full suite).
-Production install/build: npm ci --omit=dev && npm run build succeeded on Node 24.
-HTTP /health: status 200, ok:true, version 1.20.0.
-Root, PLAY.html, operators.js and render.js: HTTP 200.
+Production install/build succeeded with npm ci --omit=dev && npm run build.
+Health endpoint: HTTP 200, ok:true, version 1.20.1.
+Root, PLAY.html, core.js, render.js and operators.js: HTTP 200.
 
-New checks cover:
-- Three operators per class, 15 distinct names, supers/looks/prices, 90 choices.
-- Seeded random jumpmaster, shared movement/parachute, hold-E detachment,
-  leadership transfer, and last-moment safe parachute landing for passengers.
-- Nearby standing squad evacuation, delayed parachute deployment, private
-  airborne enemy contacts, and practice-step evacuation.
-- 50m grapple limit, enemy action denial and 0.2s post-pull stun,
-  collision-safe terrain pulling, momentum, airborne tether detachment.
-- Rescue panels, squad probes, snares and vault utility.
-- Persistent GPU pose reuse and finite model transforms.
-- Real WebSocket selection of Aerie, synchronized jumpmaster fields,
-  and airborne contacts visible only to the owning operator.
+Verification:
+- Focused flight, operator and booster checks: 25 passed, zero failed.
+- Broad regression run: 309 passed; three legacy respawn assertions still
+  expected a manually deployed parachute. These expectations were updated
+  for the new automatic booster behavior.
+- Final booster, return-flight and real-WebSocket rerun: 16 passed,
+  zero failed, including all three updated legacy cases and the new online
+  booster check. No unresolved test failures remain.
 
-Performance comparison at the SAME 666,708 vertices per frame:
-1.19.1: 125.20ms renderer CPU/frame; GPU actor path: 26.57ms.
-This is a controlled DOM/WebGL VM harness comparison, not device FPS.
-See PERFORMANCE.md for methodology. No physical-device, real-GPU browser,
-or deployed Render playtest is claimed. Network/server lag may still differ.
+Cases cover:
+- Automatic braking only within the final 14m of an intentional freefall.
+- Fast descent, visible booster state and no fall damage on deployment landing.
+- Rooftops, terrain, jumpmaster followers, detached teammates and Aerie evac.
+- Landing consumes protection; ordinary falls/jumps retain normal damage.
+- Space no longer deploys a canopy. Reinsertion and respawn supply kits remain.
+- Remote booster state synchronizes; raw network input cannot grant immunity.
+- Cached GPU actor poses are reused; booster geometry is finite.
+- Four small exhaust triangles per visible active operator; sounds use the
+  existing distance filtering and voice limit. No new downloads/dependencies.
 
-The final package includes the complete source, vendored websocket runtime,
-regression tests, lock file, Docker/Render settings and rebuilt offline PLAY.html.
+All 1.20.0 operators, squad flight and GPU buffer improvements remain included.
+PLAY.html is rebuilt with the complete offline game.
+No physical-device or deployed Render performance playtest is claimed.

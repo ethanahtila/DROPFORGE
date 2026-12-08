@@ -1,9 +1,19 @@
+# DROPFORGE 1.20.1 — Automatic landing boosters
+
+Parachutes have been replaced by compact back-mounted landing boosters for transport drops, respawn flights and Aerie evacuation. No second Space press is needed. WASD still steers; Shift still dives. Near a surface, the boosters automatically brake toward 14m/s instead of the old 5m/s parachute speed, then give a safe landing. They turn off on landing. Ordinary jumps and falls still cause normal fall damage; the wingsuit travel item is unchanged.
+
+Squad jumpmasters and hold-E detachment remain. Tethered and detached passengers both receive their own safe deployment landing. Boosters detect rooftops as well as terrain. The HUD, operator preview and controls describe automatic landings. Small cached booster packs and four exhaust triangles per visible active operator avoid large effects or art downloads. The GPU pose-buffer optimization remains included.
+
+Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health path: `/health`. Upload the entire folder contents together and verify version 1.20.1 at your live health endpoint.
+
+---
+
 # DROPFORGE 1.20.0 — Squad flight and operator expansion
 
 Five operators join the roster, bringing each class to three: Breach (assault), Echo (recon), Mason (controller), Aerie (support), and Talon (skirmisher). Preview abilities and match upgrade choices on the operator page; test all operators in the Practice Range. Venn remains the only starting unlock.
 
-- Squad deployment randomly assigns a jumpmaster. Attached squadmates follow their jump, steering, dive and parachute deployment. Hold E for one second in the plane or during the fall to detach. Detaching as master transfers leadership to another attached squadmate.
-- Aerie surveys airborne enemies with boxed distance markers. Skyhook Evac launches nearby standing squadmates into a fresh tethered freefall with parachutes available for later deployment. It requires open sky; passengers can detach. Rescue Screen provides temporary cover.
+- Squad deployment randomly assigns a jumpmaster. Attached squadmates follow their jump, steering and dive. Hold E for one second in the plane or during the fall to detach. Detaching as master transfers leadership to another attached squadmate.
+- Aerie surveys airborne enemies with boxed distance markers. Skyhook Evac launches nearby standing squadmates into a fresh tethered freefall with automatic landing boosters. It requires open sky; passengers can detach. Rescue Screen provides temporary cover.
 - Talon hooks terrain or enemies up to 50 metres away. Terrain anchors reel Talon in; enemy hits reel the target in, prevent actions while pulling, and stun for 0.2 seconds after the pull. Solid walls stop pulls. Anchor Storm adds a charged multi-lane hook strike.
 - Breach vaults low cover; Echo places a squad scanner; Mason lays a slowing trap. Their supers, passive effects, appearances and upgrade choices are distinct.
 
@@ -233,7 +243,7 @@ failure to initialize audio does not stop the game.
 
 **Every Reloaded or card-swipe respawn boards a reinsertion plane over surviving
 teammates.** It follows a standing teammate during a 12-second boarding window;
-Space jumps into freefall and a second Space press opens a fresh parachute. If
+Space jumps into freefall; boosters automatically brake near landing. If
 nobody jumps, the plane automatically drops its passengers when that window ends.
 Bots jump after 1.5 seconds. Planes remain above rooftops and terrain, do not alter
 the initial transport route, and disappear shortly after everyone exits.
@@ -673,11 +683,11 @@ system in this first DROPFORGE build.
 
 Matches begin on a transport crossing the map for 50 seconds. Press Space to
 jump when ready; remaining passengers are auto-deployed at the end. You begin
-in third-person freefall: WASD steers, Shift dives and a fresh Space press opens
-your parachute. There is no automatic parachute for human players. Deploy before
-landing to avoid fall damage. The parachute is available only on this initial drop;
-respawn-station reinsertions already have an open chute. Bot squadmates follow
-their human teammate's drop and deploy safely. Passengers are protected aboard the
+in third-person freefall: WASD steers and Shift dives. Back-mounted boosters
+briefly brake near the surface and prevent deployment landing damage. No manual
+parachute input is needed. The same landing protection applies to reinsertion
+and Aerie evacuation. Random squad jumpmasters steer tethered teammates;
+hold E for one second to detach. Passengers are protected aboard the
 transport. Weapons and utility abilities cannot be used during intentional flight.
 
 The first ring movement starts after the 50-second transport and a 20-second hold. Closures take 15 seconds, followed by 20-second holds. See 1.18.0 notes above.
@@ -704,10 +714,9 @@ continue to work before and after that cutoff. A successful earlier swipe skips
 the remaining automatic wait. Automatic returns remove the obsolete card from
 the world and any carrier, preventing a second return from the same elimination.
 
-An automatic return uses a nearby safe position on the teammate's floor. If the
-teammate is airborne or the surrounding position is obstructed, reinsertion matches their position and uses an already-deployed parachute when
-they are airborne. Station returns still drop
-in over the station. Ordinary Showdown never gets automatic respawns.
+Automatic and card-swipe returns board a plane above surviving teammates.
+After jumping, automatic boosters protect the deployment landing. Ordinary
+Showdown never gets automatic respawns.
 
 **Every respawn in all modes**, whether automatic or by card, now grants:
 
@@ -811,7 +820,7 @@ updates and interpolation; they are not a video stream or a zero-latency feed.
 Ordinary falls over 4 metres inflict 8 health damage per extra metre, rounded and
 capped at 100. Fall damage bypasses shield; short jumps are safe. A deployed chute
 or active wingsuit protects its landing. Normal jumps, wall jumps and rooftop
-falls remain first person. Only transport deployment, parachute flight and the
+falls remain first person. Only transport deployment, booster-protected freefall and the
 wingsuit use a third-person camera.
 
 Three new large-crate travel consumables have distinct models:
@@ -824,7 +833,7 @@ Three new large-crate travel consumables have distinct models:
 
 Travel relay/launcher use requires being on the ground. A blocked activation does
 not consume the item. The launcher refuses low ceilings. These items do not grant
-a reusable midgame parachute. Small ammunition caches still contain no guns.
+a reusable midgame landing booster. Small ammunition caches still contain no guns.
 
 ## Controls
 
@@ -832,7 +841,7 @@ a reusable midgame parachute. Small ammunition caches still contain no guns.
 | --- | --- |
 | WASD | Move; steer while gliding |
 | Shift | Run on foot; dive in freefall or wingsuit flight |
-| Space | Jump; leave transport; open initial-drop parachute; airborne wall jump near walls |
+| Space | Jump; leave transport; airborne wall jump near walls |
 | Hold C | Crouch; slide while running. Release to stand when headroom permits. |
 | E | Open a crate, equip nearby loot, recover a teammate card |
 | Hold E at a station | Three-second respawn-card swipe |
