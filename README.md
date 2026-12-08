@@ -1,3 +1,18 @@
+# DROPFORGE 1.19.1 — Dedicated seasonal playlist
+
+Choose the **Solstice Reach** island tile in Game Modes. That single selection sets the map and format: **Reloaded Trios**, three players per squad, up to 99 operators. You do not need to choose a squad size or format afterward. Format buttons are hidden while the island is selected; choose a regular squad tile to leave the seasonal playlist.
+
+- Solstice Reach is always selectable, outside the normal midnight map rotation.
+- Regular public playlists rotate through Greywater Docks, Redstone Basin and Ironveil City at Cedarville midnight.
+- The seasonal landscape and fixed-date holiday decorations still follow the calendar.
+- Play Online and Play vs Bots both support this playlist. Its online queue is separate from regular Reloaded Trios; the authoritative simulation locks its map to Solstice Reach.
+- Normal Reloaded rules apply: 20-second team respawns until ten teams remain, with card-swipe respawns still supported. No separate seasonal ranked queue is added.
+- Custom Squads also offers Solstice Reach · Reloaded Trios as a fixed-map format. Existing private room map choices remain available.
+
+All 1.19.0 training-complex features and 1.18.2 performance improvements remain included. Upload the full DROPFORGE folder contents together. Render build, start and health settings are unchanged.
+
+---
+
 # DROPFORGE 1.19.0 — Forge Training Complex
 
 A rebuilt practice facility replaces the empty three-target field. Enter from Practice Range in the lobby. Weapon selection happens **inside** the range.

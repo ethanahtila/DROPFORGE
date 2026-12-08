@@ -1,25 +1,20 @@
-DROPFORGE 1.19.0 — FORGE TRAINING COMPLEX
+DROPFORGE 1.19.1 — SEASONAL RELOADED TRIOS
 
-Full automated suite: 290 passed, 0 failed.
-Render build command: npm ci --omit=dev && npm run build succeeded on Node 24.
-HTTP /health returned ok:true, version 1.19.0.
+27 focused regression and integration checks passed, zero failed.
+Render build: npm ci --omit=dev && npm run build succeeded on Node 24.
+HTTP /health: ok:true, version 1.19.1.
 
-New checks verify:
-- Enterable doors, solid building walls, reachable roofs and actual stair traversal
-  for all three shoot houses; clear spawn positions for all 20 targets.
-- All 96 guns, nine consumables, four attachments and all melees equip in practice;
-  practice-only equipment calls reject normal matches.
-- Every target begins with 100 health and 100 shield. Actual gunfire consumes
-  shield, then health, kills bots and credits practice eliminations. Bots remain
-  dead before respawning after three seconds with 100 health / 100 shield.
-- Static/moving/mixed target drills, reset statistics and temporary utility cleanup.
-- Every E bench opens its matching catalog.
-- Actual client enters before selecting weapons, filters the weapon catalog,
-  equips a gun, fits an attachment, equips healing equipment and applies practice
-  damage. Escape restores mouse capture; no coins or locker progress are spent.
-- Real runtime meshes remain finite in the DOM/WebGL harness.
+Checks include:
+- 35 consecutive Eastern-midnight rotations exclude map 3 and include all three
+  regular maps; existing daylight-saving transition checks remain in the suite.
+- Seasonal simulation ignores attempted alternate maps and enforces Solstice Reach,
+  three per team, Reloaded rules and no Ranked flag.
+- Real client seasonal tile selects map/format together, hides format selection,
+  deploys to Solstice Reach and returns to regular mode selection correctly.
+- Real WebSocket seasonal queue remains separate from regular Reloaded Trios,
+  fills to 99 operators and receives the server-fixed seasonal map.
+- Reloaded teammate respawns and the final-ten-teams cutoff remain active.
+- Existing reloaded, preparation/menu and field-system checks included.
 
-Existing menu, ADS, performance, maps, physics, progression, networking and
-server behavior were included in the full regression run. No real-device FPS
-or deployed Render playtest is claimed. Previous performance notes remain in
-PERFORMANCE.md.
+The full 1.19.0 regression run passed 290 checks before this routing update.
+No deployed Render or physical-device playtest is claimed.
