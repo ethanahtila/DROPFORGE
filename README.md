@@ -1,3 +1,47 @@
+# DROPFORGE 1.19.0 — Forge Training Complex
+
+A rebuilt practice facility replaces the empty three-target field. Enter from Practice Range in the lobby. Weapon selection happens **inside** the range.
+
+## Facility
+
+- Eight measured firing lanes: 10, 25, 50, 75, 100, 125, 150 and 175 metres from each lane's firing line. Covered firing positions, lane markings, target rails and backstops.
+- Three enterable shoot houses: Breach House, Cover House and Utility House. Rooms, furniture, open window frames, external roof stairs and landing platforms.
+- Cover courtyard for peeking and corner drills, a movement course with stairs/landing, wall-jump walls, a slide-under gate and a low obstacle, plus a separate utility/super sandbox.
+- 20 practice targets, including six humanoid training bots in the buildings. All start at **100 health and 100 shield**. Gunfire consumes shield first, then health. Bots die, award a practice elimination, stay down for three seconds and respawn with full health/shield. Target boards reset after 1.5 seconds. These are practice targets and do not fire back.
+
+## In-range armory
+
+Press **H** anywhere in the range, click the Armory HUD button, or press **E** beside one of the four workbenches. Escape / H / Return closes the armory and restores mouse capture. The range keeps running while it is open.
+
+| Category | Available |
+| --- | --- |
+| Weapons | All 96 guns, including all six Mythics. Filter by class, search by name, choose rarity and equip to any of five slots. Mythics retain their own rarity. |
+| Equipment / melee | All nine consumables/travel items, every melee weapon and all ammunition types. Consumables equip as stacks of ten; ammo reserves automatically refill. |
+| Attachments | All four attachments, applied directly to the gun in the selected slot; a remove-all option is included. |
+| Operators | Every operator, including locked ones, with their match upgrade choices, utility and super available to test. |
+| Drills / reset | Mixed/stationary/moving targets, 0/50/100 target shield, target/stat reset, restore your health/shield, take nonlethal practice damage, refill loadout and return to the armory pavilion. |
+
+Damage, target eliminations, gun accuracy and headshots appear in the practice HUD. Nearby target labels show remaining health/shield. No coins, locker ownership, achievements, pass progress or ranked qualification are gained or spent. Equipment choices do not change your real loadout. Practice-only APIs reject normal matches.
+
+The lightweight board targets and static facility scenery use the existing renderer and its 1.18.2 culling/adaptive-resolution improvements. No new art downloads or dependencies.
+
+Upload the complete DROPFORGE folder contents together to GitHub, then deploy that commit. Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health path: `/health`. Node 24 or the included Dockerfile. PLAY.html remains self-contained for offline play, including the full practice facility.
+
+---
+
+# DROPFORGE 1.18.2 — Rendering performance and live settings menu
+
+- Players and loot outside the camera view are skipped before their meshes are built. Visibility checks include steep flight views and large objects touching the screen edge.
+- Smaller interior cells limit nearby room rendering. One interior mesh is compiled per frame to spread work; aimed views retain a longer interior distance. Collision, stairs, loot and bullets are unchanged.
+- Nearby operators retain detailed models; distant operators use lighter models and interpolated poses.
+- Rendering starts at native pixel density rather than supersampling high-DPI screens. Slow frames gradually reduce resolution to 65% minimum, then recover when frame times improve. The selected world view distance is preserved.
+- Terrain setup reuses shared height/normal samples. Inland terrain queries avoid unnecessary coastline calculations. Train geometry/collision data is reused for the current and previous simulation steps instead of allocated repeatedly for each collision query.
+- Escape / Settings is a live menu for every match, including offline bots. It clears movement, attack and action inputs while the world continues. Your operator can still take damage. Resume restores controls. Settings text states this explicitly.
+
+The existing lobby layout and all 1.18.0 features remain included. Upload the whole DROPFORGE folder together. Render build, start and health settings are unchanged.
+
+---
+
 # DROPFORGE 1.18.1 — Lobby navigation
 
 Lobby buttons no longer form a scrolling column. Operators, Game Modes and My Rank are on the left; Rewards, Ignition Pass and Achievements are on the right. Practice Range, Custom Squads, Settings and Controls are below the operator. Match selection and Play remain along the bottom. The layout compresses on shorter screens.

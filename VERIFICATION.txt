@@ -1,31 +1,25 @@
-DROPFORGE 1.18.1 — LOBBY NAVIGATION
+DROPFORGE 1.19.0 — FORGE TRAINING COMPLEX
 
-- Seven existing preparation, operator-preview and menu-navigation checks passed.
-- Confirmed three selection buttons, three progression buttons and four utility buttons, with unique IDs and existing handlers preserved.
-- Removed the scrolling rail; lobby uses viewport-sized rows and short-screen navigation breakpoints.
-- npm run build succeeded and regenerated the self-contained PLAY.html.
-- A real headless-browser layout check was attempted, but this environment has only a Chromium launcher without its browser binary. Responsive geometry was not browser-measured.
+Full automated suite: 290 passed, 0 failed.
+Render build command: npm ci --omit=dev && npm run build succeeded on Node 24.
+HTTP /health returned ok:true, version 1.19.0.
 
-Previous feature-update verification follows:
+New checks verify:
+- Enterable doors, solid building walls, reachable roofs and actual stair traversal
+  for all three shoot houses; clear spawn positions for all 20 targets.
+- All 96 guns, nine consumables, four attachments and all melees equip in practice;
+  practice-only equipment calls reject normal matches.
+- Every target begins with 100 health and 100 shield. Actual gunfire consumes
+  shield, then health, kills bots and credits practice eliminations. Bots remain
+  dead before respawning after three seconds with 100 health / 100 shield.
+- Static/moving/mixed target drills, reset statistics and temporary utility cleanup.
+- Every E bench opens its matching catalog.
+- Actual client enters before selecting weapons, filters the weapon catalog,
+  equips a gun, fits an attachment, equips healing equipment and applies practice
+  damage. Escape restores mouse capture; no coins or locker progress are spent.
+- Real runtime meshes remain finite in the DOM/WebGL harness.
 
-DROPFORGE 1.18.0 — FIELD STATIONS, STAGED RINGS AND ISLANDS
-
-Validation:
-- Exact Render build command succeeds on Node 24: npm ci --omit=dev && npm run build.
-- HTTP /health returns ok:true and version 1.18.0.
-- PLAY.html contains eight syntactically valid inlined runtime modules, including new features.
-- Focused world/station/calendar/network checks: 20 passed, zero failed after shoreline smoothing.
-- Additional actual-client crafting UI check: wallet visibility, spending, Escape exit, pointer capture restoration all passed.
-- Terrain walking fixture was relocated inland because its original corner is now ocean and its first replacement became a flat beach. Inland hill test passed.
-
-Coverage includes physically walking all building stair routes, bot stair descent,
-reachable machines, scrap spending/card ownership, cooldown/class/proximity checks,
-private scan visibility, ring containment/activity/15-second closure/20-second hold,
-Eastern seasonal boundaries, holiday year boundaries, seasonal render cache changes,
-private room codes/host permissions/host transfer/squad order, authoritative brief
-crafting inputs, practice-range moving targets and progression isolation.
-
-Browser graphics checks use the real runtime through a DOM/WebGL test harness.
-No claim of physical-device playtesting or deployment to the user's Render service.
-
-Final regression accounting: 278 other cases passed in the full run. The relocated inland terrain case and the additional crafting UI case both passed in a focused rerun, covering all 280 final test cases across these runs.
+Existing menu, ADS, performance, maps, physics, progression, networking and
+server behavior were included in the full regression run. No real-device FPS
+or deployed Render playtest is claimed. Previous performance notes remain in
+PERFORMANCE.md.
