@@ -1,29 +1,31 @@
-DROPFORGE 1.20.1 — AUTOMATIC LANDING BOOSTERS
+DROPFORGE 1.20.2 — SCATTERED FIELD FACILITIES
 
-Production install/build succeeded with npm ci --omit=dev && npm run build.
-Health endpoint: HTTP 200, ok:true, version 1.20.1.
-Root, PLAY.html, core.js, render.js and operators.js: HTTP 200.
+Full regression suite: 318 passed, zero failed.
+Focused placement, field, maps, deployment and online checks: 33 passed.
+Final online checks: 5 passed, zero failed (overlapping regression coverage).
+Install/build: npm ci --omit=dev && npm run build succeeded on Node 24.
+Health: HTTP 200, ok:true, version 1.20.2.
+Root, PLAY.html, core.js, app.js and render.js: HTTP 200.
+Offline bundle matches current runtime sources.
 
-Verification:
-- Focused flight, operator and booster checks: 25 passed, zero failed.
-- Broad regression run: 309 passed; three legacy respawn assertions still
-  expected a manually deployed parachute. These expectations were updated
-  for the new automatic booster behavior.
-- Final booster, return-flight and real-WebSocket rerun: 16 passed,
-  zero failed, including all three updated legacy cases and the new online
-  booster check. No unresolved test failures remain.
+Placement checks covered 80 seeds on each of four maps (320 matches):
+- Seven respawn stations and three each of recon, controller and crafting.
+- All 16 facilities occupy distinct zones out of 25. No fixed station cluster.
+- At least 75m between any facilities; 180m between machines of the same kind;
+  130m between respawn stations.
+- Each kind of machine spans three rarity tiers; respawn stations span at
+  least four, with at most two in one tier, using the match's shuffled rarities.
+- Ground-level, unblocked candidates avoid shoreline, steep ground, nearby
+  crates, buildings and city train track. Station routes remain walkable.
+- New seeds produce new layouts; equal seeds reproduce layouts without
+  mutating shared map templates or other matches.
+- Models, map icons/labels, hints, bot routes, crafting/scanning and respawn
+  swipes use the same match-specific coordinates.
+- Both online squadmates receive identical authoritative positions; input
+  cannot replace facilities or bypass class, distance or cooldown checks.
+- Waiting Island and Practice Range retain their own layouts.
 
-Cases cover:
-- Automatic braking only within the final 14m of an intentional freefall.
-- Fast descent, visible booster state and no fall damage on deployment landing.
-- Rooftops, terrain, jumpmaster followers, detached teammates and Aerie evac.
-- Landing consumes protection; ordinary falls/jumps retain normal damage.
-- Space no longer deploys a canopy. Reinsertion and respawn supply kits remain.
-- Remote booster state synchronizes; raw network input cannot grant immunity.
-- Cached GPU actor poses are reused; booster geometry is finite.
-- Four small exhaust triangles per visible active operator; sounds use the
-  existing distance filtering and voice limit. No new downloads/dependencies.
-
-All 1.20.0 operators, squad flight and GPU buffer improvements remain included.
-PLAY.html is rebuilt with the complete offline game.
+Valid placement pools are cached per map. Selection only runs at match setup,
+never in the render or simulation tick. Existing model caches are reused.
+The 1.20.1 automatic landing boosters and GPU actor rendering remain included.
 No physical-device or deployed Render performance playtest is claimed.

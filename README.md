@@ -1,3 +1,19 @@
+# DROPFORGE 1.20.2 — Scattered field facilities
+
+Recon towers, controller satellites, respawn stations and craft stations now receive new locations for each match. There is no fixed station cluster beside a respawn point and no station in every loot zone.
+
+- Seven respawn stations, three recon towers, three controller satellites and three craft stations occupy 16 separate zones out of 25.
+- Every facility is at least 75m from other facilities. Recon, controller and craft stations of the same type are at least 180m apart; respawn stations are at least 130m apart.
+- Each set of three machines uses three different rarity tiers. Respawn stations cover at least four rarity tiers, with at most two in one tier. Rarity is checked against that match's shuffled zone colors.
+- Valid ground locations are cached once per map. Match setup chooses from that cache; no placement work runs during a frame. Sites avoid solid scenery, steep ground, supply crates, the shoreline and the city train corridor.
+- World models, minimap icons, tactical-map labels, bot rescue routes, card swipes and class-restricted interactions all use the same match-owned coordinates. Separate matches cannot change each other's layouts.
+
+Applies to all four islands, including the seasonal playlist, online matches and bot matches. Waiting Island and the Practice Range keep their dedicated layouts. Automatic landing boosters and all 1.20.1 content remain included.
+
+Upload the complete folder contents together. Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health: `/health`. Verify version 1.20.2 after deployment.
+
+---
+
 # DROPFORGE 1.20.1 — Automatic landing boosters
 
 Parachutes have been replaced by compact back-mounted landing boosters for transport drops, respawn flights and Aerie evacuation. No second Space press is needed. WASD still steers; Shift still dives. Near a surface, the boosters automatically brake toward 14m/s instead of the old 5m/s parachute speed, then give a safe landing. They turn off on landing. Ordinary jumps and falls still cause normal fall damage; the wingsuit travel item is unchanged.
