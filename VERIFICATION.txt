@@ -1,31 +1,34 @@
-DROPFORGE 1.20.2 — SCATTERED FIELD FACILITIES
+DROPFORGE 20.4 — ENCLOSED STAIR ROOMS + INDEPENDENT CHEST LOOT
 
-Full regression suite: 318 passed, zero failed.
-Focused placement, field, maps, deployment and online checks: 33 passed.
-Final online checks: 5 passed, zero failed (overlapping regression coverage).
-Install/build: npm ci --omit=dev && npm run build succeeded on Node 24.
-Health: HTTP 200, ok:true, version 1.20.2.
-Root, PLAY.html, core.js, app.js and render.js: HTTP 200.
-Offline bundle matches current runtime sources.
+Public release version: 20.4 (update 20, fix revision 4).
+The npm manifest/lock use semver 20.4.0; the game, protocol and health use 20.4.
+Production npm ci --omit=dev && npm run build succeeded on Node 24.
+Health: HTTP 200, ok:true, version 20.4. Offline bundle matches runtime source.
 
-Placement checks covered 80 seeds on each of four maps (320 matches):
-- Seven respawn stations and three each of recon, controller and crafting.
-- All 16 facilities occupy distinct zones out of 25. No fixed station cluster.
-- At least 75m between any facilities; 180m between machines of the same kind;
-  130m between respawn stations.
-- Each kind of machine spans three rarity tiers; respawn stations span at
-  least four, with at most two in one tier, using the match's shuffled rarities.
-- Ground-level, unblocked candidates avoid shoreline, steep ground, nearby
-  crates, buildings and city train track. Station routes remain walkable.
-- New seeds produce new layouts; equal seeds reproduce layouts without
-  mutating shared map templates or other matches.
-- Models, map icons/labels, hints, bot routes, crafting/scanning and respawn
-  swipes use the same match-specific coordinates.
-- Both online squadmates receive identical authoritative positions; input
-  cannot replace facilities or bypass class, distance or cooldown checks.
-- Waiting Island and Practice Range retain their own layouts.
+Verification:
+- Broad regression run: 332 cases, 331 passed; one legacy fixture still
+  calculated loot using the obsolete horizontal-position seed.
+- That expectation was updated to the new chest-specific seed. Final map,
+  stairwell and loot rerun: 16 passed, zero failed, including that case.
+- Final real-WebSocket/server/health and chest-loot run: 16 passed, zero failed.
+- Final stair, loot and world traversal run: 19 passed, zero failed.
+- No unresolved failures remain.
 
-Valid placement pools are cached per map. Selection only runs at match setup,
-never in the render or simulation tick. Existing model caches are reused.
-The 1.20.1 automatic landing boosters and GPU actor rendering remain included.
-No physical-device or deployed Render performance playtest is claimed.
+New checks cover:
+- Enclosed stair rooms for existing routes across all four islands and range.
+- Outer walls retain players on city half landings; center dividers block
+  sideways slips between flights.
+- Floor-level doorways remain clear and roof exits remain reachable.
+- Unused roof-level lane has a solid floor and no unguarded shaft opening.
+- Every building's stairs and roof loot remain reachable; bots descend roofs.
+- Practice stairs use the enclosed landing and roof doorway.
+- Stair treads/walls upload immediately; furniture retains deferred loading.
+- Real chunk height bounds keep stair-room walls visible between levels.
+- Stacked supply chests and ammo caches receive independent seeded rolls;
+  chest identity, floor, full position, map and match seed all contribute.
+- Actual upper-floor chest opening gives fresh loot while preserving the
+  assigned zone-rarity tier, normal item counts and one-open restriction.
+
+Enclosures use cached simple geometry, without new art downloads or dependencies.
+Existing gameplay and saves remain included. No physical-device or deployed
+Render playtest is claimed.

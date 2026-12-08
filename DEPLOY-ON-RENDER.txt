@@ -1,4 +1,4 @@
-DROPFORGE 1.20.2 — SCATTERED FIELD FACILITIES
+DROPFORGE 20.4 — ENCLOSED STAIR ROOMS
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
@@ -18,7 +18,7 @@ DROPFORGE 1.20.2 — SCATTERED FIELD FACILITIES
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 1.20.2.
+   It must report game DROPFORGE and version 20.4.
    Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 

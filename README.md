@@ -1,3 +1,29 @@
+# DROPFORGE 20.4 — Enclosed stair rooms and independent chest loot
+
+Building chests now receive independent, reproducible loot rolls using each chest’s identity, floor and full position alongside the match seed. Stacked chests no longer copy one horizontal-position roll up the whole building. Standard loot quantities and zone-rarity odds remain in place; opened chests still cannot be rerolled.
+
+City switchback stairs now sit inside enclosed stairwells, with full-height perimeter walls, a solid divider between the two flights, wider connected floor landings and a doorway at each level. A capped stair headhouse provides a doorway onto the roof. The walls close the side gaps without blocking either flight or the half-landing turn. The unused lane at roof level has a solid floor, so leaving the top landing cannot drop you through that opening.
+
+Exterior roof stairs on the other three islands and in the Practice Range now have enclosed stair rooms too. They have an entrance at the foot of the stairs, an upper landing, a side doorway onto the roof and a solid overhead cap. Route waypoints line up with the upper doorway. Existing roof loot, landing platforms and floor access remain.
+
+Stair treads, walls and structural floors upload with the map. Floor visibility uses actual geometry heights, keeping stair-room walls visible when looking between levels. Furniture continues to use staggered compilation. The enclosures use simple cached geometry, without art downloads or new dependencies.
+
+All 1.20.3 wall/doorway fixes and previous gameplay remain included. Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health: `/health`. Upload all extracted folder contents together and verify version 20.4 after deployment.
+
+---
+
+# DROPFORGE 1.20.3 — Flush walls and fitted doorways
+
+Building walls now keep square, full-width ends at their joins instead of receiving the rounded treatment used for props. This applies to the rotating islands, seasonal map, waiting buildings and practice houses. City room partitions overlap the underside of the next floor slab to close the narrow ceiling seam.
+
+Closed doors now fill their actual 5.2m or 6m opening and reach its 2.9m header. Door animation draws the rotating leaf rather than an expanding axis-aligned box. Opening the door still clears the passage; closed-door collision and bullet blocking match the fitted leaf.
+
+Structural interior walls and floor slabs upload when the map loads, so they are not temporarily absent while furniture compiles. Furniture retains the one-chunk-per-frame budget, and appending it preserves the existing structure. Chunk visibility bounds include the full wall and floor extents so long pieces do not disappear prematurely at screen edges. No high-resolution art downloads or new dependencies were added.
+
+All 1.20.2 randomized facilities and previous gameplay features remain included. Render build: `npm ci --omit=dev && npm run build`; start: `npm start`; health: `/health`. Upload the complete folder contents and verify version 1.20.3 after deployment.
+
+---
+
 # DROPFORGE 1.20.2 — Scattered field facilities
 
 Recon towers, controller satellites, respawn stations and craft stations now receive new locations for each match. There is no fixed station cluster beside a respawn point and no station in every loot zone.
