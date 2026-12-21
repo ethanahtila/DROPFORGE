@@ -1,34 +1,49 @@
-DROPFORGE 20.4 — ENCLOSED STAIR ROOMS + INDEPENDENT CHEST LOOT
+DROPFORGE 21.0 — verification, 2026-12-21
+Environment: Node v24.24.0. Runtime dependencies remain vendored; no external art.
 
-Public release version: 20.4 (update 20, fix revision 4).
-The npm manifest/lock use semver 20.4.0; the game, protocol and health use 20.4.
-Production npm ci --omit=dev && npm run build succeeded on Node 24.
-Health: HTTP 200, ok:true, version 20.4. Offline bundle matches runtime source.
+Layout coverage:
+- All 24 map/preset combinations checked: four maps, six authored setups each.
+- Every room has its main furnishing plus floor, ceiling, light, trim and wall finish.
+- Entrances, main corridors, city stairs, floor and roof chests remain clear.
+- Every chest in every preset checked for collision-free interaction placement.
+- Daily midnight / 20-minute boundaries, daylight saving transitions, active-match
+  stability, cache eviction and shared authoritative online layout IDs checked.
+- Dedicated Practice Range and Haven waiting island retain their fixed layouts.
 
-Verification:
-- Broad regression run: 332 cases, 331 passed; one legacy fixture still
-  calculated loot using the obsolete horizontal-position seed.
-- That expectation was updated to the new chest-specific seed. Final map,
-  stairwell and loot rerun: 16 passed, zero failed, including that case.
-- Final real-WebSocket/server/health and chest-loot run: 16 passed, zero failed.
-- Final stair, loot and world traversal run: 19 passed, zero failed.
-- No unresolved failures remain.
+Renderer coverage:
+- Complete static chunks are uploaded before play with no pending furniture.
+- Camera movement reuses static buffers: zero static-world uploads or rebuilds.
+- Exact cube corners, rotated vertices, unit/outward normals and compact interior
+  bevels checked. Latest focused renderer run: 3/3 passed.
+- Updated stair-loading assertion checks all furniture/structure ready before play:
+  1/1 passed. Existing traversal, door seams, floor slabs and roof exit checks pass.
 
-New checks cover:
-- Enclosed stair rooms for existing routes across all four islands and range.
-- Outer walls retain players on city half landings; center dividers block
-  sideways slips between flights.
-- Floor-level doorways remain clear and roof exits remain reachable.
-- Unused roof-level lane has a solid floor and no unguarded shaft opening.
-- Every building's stairs and roof loot remain reachable; bots descend roofs.
-- Practice stairs use the enclosed landing and roof doorway.
-- Stair treads/walls upload immediately; furniture retains deferred loading.
-- Real chunk height bounds keep stair-room walls visible between levels.
-- Stacked supply chests and ammo caches receive independent seeded rolls;
-  chest identity, floor, full position, map and match seed all contribute.
-- Actual upper-floor chest opening gives fresh loot while preserving the
-  assigned zone-rarity tier, normal item counts and one-open restriction.
+Regression sweep and reruns:
+- Parallel regression sweep: 341 cases, 339 passed, 2 failed initially.
+- One old assertion required pending furniture, which is intentionally removed.
+  Replaced it with the stronger complete-before-play assertion and reran: passed.
+- The 100-WebSocket test timed out during the concurrent sweep. Entire server file
+  rerun on its own: 14/14 passed, including 100 human WebSocket seats in one match.
+- Additional all-preset chest-clearance check added after that sweep: 1/1 passed.
+- Latest focused 100-operator bot combat / reachable crate-route test: 1/1 passed.
+- Default npm test now runs files serially to reduce resource contention. A second
+  full serial suite was not run; the failed cases and final changed paths were
+  specifically rerun. There are no remaining known functional test failures.
 
-Enclosures use cached simple geometry, without new art downloads or dependencies.
-Existing gameplay and saves remain included. No physical-device or deployed
-Render playtest is claimed.
+Packaging / deployment:
+- npm ci --omit=dev and npm run build succeed.
+- Offline PLAY.html matches all eight runtime modules and inline scripts parse.
+- HTTP /health reports DROPFORGE 21.0; /, core.js, render.js and app.js return 200.
+- Complete project remains in one DROPFORGE folder with tests and vendor/ws.
+- Build: npm ci --omit=dev && npm run build
+- Start: npm start
+- Health Check Path: /health
+- Docker Build Context Directory: .
+- Dockerfile Path: ./Dockerfile
+
+Limits:
+Automated rendering checks use DOM/WebGL stubs, not a hardware GPU. Real-device
+visuals, FPS, internet latency and deployed Render capacity were not measured.
+Initial loading now includes all room geometry; it may take longer than before.
+This removes furniture construction during play, not every possible source of lag.
+Existing browser save keys and all unrelated game progression remain unchanged.
