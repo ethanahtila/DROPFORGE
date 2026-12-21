@@ -1,9 +1,26 @@
-DROPFORGE 21.0 — FIXED LAYOUT PRESETS
+GITHUB UPLOAD PACKAGE — 46 FILES
+
+Extract the OUTER download ZIP, then upload everything INSIDE its DROPFORGE folder
+to the root of your existing GitHub repository in one batch.
+
+Leave test-sources.zip zipped when uploading. It contains all 58 automated test
+source files. Render does not need those files unpacked to build or run the game.
+Do not extract every nested archive before your GitHub upload, or the file count
+will grow back above 100.
+
+For local development only: extract test-sources.zip beside package.json. This
+restores the test/ folder, after which npm test works as before. Future code edits
+should unpack that test archive before running the automated suite.
+
+Game version remains 21.1. Runtime code, bundled offline game, dependencies and
+Render build/start/health settings are identical to the full 21.1 package.
+
+DROPFORGE 21.1 — SEASONAL REFRESH AND COMPACT PASS
 
 1. Extract the ZIP. Open its DROPFORGE folder.
 2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
    package.json, index.html, core.js, app.js and server.cjs should be at root.
-   Include arsenal.js, operators.js, rewards.js and the new achievements.js, plus bots.js, bot-store.cjs, vendor/ws and test/. There is NO public folder or sprite upload.
+   Include arsenal.js, operators.js, rewards.js and the new achievements.js, plus bots.js, bot-store.cjs, vendor/ws and test-sources.zip. There is NO public folder or sprite upload.
 3. Open the existing DROPFORGE Render Web Service linked to that repository.
    Keep CU-Escape and ZONEBREAK repositories/services separate.
 4. For a Node service:
@@ -18,7 +35,7 @@ DROPFORGE 21.0 — FIXED LAYOUT PRESETS
    Health Check Path: /health
    Do not paste npm commands into the Docker Build Context Directory field.
 6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 21.0.
+   It must report game DROPFORGE and version 21.1.
    Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
 7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
 

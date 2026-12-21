@@ -1,49 +1,54 @@
-DROPFORGE 21.0 — verification, 2026-12-21
-Environment: Node v24.24.0. Runtime dependencies remain vendored; no external art.
+DROPFORGE 21.1 — verification, 2026-12-21
+Node v24.24.0. No new dependencies or external art.
 
-Layout coverage:
-- All 24 map/preset combinations checked: four maps, six authored setups each.
-- Every room has its main furnishing plus floor, ceiling, light, trim and wall finish.
-- Entrances, main corridors, city stairs, floor and roof chests remain clear.
-- Every chest in every preset checked for collision-free interaction placement.
-- Daily midnight / 20-minute boundaries, daylight saving transitions, active-match
-  stability, cache eviction and shared authoritative online layout IDs checked.
-- Dedicated Practice Range and Haven waiting island retain their fixed layouts.
+Focused suite: 13/13 passed
+- Shared two-calendar-month pass dates, exact start/end instants, stopped XP after
+  expiry, preserved XP/cosmetics/claims, and claimable earned rewards after expiry.
+- Seasonal calendar and holiday transitions at America/New_York midnight.
+- Automatic calendar refresh from the actual simulation step without a restart.
+- Refreshed calendar in real online WebSocket snapshots; forged calendar/layout
+  inputs cannot override the server's selection.
+- All six Solstice presets have distinct exterior accents/courtyard cover. Every
+  chest/entrance remains clear, and separated machines/stations remain valid.
+- Countdown ticks while the pass is open. Responsive paging exposes all 100 levels,
+  including phone and shorter-display page sizes, without resetting progress.
+- Actual renderer rebuilds seasonal art once at a calendar boundary, reuses it on
+  subsequent frames, and keeps the same physical layout and chest coordinates.
+- Coincident tether endpoints emit no invalid geometry; real segments remain finite.
+- Existing pass rewards, earning, daily quests, claiming and normalization regressions.
 
-Renderer coverage:
-- Complete static chunks are uploaded before play with no pending furniture.
-- Camera movement reuses static buffers: zero static-world uploads or rebuilds.
-- Exact cube corners, rotated vertices, unit/outward normals and compact interior
-  bevels checked. Latest focused renderer run: 3/3 passed.
-- Updated stair-loading assertion checks all furniture/structure ready before play:
-  1/1 passed. Existing traversal, door seams, floor slabs and roof exit checks pass.
+Additional existing regression checks:
+- Seasonal playlist / Reloaded respawns / fixed-map choice / online queue: 4/4 pass.
+- Calendar boundaries / finite seasonal art / existing pass navigation: 3/3 pass.
+- Pass earning tests were pinned inside the active season for repeatable future runs.
+- Production JavaScript syntax checks pass.
 
-Regression sweep and reruns:
-- Parallel regression sweep: 341 cases, 339 passed, 2 failed initially.
-- One old assertion required pending furniture, which is intentionally removed.
-  Replaced it with the stronger complete-before-play assertion and reran: passed.
-- The 100-WebSocket test timed out during the concurrent sweep. Entire server file
-  rerun on its own: 14/14 passed, including 100 human WebSocket seats in one match.
-- Additional all-preset chest-clearance check added after that sweep: 1/1 passed.
-- Latest focused 100-operator bot combat / reachable crate-route test: 1/1 passed.
-- Default npm test now runs files serially to reduce resource contention. A second
-  full serial suite was not run; the failed cases and final changed paths were
-  specifically rerun. There are no remaining known functional test failures.
-
-Packaging / deployment:
-- npm ci --omit=dev and npm run build succeed.
-- Offline PLAY.html matches all eight runtime modules and inline scripts parse.
-- HTTP /health reports DROPFORGE 21.0; /, core.js, render.js and app.js return 200.
-- Complete project remains in one DROPFORGE folder with tests and vendor/ws.
+Build / deployment:
+- npm ci --omit=dev --no-audit --no-fund succeeds.
+- npm run build regenerates PLAY.html from all eight current runtime modules.
+- Offline inline scripts match source and parse successfully.
+- HTTP /health reports DROPFORGE 21.1; updated runtime pages return 200.
 - Build: npm ci --omit=dev && npm run build
 - Start: npm start
 - Health Check Path: /health
 - Docker Build Context Directory: .
 - Dockerfile Path: ./Dockerfile
 
-Limits:
-Automated rendering checks use DOM/WebGL stubs, not a hardware GPU. Real-device
-visuals, FPS, internet latency and deployed Render capacity were not measured.
-Initial loading now includes all room geometry; it may take longer than before.
-This removes furniture construction during play, not every possible source of lag.
-Existing browser save keys and all unrelated game progression remain unchanged.
+Scope / limitations:
+The full historical regression suite was not repeated for this focused update.
+DOM/WebGL harness checks verify behavior and finite geometry, not hardware FPS or
+pixel-perfect layout. The local Chromium launcher points to a missing executable,
+so a native browser visual/viewport-fit run could not be completed here. Compact
+CSS targets common desktop sizes, with 2/4/5/10-card responsive pages and a scroll
+fallback for unusually short displays or accessibility text. Live Render play,
+real GPU performance and internet capacity remain unmeasured.
+
+Ignition runs Dec 21, 2026 00:00 through Feb 21, 2027 00:00 Cedarville time.
+No existing progress is reset, and no replacement pass is auto-generated.
+Calendar art can refresh during a match. Physical 20-minute presets apply to new
+matches; active matches retain their current cover, room layout and chest positions.
+
+GitHub packaging revision:
+All 58 test files are bundled byte-for-byte into test-sources.zip. There are 46
+uploaded files. Game/runtime files, licenses and dependency files are unchanged.
+For local tests, extract that nested archive beside package.json first.

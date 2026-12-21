@@ -71,3 +71,51 @@ body.ads #hitmarker{font-size:18px;color:#ffe6bf9c;text-shadow:none}
 .seasonal-card{display:flex;flex-direction:column;gap:9px;width:100%;margin:20px 0 25px;padding:22px;background:linear-gradient(120deg,#315363,#263c56);border:1px solid #9ad7e0;border-radius:12px}.seasonal-card strong{font-size:22px}.seasonal-card small{color:#c2eeef;font-size:10px;letter-spacing:.08em}.seasonal-card>span{font-size:12px;color:#d0e0e2}.seasonal-card.selected{border:2px solid #e9c886;background:linear-gradient(120deg,#3e6466,#3b4e64)}
 
 #aerialBoxes{position:absolute;inset:0;pointer-events:none}.aerial-enemy{position:absolute;border:2px solid #a7f0ff;border-radius:2px;box-shadow:0 0 2px #10252a}.aerial-enemy>span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#112a33cf;color:#dcfaff;font-size:10px;padding:2px 4px;white-space:nowrap}
+
+/* Compact pass: keep the controls and reward page together at common viewports. */
+#passMenu{padding:12px}
+.pass-panel{width:min(1040px,98vw);padding:16px 20px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+.pass-panel .screen-heading{min-height:28px;gap:12px}
+.pass-panel .screen-heading button{padding:6px 10px}
+.pass-panel .pass-hero{gap:16px;padding:10px 16px;margin:8px 0;min-height:72px}
+.pass-panel .pass-hero h2{font-size:28px;letter-spacing:5px;margin:2px 0}
+.pass-panel .pass-hero p{font-size:11px;margin:3px 0}
+.pass-panel .pass-sun{font-size:44px}
+.pass-season-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap}
+.pass-season-meta strong{font-size:14px;color:#ffe2a2}
+#passCountdown{font-size:11px;color:#f6d39f;font-variant-numeric:tabular-nums}
+.pass-panel .rank-progress{height:6px;margin:6px 0}
+.pass-panel #passXP{font-size:10px;margin:5px 0 8px}
+.pass-panel .pass-quests{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pass-panel .pass-quest{padding:8px;font-size:10px}
+.pass-panel .pass-road-heading{margin-top:9px;gap:8px;font-size:11px}
+.pass-panel .pass-road-heading button{padding:7px 10px;font-size:10px}
+.pass-panel .pass-road{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:9px 0}
+.pass-panel .pass-reward{gap:5px;min-height:110px;padding:9px 6px}
+.pass-panel .reward-art{font-size:25px}
+.pass-panel .pass-reward b{font-size:11px;min-height:24px;display:flex;align-items:center;justify-content:center}
+.pass-actions{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:auto}
+.pass-panel .pass-reward button{padding:5px 7px;font-size:9px}
+.pass-panel #passClaimAll{padding:10px;font-size:11px}
+.pass-help{margin-top:8px;font-size:11px;color:var(--muted)}
+.pass-help summary{cursor:pointer;padding:3px 0}
+.pass-help p{font-size:11px;line-height:1.4;margin:6px 0}
+.seasonal-card[data-season="winter"]{background:linear-gradient(120deg,#315363,#263c56)}
+.seasonal-card[data-season="spring"]{background:linear-gradient(120deg,#315443,#263c38)}
+.seasonal-card[data-season="summer"]{background:linear-gradient(120deg,#575238,#284d51)}
+.seasonal-card[data-season="fall"]{background:linear-gradient(120deg,#694730,#44333a)}
+@media(max-width:600px){
+ .pass-panel{padding:12px}
+ .pass-panel .screen-heading .eyebrow{font-size:8px;letter-spacing:.7px}
+ .pass-panel .pass-hero{gap:8px;padding:9px}
+ .pass-panel .pass-hero h2{font-size:21px;letter-spacing:2px}
+ .pass-panel .pass-hero .eyebrow{font-size:8px;letter-spacing:1px}
+ .pass-panel .pass-hero p{display:none}
+ .pass-panel .pass-sun{font-size:30px}
+ .pass-season-meta strong{font-size:11px}
+ #passCountdown{font-size:9px}
+ .pass-panel .pass-road{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pass-panel .pass-quests{grid-template-columns:1fr;gap:4px}
+ .pass-panel .pass-quest{padding:6px 8px}
+}
+@media(max-height:600px) and (min-width:601px){.pass-panel .pass-hero{min-height:54px}.pass-panel .pass-hero h2{font-size:22px}.pass-panel .pass-hero p{display:none}.pass-panel .pass-sun{font-size:34px}}

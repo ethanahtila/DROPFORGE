@@ -2,7 +2,7 @@
 
 - `rotation(now)` retains the existing America/New_York daily map selection.
 - `layoutRotation(now)` selects one of six authored setups. It uses 1,200,000ms slots, aligned to local :00/:20/:40 in Cedarville, including daylight-saving changes. The six setups repeat every two hours.
-- `create(config)` samples its clock once. `layout`, `layoutSlot`, `layoutStarted`, `map` and the calendar are fixed on the new match state. A match that crosses a boundary continues on its original setup.
+- `create(config)` samples its clock once. `layout`, `layoutSlot`, `layoutStarted` and `map` are fixed on the new match state. As of 21.1, the seasonal calendar appearance refreshes at Eastern midnight while physical geometry stays pinned. A match that crosses a boundary continues on its original setup.
 - `view(state, player)` sends those identifiers. Player inputs cannot select a layout. Standard online queues, private squads, ranked and bot matches use the same selection; the waiting island and Practice Range keep their dedicated fixed layouts.
 
 ## Fixed content
@@ -24,3 +24,9 @@ Loot contents, zone rarities and the separated station locations retain their ex
 The preset recipes and timing helpers are in core.js, the static loading path is in render.js, and the lobby countdown/prediction wiring are in app.js. No new service or package is needed.
 
 Run `npm ci --omit=dev`, `npm run build`, then `npm test`. Focused coverage is in test/layout210.test.cjs, test/layout-online210.test.cjs and test/layout-render210.test.cjs. The build regenerates PLAY.html from the same sources for offline bot play.
+
+## 21.1 seasonal visibility and refresh
+
+Solstice presets include distinct facade accents and verified courtyard cover positions. The lobby shows the currently offered setup; the match HUD names the setup actually in use. A match started before a 20-minute boundary retains its earlier setup, while new matches use the next one.
+
+`refreshCalendar(state, now)` only recomputes the seasonal calendar when the cached Eastern day expires or the clock moves backward. The simulation checks it once per second. A changed season/holiday key rebuilds cosmetic static art once; physical objects, crates, navigation and layout identity are unchanged. Ordinary frames keep reusing the prepared buffers.
