@@ -1,3 +1,15 @@
+# 21.0 static layout loading
+
+The renderer now partitions static object descriptions into visibility chunks first, compiles and uploads each whole chunk during map loading, and discards its temporary CPU vertices. Furniture has no pending build queue in render(). Entering a room does not generate its mesh or replace its static GPU buffer. The same map/preset/season reuses those buffers; another preset loads at the start of a new match.
+
+The cube primitive reuses fixed unit-cube topology and outward normals, avoiding per-wall temporary triangle arrays and normal calculations. Interior furniture uses an 84-vertex beveled outline instead of the full 372-vertex rounded prop. Finished edges remain, while hero props, weapons and actors retain their detailed models. Culling, adaptive resolution, terrain samples and GPU actor pose interpolation remain.
+
+Layout descriptions use two idle cache entries plus weak references from live state objects. Spatial indices are weakly keyed to their layout. This avoids keeping every city variant's collision indices forever while preserving concurrent active matches. The server's two-match limit remains unchanged.
+
+Tradeoff: all furniture is ready before play, so initial loading includes more work than the previous staggered path. The city remains a detailed, memory-heavy scene. Automated VM/WebGL stubs verify buffer reuse and finite geometry; they do not measure a real GPU, internet latency or Render hardware. No real-device FPS improvement is promised. The default test command runs files serially to avoid starving timed WebSocket tests while detailed WebGL fixtures compile.
+
+---
+
 # 1.20.0 actor rendering comparison
 
 The actual renderer was run in the existing DOM/WebGL VM harness against the same dense Ironveil City scene: 100 operators on an 80m grid, identical Venn/Slate models and camera, 13 warm-up frames, then 30 measured frames.

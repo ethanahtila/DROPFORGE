@@ -1,3 +1,17 @@
+# DROPFORGE 21.0 — Fixed 20-minute layout presets
+
+The regular map still rotates at midnight in Cedarville, Ohio. New matches select one of six fixed furnishing/cover presets at :00, :20 and :40 each hour. A match retains its map, preset and seasonal appearance until it ends; crossing a rotation boundary never moves a building, chest or wall under a player. Online clients receive the server's choice, including for prediction, collision, interactions, minimaps and bot navigation.
+
+Each daily island and Solstice Reach has six coordinated setups. Roads, terrain, building footprints and stairwells remain recognizable. Outdoor cover placement and indoor furnishing arrangements vary. Non-city buildings now have four enclosed rooms around a clear main corridor. City floors retain their existing rooms and stair access. Rooms receive themed beds/sofas/workbenches, storage, floor finishes, ceilings, skirting, wall panels and light fixtures. Furniture avoids chests and entrances; misplaced yard cover is removed from building walls.
+
+Static geometry, including furniture, uploads once when the selected layout loads. Walking into a new room no longer builds furniture or replaces static buffers during a gameplay frame. Layout descriptions and spatial indices are cached, with a bounded idle-layout cache; active matches retain their own layout. Initial map loading still requires CPU/GPU work, and animated actors, loot and effects still render during play. This is not a claim that all sources of lag are solved.
+
+Build: `npm ci --omit=dev && npm run build` · Start: `npm start` · Health: `/health` · Node: 24. Docker context remains `.`. Upload the contents of this DROPFORGE folder together and verify version **21.0** at `/health`. Existing browser saves use the same storage key and URL. No new dependencies or external art downloads.
+
+See MAP-LAYOUTS.md for the timing and caching implementation. Earlier release notes follow.
+
+---
+
 # DROPFORGE 20.4 — Enclosed stair rooms and independent chest loot
 
 Building chests now receive independent, reproducible loot rolls using each chest’s identity, floor and full position alongside the match seed. Stacked chests no longer copy one horizontal-position roll up the whole building. Standard loot quantities and zone-rarity odds remain in place; opened chests still cannot be rerolled.
