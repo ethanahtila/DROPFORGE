@@ -8,6 +8,11 @@ const GUNS={};for(const [style,base]of Object.entries(BASE))for(let n=0;n<15;n++
 const MYTHICS={carbine:'Sovereign',smg:'Wildfire',shotgun:'Cataclysm',marksman:'Judgment',pistol:'Regicide',lmg:'Leviathan'};
 for(const [style,name]of Object.entries(MYTHICS)){const base=GUNS[style],strongest=Math.max(...Object.values(GUNS).filter(g=>g.style===style).map(g=>g.damage));GUNS['mythic-'+style]={...base,id:'mythic-'+style,name,mythic:true,damage:strongest*1.62,rate:base.rate*.92,reload:base.reload*.9,model:{...base.model,variant:19,shroud:2,optics:style==='marksman'?2:1,accent:'#ff304d'}};}
 const ATTACHMENTS={suppressor:{name:'Suppressor',socket:'barrel',text:'Quieter shots; 15% shorter range.'},sight:{name:'2× Focus optic',socket:'optic',text:'Clear 2× aiming view and tighter spread; slower aimed movement. Marksman scopes keep their stronger zoom.'},magazine:{name:'Extended magazine',socket:'mag',text:'40% larger magazine; 20% slower reload.'},grip:{name:'Stability grip',socket:'grip',text:'30% tighter spread; 8% slower reload.'}};
+Object.assign(ATTACHMENTS,{
+ reflex:{name:'Reflex sight',socket:'optic',text:'1.35× focus and 10% tighter spread.'},thermal:{name:'Thermal optic',socket:'optic',text:'1.7× focus; highlights visible enemies through smoke, not walls. Cold Blooded defeats it.'},
+ muzzlebrake:{name:'Muzzle brake',socket:'barrel',text:'25% tighter spread.'},longbarrel:{name:'Long barrel',socket:'barrel',text:'15% more range; 5% slower reload.'},
+ quickmag:{name:'Quick magazine',socket:'mag',text:'20% faster reload, standard capacity.'},angledgrip:{name:'Angled grip',socket:'grip',text:'15% tighter spread and quicker aiming.'}
+});
 const MELEES=[
 {id:'fists',name:'Fists',price:0,damage:20,range:1.75,rate:.48,shape:'fists',color:'#a7b6ba'},
 {id:'shiv',name:'Shiv',price:175,damage:22,range:1.85,rate:.42,shape:'shiv',color:'#b5c6cc'},

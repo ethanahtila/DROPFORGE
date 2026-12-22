@@ -1,7 +1,31 @@
-> Flat Render upload edition: 29 top-level files, including exactly one package.json.
-> Upload every file directly to your repository root. Game manifest name: dropforge.
-> websocket.cjs bundles the unchanged MIT-licensed WebSocket modules; no vendor/
-> upload is required. Extract test-sources.zip locally before running npm test.
+> Flat Render upload: 30 top-level files, exactly one package.json. Upload all extracted files to your repository root together. Keep test-sources.zip zipped for GitHub.
+
+# DROPFORGE 22.0 — Rotation · 10v10
+
+Rotation is a separate close-quarters playlist. Fifteen fixed arena plans rotate randomly with Wipeout or Knockout every six hours (midnight, 6am, noon and 6pm UTC). A match keeps the map and mode it started with. Arenas are 180–240 metres across with covered lanes and multiple spawn exits. Public games fill twenty seats with bots. The same playlist is available offline and in private rooms.
+
+- Wipeout lasts five minutes; the team with the most eliminations wins. Equal scores draw.
+- Knockout ends at fifty team eliminations.
+- Spawn directly into the arena: no plane, chests, ground loot, cards or shrinking ring.
+- After dying, press **Space** to respawn. Holding Space before dying does not count. Human players never respawn automatically. Bots simulate this action after 2.5 seconds.
+- Every life starts at your original spawn with full health and shield, one loaded magazine plus three reserve magazines per gun, and one of each selected equipment. Two seconds of spawn protection end immediately on attack.
+- Select your class before joining; that same saved class returns on each respawn. Keys 1/2 choose primary/secondary, 3/4 choose equipment, and left click uses the selected item. Existing movement, aiming, reload and melee controls remain.
+
+## Armory and progression
+
+Open **Rotation Armory** from the lobby. Six independently saved loadouts each hold a primary, optional pistol secondary, two equipment slots and three perk categories. You initially own one carbine, frag and smoke equipment, and one free perk in each category. Purchase additional ordinary guns with **Merits**, a separate Rotation-only currency; mythic guns are excluded.
+
+Earn 10 Merits per elimination, 20 for finishing, and another 40 for winning. Three Cedarville-time daily quests award 350 for 10,000 damage, 250 for 2,500 healing and 500 for eight wins. Quests award automatically. Private matches earn no permanent progression. Progress follows this browser's existing local save; it is not an account service.
+
+Total Rotation kills unlock stun (20), sticky (45) and impact (75) equipment and additional support, handling and awareness perks. Per-gun eliminations unlock attachments; per-gun headshots unlock bronze, teal, cobalt, crimson and obsidian paint. Workshop selectors show each requirement. Purchases and unlocks persist across matches; each gun keeps its own challenge counters.
+
+Six new functional attachments join the original four: reflex sight, thermal sight, muzzle brake, long barrel, quick magazine and angled grip. Thermal sights reveal through smoke while aiming, but cannot reveal through solid walls; Cold Blooded prevents enemy recon/thermal highlighting. Attachment/paint selections are saved per gun in each class.
+
+## Deployment
+
+Node 24. Build: `npm ci --omit=dev && npm run build`. Start: `npm start`. Health Check Path: `/health`. Docker context: `.`. Expected health version: **22.0**. No npm dependencies or external art downloads are needed. See DEPLOY-ON-RENDER.txt for exact upload steps.
+
+## Earlier update notes
 
 # DROPFORGE 21.1 — Seasonal refresh and compact timed pass
 

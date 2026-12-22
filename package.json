@@ -1,6 +1,6 @@
 {
   "name": "dropforge",
-  "version": "21.1.0",
+  "version": "22.0.0",
   "private": true,
   "description": "Compact first-person last-operator-standing arena with bot and online play.",
   "engines": {

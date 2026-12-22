@@ -1,13 +1,13 @@
-DROPFORGE 21.1 — FLAT GITHUB / RENDER UPLOAD
+DROPFORGE 22.0 — FLAT GITHUB / RENDER UPLOAD
 
 1. Extract this outer ZIP. Its game files are directly inside the archive.
-2. Open https://github.com/ethanahtila/DROPFORGE and upload ALL 29 files to the
+2. Open https://github.com/ethanahtila/DROPFORGE and upload ALL 30 files to the
    repository's TOP LEVEL, replacing matching filenames in one commit.
    package.json, package-lock.json, server.cjs, websocket.cjs and index.html must
    appear together at the top level, not inside another DROPFORGE folder.
 3. Open the top-level package.json on GitHub after committing. It must say:
      "name": "dropforge"
-     "version": "21.1.0"
+     "version": "22.0.0"
      "engines": { "node": ">=24 <25" }
    The WebSocket dependency is bundled in websocket.cjs. This package has only
    ONE package.json, so a vendor manifest cannot replace the game's manifest.
@@ -18,7 +18,7 @@ DROPFORGE 21.1 — FLAT GITHUB / RENDER UPLOAD
    Health Check Path: /health
    If NODE_VERSION is set in Environment, use 24.
 5. Deploy the latest commit. The new log should request Node >=24 <25, not >=10.
-   Check YOUR-URL/health: it should report DROPFORGE, version 21.1.
+   Check YOUR-URL/health: it should report DROPFORGE, version 22.0.
 
 For an existing Docker service:
    Docker Build Context Directory: .
@@ -26,7 +26,7 @@ For an existing Docker service:
    Health Check Path: /health
 The Dockerfile uses Node 24. Your supplied failed log was a Node-service build.
 
-Keep test-sources.zip zipped when uploading. All 58 automated test sources are
+Keep test-sources.zip zipped when uploading. All automated test sources are
 inside it. For local testing, extract it beside package.json, then run npm test.
 The WebSocket library license is preserved in WEBSOCKET-LICENSE.txt.
 

@@ -1,64 +1,48 @@
-DROPFORGE 21.1 — verification, 2026-12-21
-Node v24.24.0. No new dependencies or external art.
+DROPFORGE 22.0 — Rotation verification, 2026-12-21
+Node v24.24.0. Zero npm dependencies. No external art downloads.
 
-Focused suite: 13/13 passed
-- Shared two-calendar-month pass dates, exact start/end instants, stopped XP after
-  expiry, preserved XP/cosmetics/claims, and claimable earned rewards after expiry.
-- Seasonal calendar and holiday transitions at America/New_York midnight.
-- Automatic calendar refresh from the actual simulation step without a restart.
-- Refreshed calendar in real online WebSocket snapshots; forged calendar/layout
-  inputs cannot override the server's selection.
-- All six Solstice presets have distinct exterior accents/courtyard cover. Every
-  chest/entrance remains clear, and separated machines/stations remain valid.
-- Countdown ticks while the pass is open. Responsive paging exposes all 100 levels,
-  including phone and shorter-display page sizes, without resetting progress.
-- Actual renderer rebuilds seasonal art once at a calendar boundary, reuses it on
-  subsequent frames, and keeps the same physical layout and chest coordinates.
-- Coincident tether endpoints emit no invalid geometry; real segments remain finite.
-- Existing pass rewards, earning, daily quests, claiming and normalization regressions.
+52 focused checks passed:
+- Rotation simulation/economy: 9/9, including all fifteen maps, connected routes,
+  twenty non-overlapping direct spawns, no deployment/chests/cards, manual Space
+  respawning, held-Space protection, exact kit restoration, per-gun reserve ammo,
+  match termination, equipment damage/stun/friendly safety, smoke and thermal LOS,
+  six saved classes, purchase/unlock gates, headshot paint and idempotent Merits.
+- Rotation online/UI/geometry: 3/3. Two actual WebSocket clients share the arena
+  and schedule with twenty total actors. Server ignores forged scores/loadouts in
+  combat input. A dead player stays dead until Space and respawns with full kit.
+  Actual client handlers exercise armory purchase, class selection, workshop,
+  four inventory slots and death prompt. All fifteen static arena meshes and
+  equipment models contain finite geometry; gun paint changes model colors.
+- Existing core: 14/14, including 100-player bot combat on the original maps,
+  loot, shield/damage limits, movement, collision, reloading and snapshots.
+- Existing aiming/optics: 4/4, including ADS tracer suppression and clear scopes.
+- Existing train/upgrades, team spectating and squads/queues: 22/22.
 
-Additional existing regression checks:
-- Seasonal playlist / Reloaded respawns / fixed-map choice / online queue: 4/4 pass.
-- Calendar boundaries / finite seasonal art / existing pass navigation: 3/3 pass.
-- Pass earning tests were pinned inside the active season for repeatable future runs.
-- Production JavaScript syntax checks pass.
+The regression run caught and corrected a changed default mode. Unspecified or
+invalid modes again fall back to Solo; Rotation requires explicit selection.
+Additional score events cannot change an already-finished Rotation match.
+A sixty-second Rotation bot simulation produced 1,168 shots and 24 eliminations,
+with bots respawning and both teams scoring (not a human/network capacity test).
 
-Build / deployment:
-- npm ci --omit=dev --no-audit --no-fund succeeds.
-- npm run build regenerates PLAY.html from all eight current runtime modules.
-- Offline inline scripts match source and parse successfully.
-- HTTP /health reports DROPFORGE 21.1; updated runtime pages return 200.
-- Build: npm ci --omit=dev && npm run build
-- Start: npm start
-- Health Check Path: /health
-- Docker Build Context Directory: .
-- Dockerfile Path: ./Dockerfile
+Build/packaging:
+- npm ci --omit=dev --no-audit --no-fund succeeds with the matching lock file.
+- npm run build succeeds; all nine PLAY.html script blocks match current source
+  and parse. Production JavaScript passes node --check.
+- Actual local HTTP /health and /rotation.js work; health reports version 22.0.
+- Flat release has 30 root files, exactly one package.json and no runtime folders.
+- websocket.cjs and WEBSOCKET-LICENSE.txt remain bundled, preventing vendor
+  package manifests from overwriting the game manifest during manual upload.
+- All test sources, including the new tests, are inside test-sources.zip. Extract
+  that inner ZIP next to package.json to run the historical suite locally.
 
-Scope / limitations:
-The full historical regression suite was not repeated for this focused update.
-DOM/WebGL harness checks verify behavior and finite geometry, not hardware FPS or
-pixel-perfect layout. The local Chromium launcher points to a missing executable,
-so a native browser visual/viewport-fit run could not be completed here. Compact
-CSS targets common desktop sizes, with 2/4/5/10-card responsive pages and a scroll
-fallback for unusually short displays or accessibility text. Live Render play,
-real GPU performance and internet capacity remain unmeasured.
+Render Node service: Node 24; Root Directory blank;
+Build: npm ci --omit=dev && npm run build
+Start: npm start
+Health Check Path: /health
+Docker: Build Context Directory . ; Dockerfile Path ./Dockerfile
 
-Ignition runs Dec 21, 2026 00:00 through Feb 21, 2027 00:00 Cedarville time.
-No existing progress is reset, and no replacement pass is auto-generated.
-Calendar art can refresh during a match. Physical 20-minute presets apply to new
-matches; active matches retain their current cover, room layout and chest positions.
-
-Flat upload packaging / Render manifest repair:
-- Exactly one package.json: the game's Node-24 manifest, matching its lock file.
-- The supplied log's Node >=10 and ESLint/Mocha dependencies match the ws library
-  manifest, consistent with that file having replaced the game's root manifest.
-- All 15 original ws CommonJS module bodies are preserved inside websocket.cjs.
-  The MIT license is retained in WEBSOCKET-LICENSE.txt. No npm dependency was added.
-- Client/game assets and both game manifests are byte-identical to the prior 21.1
-  package. Server import now points to websocket.cjs instead of vendor/ws.
-- Bundled test sources import that same bundle. Local unpacked verification:
-  server.test.cjs + calendar-online211.test.cjs: 15/15 passed, including 100 clients.
-- Clean npm ci, build, startup and HTTP health checks pass on Node 24.
-- Archive has 29 files directly at its root and no runtime subfolders.
-- Upload the extracted files to GitHub's repository root, replacing matching names.
-  Confirm root package.json says name dropforge, version 21.1.0, Node >=24 <25.
+Limits: the complete historical suite was not repeated. DOM/WebGL fixtures check
+behavior and geometry, not real GPU rendering, touch layout or hardware FPS.
+Native Chromium is unavailable in this environment. A live Render deployment,
+internet latency and twenty simultaneous human clients have not been tested.
+Progress uses the existing browser-local save, not server-backed accounts.
