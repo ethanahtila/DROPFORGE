@@ -48,7 +48,17 @@ No existing progress is reset, and no replacement pass is auto-generated.
 Calendar art can refresh during a match. Physical 20-minute presets apply to new
 matches; active matches retain their current cover, room layout and chest positions.
 
-GitHub packaging revision:
-All 58 test files are bundled byte-for-byte into test-sources.zip. There are 46
-uploaded files. Game/runtime files, licenses and dependency files are unchanged.
-For local tests, extract that nested archive beside package.json first.
+Flat upload packaging / Render manifest repair:
+- Exactly one package.json: the game's Node-24 manifest, matching its lock file.
+- The supplied log's Node >=10 and ESLint/Mocha dependencies match the ws library
+  manifest, consistent with that file having replaced the game's root manifest.
+- All 15 original ws CommonJS module bodies are preserved inside websocket.cjs.
+  The MIT license is retained in WEBSOCKET-LICENSE.txt. No npm dependency was added.
+- Client/game assets and both game manifests are byte-identical to the prior 21.1
+  package. Server import now points to websocket.cjs instead of vendor/ws.
+- Bundled test sources import that same bundle. Local unpacked verification:
+  server.test.cjs + calendar-online211.test.cjs: 15/15 passed, including 100 clients.
+- Clean npm ci, build, startup and HTTP health checks pass on Node 24.
+- Archive has 29 files directly at its root and no runtime subfolders.
+- Upload the extracted files to GitHub's repository root, replacing matching names.
+  Confirm root package.json says name dropforge, version 21.1.0, Node >=24 <25.

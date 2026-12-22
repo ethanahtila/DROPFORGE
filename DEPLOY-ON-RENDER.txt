@@ -1,53 +1,35 @@
-GITHUB UPLOAD PACKAGE — 46 FILES
+DROPFORGE 21.1 — FLAT GITHUB / RENDER UPLOAD
 
-Extract the OUTER download ZIP, then upload everything INSIDE its DROPFORGE folder
-to the root of your existing GitHub repository in one batch.
-
-Leave test-sources.zip zipped when uploading. It contains all 58 automated test
-source files. Render does not need those files unpacked to build or run the game.
-Do not extract every nested archive before your GitHub upload, or the file count
-will grow back above 100.
-
-For local development only: extract test-sources.zip beside package.json. This
-restores the test/ folder, after which npm test works as before. Future code edits
-should unpack that test archive before running the automated suite.
-
-Game version remains 21.1. Runtime code, bundled offline game, dependencies and
-Render build/start/health settings are identical to the full 21.1 package.
-
-DROPFORGE 21.1 — SEASONAL REFRESH AND COMPACT PASS
-
-1. Extract the ZIP. Open its DROPFORGE folder.
-2. Upload ALL files and folders INSIDE it to your existing DROPFORGE GitHub repository root.
-   package.json, index.html, core.js, app.js and server.cjs should be at root.
-   Include arsenal.js, operators.js, rewards.js and the new achievements.js, plus bots.js, bot-store.cjs, vendor/ws and test-sources.zip. There is NO public folder or sprite upload.
-3. Open the existing DROPFORGE Render Web Service linked to that repository.
-   Keep CU-Escape and ZONEBREAK repositories/services separate.
-4. For a Node service:
-   Node version: 24
+1. Extract this outer ZIP. Its game files are directly inside the archive.
+2. Open https://github.com/ethanahtila/DROPFORGE and upload ALL 29 files to the
+   repository's TOP LEVEL, replacing matching filenames in one commit.
+   package.json, package-lock.json, server.cjs, websocket.cjs and index.html must
+   appear together at the top level, not inside another DROPFORGE folder.
+3. Open the top-level package.json on GitHub after committing. It must say:
+     "name": "dropforge"
+     "version": "21.1.0"
+     "engines": { "node": ">=24 <25" }
+   The WebSocket dependency is bundled in websocket.cjs. This package has only
+   ONE package.json, so a vendor manifest cannot replace the game's manifest.
+4. In your Render Node service keep:
    Root Directory: leave blank
    Build Command: npm ci --omit=dev && npm run build
    Start Command: npm start
    Health Check Path: /health
-5. For a Docker service, use the included Dockerfile:
+   If NODE_VERSION is set in Environment, use 24.
+5. Deploy the latest commit. The new log should request Node >=24 <25, not >=10.
+   Check YOUR-URL/health: it should report DROPFORGE, version 21.1.
+
+For an existing Docker service:
    Docker Build Context Directory: .
    Dockerfile Path: ./Dockerfile
    Health Check Path: /health
-   Do not paste npm commands into the Docker Build Context Directory field.
-6. Commit every file, deploy the latest commit, and check YOUR-URL/health.
-   It must report game DROPFORGE and version 21.1.
-   Refresh the game with Ctrl+Shift+R after deployment if an old page is open.
-7. Open the live HTTPS URL on a computer. Same-origin WSS is automatic.
+The Dockerfile uses Node 24. Your supplied failed log was a Node-service build.
 
-No API keys, external images, npm runtime dependencies or database are needed.
-PLAY.html opens offline for bot play; it cannot host online matches by itself.
-The initial game uses browser-local saves. Keep the same URL to keep that save.
+Keep test-sources.zip zipped when uploading. All 58 automated test sources are
+inside it. For local testing, extract it beside package.json, then run npm test.
+The WebSocket library license is preserved in WEBSOCKET-LICENSE.txt.
 
-100 local socket seats were tested. Real internet/Render capacity at 100 and
-hardware WebGL visuals remain to be checked on actual devices. This is a first
-playable prototype; competitive profile verification is not yet account-backed.
-
-Special Forces learning saves to .data/bot-learning.json by default. To keep it
-across deployments, set BOT_LEARNING_FILE to a path on retained/durable storage.
-Offline learning saves in the same browser profile. /health includes botLearning
-samples/storage/saveError diagnostics. Default learning adds no dependency.
+The supplied failure log's Node >=10 requirement and ESLint/Mocha dependencies
+match the ws vendor manifest. The game manifest has no npm dependencies and
+requires Node 24. Upload the game manifest and its matching lock file together.
